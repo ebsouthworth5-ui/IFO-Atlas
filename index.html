@@ -260,9 +260,11 @@
       color: #ffffff;
       background: rgba(251, 191, 36, 0.22);
     }
+    body.embed-mode {
+      --hud-top: 12px;
+    }
     body.embed-mode header,
     body.embed-mode #catalog-drawer,
-    body.embed-mode #inspector-panel,
     body.embed-mode #controls-hint-bar {
       display: none !important;
     }
@@ -390,6 +392,10 @@
     body.zen-mode #compass-scale-hud,
     body.zen-mode #map-key-pill,
     body.zen-mode #tour-caption-bar,
+    body.zen-mode #elevation-profile-strip,
+    body.zen-mode #galactic-feature-card,
+    body.zen-mode #compare-card,
+    body.zen-mode #quick-measure-pill,
     body.zen-mode #bottom-right-controls {
       display: none !important;
     }
@@ -533,7 +539,10 @@
           <i data-lucide="bookmark" class="w-3.5 h-3.5 text-amber-300"></i>
         </button>
         <div id="bookmarks-popover" class="hidden absolute right-0 mt-1.5 w-64 glass-panel rounded-2xl p-3 space-y-2 z-50 border border-slate-700/80 shadow-2xl">
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-amber-200">Camera Bookmarks</div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-200">Camera Bookmarks</span>
+            <button id="btn-reset-bookmarks" type="button" title="Restore default camera bookmarks" class="edit-only text-[9.5px] font-mono text-slate-400 hover:text-amber-200 transition">Reset</button>
+          </div>
           <div class="edit-only flex items-center gap-1.5">
             <input id="new-bookmark-name" type="text" placeholder="Save current view..." class="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-amber-400" />
             <button id="btn-save-bookmark" type="button" class="shrink-0 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-[11px] px-2.5 py-1 rounded-lg transition">Save</button>
@@ -990,6 +999,10 @@
         <div class="text-[10px] font-mono uppercase tracking-wider text-sky-300">Astronomical Context</div>
         <p id="gf-astro-note" class="text-[11px] text-slate-300 leading-relaxed"></p>
       </div>
+      <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
+        <div class="text-[10px] font-mono uppercase tracking-wider text-cyan-300">Nearest Charted Systems</div>
+        <div id="gf-nearest-systems" class="space-y-1"></div>
+      </div>
       <div class="space-y-1.5">
         <div class="flex items-center justify-between">
           <label for="gf-lore-input" class="text-[10px] font-mono uppercase tracking-wider text-amber-300">In-World Lore & Survey Notes</label>
@@ -1051,6 +1064,10 @@
         <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-2">
           <div class="text-[8.5px] uppercase text-slate-400">Commissioned</div>
           <div id="cor-era" class="text-emerald-200 font-semibold mt-0.5">—</div>
+        </div>
+        <div class="col-span-2 bg-slate-950/80 border border-slate-800 rounded-lg p-2 flex items-center justify-between gap-2">
+          <div class="text-[8.5px] uppercase text-slate-400">Sublight Rim Transit</div>
+          <div id="cor-sublight" class="text-cyan-200 font-semibold tabular-nums">—</div>
         </div>
       </div>
       <p id="cor-desc" class="text-[11px] text-slate-300 leading-relaxed bg-slate-950/55 border border-slate-800/80 rounded-lg p-2.5"></p>
@@ -1929,13 +1946,13 @@
           <div class="overflow-x-auto rounded-xl border border-slate-800/90 bg-slate-950/70">
             <table class="w-full text-left border-collapse text-[11px]">
               <thead>
-                <tr class="border-b border-slate-800 bg-slate-900/90 text-[10px] font-mono uppercase text-slate-400">
-                  <th class="px-3 py-2">Sector</th>
-                  <th class="px-3 py-2">Polity</th>
-                  <th class="px-3 py-2">Catalog</th>
-                  <th class="px-3 py-2">3D Span</th>
-                  <th class="px-3 py-2">Corridors (I/II/III)</th>
-                  <th class="px-3 py-2">Capital</th>
+                <tr class="border-b border-slate-800 bg-slate-900/90 text-[10px] font-mono uppercase text-slate-400 select-none">
+                  <th data-ledger-sort="sec:name" class="px-3 py-2 cursor-pointer hover:text-cyan-200 transition">Sector</th>
+                  <th data-ledger-sort="sec:polity" class="px-3 py-2 cursor-pointer hover:text-cyan-200 transition">Polity</th>
+                  <th data-ledger-sort="sec:systems" class="px-3 py-2 cursor-pointer hover:text-cyan-200 transition">Catalog</th>
+                  <th data-ledger-sort="sec:span" class="px-3 py-2 cursor-pointer hover:text-cyan-200 transition">3D Span</th>
+                  <th data-ledger-sort="sec:links" class="px-3 py-2 cursor-pointer hover:text-cyan-200 transition">Corridors (I/II/III)</th>
+                  <th data-ledger-sort="sec:capital" class="px-3 py-2 cursor-pointer hover:text-cyan-200 transition">Capital</th>
                 </tr>
               </thead>
               <tbody id="ledger-sectors-body" class="divide-y divide-slate-800/70"></tbody>
@@ -1946,12 +1963,12 @@
             <div class="overflow-x-auto rounded-xl border border-slate-800/90 bg-slate-950/70">
               <table class="w-full text-left border-collapse text-[11px]">
                 <thead>
-                  <tr class="border-b border-slate-800 bg-slate-900/90 text-[10px] font-mono uppercase text-slate-400">
-                    <th class="px-3 py-2">System</th>
-                    <th class="px-3 py-2">Polity</th>
-                    <th class="px-3 py-2">Network Role</th>
-                    <th class="px-3 py-2">Rim (AU)</th>
-                    <th class="px-3 py-2">Sol / Pelagia Lag</th>
+                  <tr class="border-b border-slate-800 bg-slate-900/90 text-[10px] font-mono uppercase text-slate-400 select-none">
+                    <th data-ledger-sort="hub:name" class="px-3 py-2 cursor-pointer hover:text-cyan-200 transition">System</th>
+                    <th data-ledger-sort="hub:polity" class="px-3 py-2 cursor-pointer hover:text-cyan-200 transition">Polity</th>
+                    <th data-ledger-sort="hub:links" class="px-3 py-2 cursor-pointer hover:text-cyan-200 transition">Network Role</th>
+                    <th data-ledger-sort="hub:rim" class="px-3 py-2 cursor-pointer hover:text-cyan-200 transition">Rim (AU)</th>
+                    <th data-ledger-sort="hub:lag" class="px-3 py-2 cursor-pointer hover:text-cyan-200 transition">Sol / Pelagia Lag</th>
                   </tr>
                 </thead>
                 <tbody id="ledger-hubs-body" class="divide-y divide-slate-800/70"></tbody>
@@ -4250,7 +4267,7 @@
         }
 
         // 1. Orion–Cygnus Local Arm Volumetric Spur (~20,000 ly feathered bridge between Carina–Sagittarius & Perseus)
-        const armStars = 7600;
+        const armStars = 13500;
         const posArr = new Float32Array(armStars * 3);
         const colArr = new Float32Array(armStars * 3);
         const starPalette = [
@@ -4259,10 +4276,11 @@
           new THREE.Color('#e0e7ff'),
           new THREE.Color('#fef3c7'),
           new THREE.Color('#bfdbfe'),
+          new THREE.Color('#7dd3fc'),
         ];
 
         for (let i = 0; i < armStars; i++) {
-          const isBridgeFeather = i >= 6200;
+          const isBridgeFeather = i >= 10600;
           const along = isBridgeFeather ? (gauss() * 7600 + 400) : (gauss() * 5200 + 500);
           const spurCenter = orionSpurRadialOffset(along);
           const widen = 1 + 0.50 * Math.min(1, Math.abs(along) / 9500);
@@ -4287,51 +4305,57 @@
         armGeom.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
         armGeom.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
         orionArmPointsMat = new THREE.PointsMaterial({
-          size: 46,
+          size: 44,
           map: starGlowTex,
           vertexColors: true,
           transparent: true,
-          opacity: 0.72,
+          opacity: 0.66,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
         });
         armCloudGroup.add(new THREE.Points(armGeom, orionArmPointsMat));
 
-        // 2. Soft Feathered Dust / Nebulosity along the Orion–Cygnus Spur (blends into Perseus & Carina–Sagittarius)
-        const dustCount = 280;
+        // 2. Rich Feathered Dust / Nebulosity along the Orion–Cygnus Spur (blends into Perseus & Carina–Sagittarius)
+        const dustCount = 720;
         const dustPos = new Float32Array(dustCount * 3);
         const dustCol = new Float32Array(dustCount * 3);
+        const orionDustPalette = [
+          new THREE.Color('#38bdf8'),
+          new THREE.Color('#4f46e5'),
+          new THREE.Color('#6366f1'),
+          new THREE.Color('#2563eb'),
+        ];
         for (let i = 0; i < dustCount; i++) {
-          const along = gauss() * 5600 + 500;
+          const along = gauss() * 6400 + 400;
           const spurCenter = orionSpurRadialOffset(along);
-          const widen = 1 + 0.45 * Math.min(1, Math.abs(along) / 9000);
-          const radial = spurCenter + gauss() * 980 * widen;
+          const widen = 1 + 0.52 * Math.min(1, Math.abs(along) / 9200);
+          const radial = spurCenter + gauss() * 1280 * widen;
           const pt = spiralArcPoint(radial, along, 11.5);
           dustPos[i * 3] = pt.x;
-          dustPos[i * 3 + 1] = gauss() * 155;
+          dustPos[i * 3 + 1] = gauss() * 210;
           dustPos[i * 3 + 2] = pt.z;
-          const longFade = 0.30 + 0.70 * Math.exp(-Math.pow((along - 500) / 8600, 2));
-          const c = rand() > 0.5 ? new THREE.Color('#38bdf8') : new THREE.Color('#4f46e5');
-          dustCol[i * 3] = c.r * 0.38 * longFade;
-          dustCol[i * 3 + 1] = c.g * 0.44 * longFade;
-          dustCol[i * 3 + 2] = c.b * 0.56 * longFade;
+          const longFade = 0.34 + 0.66 * Math.exp(-Math.pow((along - 400) / 9200, 2));
+          const c = orionDustPalette[Math.floor(rand() * orionDustPalette.length)];
+          dustCol[i * 3] = c.r * 0.34 * longFade;
+          dustCol[i * 3 + 1] = c.g * 0.38 * longFade;
+          dustCol[i * 3 + 2] = c.b * 0.50 * longFade;
         }
         const dustGeom = new THREE.BufferGeometry();
         dustGeom.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
         dustGeom.setAttribute('color', new THREE.BufferAttribute(dustCol, 3));
         orionDustMat = new THREE.PointsMaterial({
-          size: 900,
+          size: 1150,
           map: starGlowTex,
           vertexColors: true,
           transparent: true,
-          opacity: 0.16,
+          opacity: 0.11,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
         });
         armCloudGroup.add(new THREE.Points(dustGeom, orionDustMat));
 
-        orionArmPointsMat.userData = { baseOpacity: 0.78 };
-        orionDustMat.userData = { baseOpacity: 0.18 };
+        orionArmPointsMat.userData = { baseOpacity: 0.68 };
+        orionDustMat.userData = { baseOpacity: 0.11 };
 
         // 3. Full Milky Way Spiral Arms, Central Bar & Galactic Disk (Reid et al. 2019 positioning)
         // Galactic Center at (0, 0, -27000); Sol at (0, 0, 0). Pitch angle ~12.5 deg.
@@ -4344,10 +4368,10 @@
 
         // Uniform-R sampling along a logarithmic spiral yields exact uniform arc-length star & dust density
         const mwArms = [
-          { name: 'Perseus Arm', rSol: 33200, rMin: 7500, rMax: 50500, stars: 7200, dust: 420, width: 1850, colA: '#93c5fd', colB: '#38bdf8', dustHex: '#3b82f6', labelTheta: 0.12, labelCol: 'rgba(56, 189, 248, 0.70)' },
-          { name: 'Carina–Sagittarius Arm', rSol: 21200, rMin: 7000, rMax: 46000, stars: 6400, dust: 380, width: 1650, colA: '#e0e7ff', colB: '#fde68a', dustHex: '#6366f1', labelTheta: 0.08, labelCol: 'rgba(251, 191, 36, 0.68)' },
-          { name: 'Scutum–Centaurus Arm', rSol: 16200, rMin: 6800, rMax: 48500, stars: 7200, dust: 420, width: 1750, colA: '#bfdbfe', colB: '#fef3c7', dustHex: '#4f46e5', labelTheta: -0.18, labelCol: 'rgba(147, 197, 253, 0.68)' },
-          { name: 'Norma–Outer Arm', rSol: 11800, rMin: 6500, rMax: 44500, stars: 5200, dust: 320, width: 1550, colA: '#cbd5e1', colB: '#93c5fd', dustHex: '#475569', labelTheta: -0.35, labelCol: 'rgba(148, 163, 184, 0.64)' },
+          { name: 'Perseus Arm', rSol: 33200, rMin: 7500, rMax: 51500, stars: 10000, dust: 820, width: 2150, colA: '#93c5fd', colB: '#38bdf8', dustHex: '#3b82f6', labelTheta: 0.12, labelCol: 'rgba(56, 189, 248, 0.70)' },
+          { name: 'Carina–Sagittarius Arm', rSol: 21200, rMin: 7000, rMax: 47000, stars: 9000, dust: 760, width: 1950, colA: '#e0e7ff', colB: '#fde68a', dustHex: '#6366f1', labelTheta: 0.08, labelCol: 'rgba(251, 191, 36, 0.68)' },
+          { name: 'Scutum–Centaurus Arm', rSol: 16200, rMin: 6800, rMax: 49500, stars: 10000, dust: 820, width: 2050, colA: '#bfdbfe', colB: '#fef3c7', dustHex: '#4f46e5', labelTheta: -0.18, labelCol: 'rgba(147, 197, 253, 0.68)' },
+          { name: 'Norma–Outer Arm', rSol: 11800, rMin: 6500, rMax: 45500, stars: 7400, dust: 640, width: 1850, colA: '#cbd5e1', colB: '#93c5fd', dustHex: '#475569', labelTheta: -0.35, labelCol: 'rgba(148, 163, 184, 0.64)' },
         ];
 
         const mwStarPos = [];
@@ -4418,7 +4442,7 @@
         const cosB = Math.cos(barAngle), sinB = Math.sin(barAngle);
         const bulgeColA = new THREE.Color('#fef3c7');
         const bulgeColB = new THREE.Color('#f59e0b');
-        for (let i = 0; i < 5200; i++) {
+        for (let i = 0; i < 7400; i++) {
           const isCore = rand() < 0.48;
           let lx, lz, ly;
           if (isCore) {
@@ -4444,58 +4468,78 @@
           );
         }
         // Soft warm golden glow for the Galactic Center & Bar
-        for (let i = 0; i < 240; i++) {
-          const lx = gauss() * 2400;
-          const lz = gauss() * 7200;
+        for (let i = 0; i < 460; i++) {
+          const lx = gauss() * 2800;
+          const lz = gauss() * 7800;
           const rx = lx * cosB + lz * sinB;
           const rz = -lx * sinB + lz * cosB + GC_Z;
-          mwDustPos.push(rx, gauss() * 520, rz);
-          mwDustCol.push(0.95, 0.68, 0.24);
+          mwDustPos.push(rx, gauss() * 580, rz);
+          mwDustCol.push(0.95, 0.68, 0.26);
         }
 
-        // 5. Diffuse Inter-Arm Galactic Disk (eliminates cut-out edges)
-        for (let i = 0; i < 6000; i++) {
-          const R = Math.sqrt(rand()) * 48500;
+        // 5. Diffuse Inter-Arm Galactic Disk & Deep Halo (lush, continuous Milky Way volume)
+        for (let i = 0; i < 10500; i++) {
+          const R = Math.sqrt(rand()) * 51000;
           const a = rand() * Math.PI * 2;
-          mwStarPos.push(R * Math.sin(a), gauss() * 440, R * Math.cos(a) + GC_Z);
-          const fade = 0.24 + 0.28 * Math.exp(-R / 26000);
-          mwStarCol.push(0.72 * fade, 0.80 * fade, 0.96 * fade);
+          mwStarPos.push(R * Math.sin(a), gauss() * 520, R * Math.cos(a) + GC_Z);
+          const fade = 0.28 + 0.34 * Math.exp(-R / 28000);
+          mwStarCol.push(0.74 * fade, 0.83 * fade, 0.98 * fade);
         }
-        for (let i = 0; i < 180; i++) {
-          const R = 7000 + Math.sqrt(rand()) * 39000;
+        for (let i = 0; i < 680; i++) {
+          const R = 5000 + Math.sqrt(rand()) * 43000;
           const a = rand() * Math.PI * 2;
-          mwDustPos.push(R * Math.sin(a), gauss() * 320, R * Math.cos(a) + GC_Z);
-          mwDustCol.push(0.22, 0.30, 0.48);
+          mwDustPos.push(R * Math.sin(a), gauss() * 380, R * Math.cos(a) + GC_Z);
+          const dFade = 0.55 + 0.45 * Math.exp(-R / 30000);
+          mwDustCol.push(0.28 * dFade, 0.38 * dFade, 0.62 * dFade);
+        }
+        // Wide-field soft nebulosity along the Orion–Cygnus & Coalition trailing corridor
+        for (let i = 0; i < 120; i++) {
+          const along = (rand() - 0.56) * 18500;
+          const spurCenter = orionSpurRadialOffset(along);
+          const pt = spiralArcPoint(spurCenter + gauss() * 2400, along, 11.5);
+          mwDustPos.push(pt.x, gauss() * 340, pt.z);
+          const warmTint = rand() < 0.28;
+          mwDustCol.push(warmTint ? 0.42 : 0.26, warmTint ? 0.36 : 0.42, warmTint ? 0.54 : 0.68);
+        }
+        // Deep-space distant background halo stars (immersive depth at every tilt angle)
+        for (let i = 0; i < 3200; i++) {
+          const u = rand() * 2 - 1;
+          const phi = rand() * Math.PI * 2;
+          const rad = 105000 + rand() * 65000;
+          const s = Math.sqrt(1 - u * u);
+          mwStarPos.push(rad * s * Math.cos(phi), rad * u, rad * s * Math.sin(phi) + GC_Z * 0.5);
+          const hBright = 0.26 + rand() * 0.34;
+          mwStarCol.push(0.78 * hBright, 0.86 * hBright, 1.0 * hBright);
         }
 
         const mwStarGeom = new THREE.BufferGeometry();
         mwStarGeom.setAttribute('position', new THREE.Float32BufferAttribute(mwStarPos, 3));
         mwStarGeom.setAttribute('color', new THREE.Float32BufferAttribute(mwStarCol, 3));
         mwStarMat = new THREE.PointsMaterial({
-          size: 130,
+          size: 118,
           map: starGlowTex,
           vertexColors: true,
           transparent: true,
-          opacity: 0.78,
+          opacity: 0.66,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
         });
-        mwStarMat.userData = { baseOpacity: 0.78 };
+        mwStarMat.userData = { baseOpacity: 0.66 };
         armCloudGroup.add(new THREE.Points(mwStarGeom, mwStarMat));
 
         const mwDustGeom = new THREE.BufferGeometry();
         mwDustGeom.setAttribute('position', new THREE.Float32BufferAttribute(mwDustPos, 3));
         mwDustGeom.setAttribute('color', new THREE.Float32BufferAttribute(mwDustCol, 3));
         mwDustMat = new THREE.PointsMaterial({
-          size: 3200,
+          size: 2900,
           map: starGlowTex,
           vertexColors: true,
           transparent: true,
-          opacity: 0.22,
+          opacity: 0.12,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
         });
-        mwDustMat.userData = { baseOpacity: 0.22 };
+        mwDustMat.userData = { baseOpacity: 0.12 };
         armCloudGroup.add(new THREE.Points(mwDustGeom, mwDustMat));
 
         // Orion Arm Spine & Galactic Center Banners
@@ -5317,6 +5361,17 @@
             : new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.62 });
           const line = new THREE.Line(arcGeom, arcMat);
           if (isDashed) line.computeLineDistances();
+          const civA = getCivById(rel.fromCiv);
+          const civB = getCivById(rel.toCiv);
+          const dipCss = { alliance: '#10b981', trade: '#38bdf8', rivalry: '#f97316', contested: '#f43f5e' };
+          line.userData.diplomacy = {
+            fromName: civA ? civA.name : rel.fromCiv,
+            toName: civB ? civB.name : rel.toCiv,
+            type: rel.type || 'trade',
+            label: rel.label || 'Diplomatic Relation',
+            spanLy: span,
+            colorCss: dipCss[rel.type] || '#38bdf8',
+          };
           diplomacyGroup.add(line);
 
           // If Contested Space, render a crimson hatched contested-zone disk at the midpoint between the two polities
@@ -6132,7 +6187,9 @@
 
       domEl.addEventListener('wheel', (e) => {
         e.preventDefault();
-        zoomBy(Math.exp(e.deltaY * 0.00115));
+        const rawDelta = e.deltaMode === 1 ? e.deltaY * 24 : (e.deltaMode === 2 ? e.deltaY * 240 : e.deltaY);
+        const clamped = Math.max(-180, Math.min(180, rawDelta));
+        zoomBy(Math.exp(clamped * 0.00115));
       }, { passive: false });
 
       domEl.addEventListener('touchstart', (e) => {
@@ -6269,23 +6326,29 @@
           const tcEl = document.getElementById('territory-card');
           if (tcEl) tcEl.classList.add('hidden');
           selectObject(hitId, true);
-        } else if (!quickMeasureState.active && (state.selectedId || state.selectedSectorId)) {
-          state.selectedId = null;
-          state.selectedSectorId = null;
-          // Check if user clicked a 3D Tunnel Corridor line
+        } else if (!quickMeasureState.active) {
+          // Check if user clicked a 3D Tunnel Corridor line (works even with no star selected)
           if (state.showHyperlanes && hyperlaneGroup.children.length > 0) {
             raycaster.params.Line.threshold = Math.max(14, camCtrl.radius * 0.015);
             const cRes = raycaster.intersectObjects(hyperlaneGroup.children.filter((c) => c.visible), false);
             if (cRes.length > 0 && cRes[0].object.userData && cRes[0].object.userData.corridor) {
+              state.selectedId = null;
+              state.selectedSectorId = null;
+              renderInspector();
+              renderObjectList();
               openCorridorCard(cRes[0].object.userData.corridor);
               return;
             }
           }
-          ['territory-card', 'galactic-feature-card', 'compare-card', 'corridor-card'].forEach((id) => {
-            document.getElementById(id)?.classList.add('hidden');
-          });
-          renderInspector();
-          renderObjectList();
+          if (state.selectedId || state.selectedSectorId || !document.getElementById('corridor-card')?.classList.contains('hidden')) {
+            state.selectedId = null;
+            state.selectedSectorId = null;
+            ['territory-card', 'galactic-feature-card', 'compare-card', 'corridor-card'].forEach((id) => {
+              document.getElementById(id)?.classList.add('hidden');
+            });
+            renderInspector();
+            renderObjectList();
+          }
         }
       });
 
@@ -6324,10 +6387,28 @@
         document.getElementById('cor-tier-badge').textContent = tCfg.label;
         document.getElementById('cor-tier-badge').style.color = tCfg.colorCss;
         document.getElementById('cor-title').textContent = `${c.fromName} ↔ ${c.toName}`;
-        document.getElementById('cor-dist').textContent = `${c.distLy.toFixed(1)} ly`;
+        const fromObj = state.objects.find((o) => o.id === c.fromId);
+        const toObj = state.objects.find((o) => o.id === c.toId);
+        const dzCor = (fromObj && toObj) ? Math.round(toObj.pos.y - fromObj.pos.y) : null;
+        document.getElementById('cor-dist').textContent = dzCor !== null
+          ? `${c.distLy.toFixed(1)} ly · ΔZ ${dzCor >= 0 ? '+' : ''}${dzCor}`
+          : `${c.distLy.toFixed(1)} ly`;
         document.getElementById('cor-lag').textContent = `${Math.round(c.distLy).toLocaleString()} yr`;
         document.getElementById('cor-cadence').textContent = tCfg.cadence;
         document.getElementById('cor-era').textContent = eraObj ? `${eraObj.year}` : '2315 CE';
+        const subEl = document.getElementById('cor-sublight');
+        if (subEl && fromObj && toObj) {
+          const accelG = state.sublightAccelG || 0.333;
+          const pA = getStellarAstrophysics(fromObj);
+          const pB = getStellarAstrophysics(toObj);
+          const bA = computeFlipBurn(pA.legAu, accelG);
+          const bB = computeFlipBurn(pB.legAu, accelG);
+          const totAu = pA.legAu + pB.legAu;
+          const totDays = bA.days + bB.days;
+          subEl.textContent = `${totAu.toFixed(1)} AU · ${totDays.toFixed(1)} d @ ${accelG.toFixed(2)}g`;
+        } else if (subEl) {
+          subEl.textContent = '—';
+        }
         document.getElementById('cor-desc').textContent = tCfg.desc;
         document.getElementById('btn-cor-from').textContent = `Jump: ${c.fromName}`;
         document.getElementById('btn-cor-to').textContent = `Jump: ${c.toName}`;
@@ -6419,6 +6500,33 @@
             return;
           }
         }
+        // Check 3D Diplomatic Relations arc hover when layer is enabled
+        if (state.showDiplomacy && diplomacyGroup.children.length > 0 && hoverTooltipEl) {
+          raycaster.params.Line.threshold = Math.max(20, camCtrl.radius * 0.018);
+          const dipLines = diplomacyGroup.children.filter((c) => c.visible && c.userData && c.userData.diplomacy);
+          const dHits = raycaster.intersectObjects(dipLines, false);
+          if (dHits.length > 0 && dHits[0].object.userData.diplomacy) {
+            const d = dHits[0].object.userData.diplomacy;
+            domEl.style.cursor = 'pointer';
+            document.getElementById('ht-name').textContent = d.label;
+            document.getElementById('ht-dist').textContent = `${Math.round(d.spanLy).toLocaleString()} ly`;
+            document.getElementById('ht-dot').style.background = d.colorCss;
+            document.getElementById('ht-polity').textContent = `${d.fromName} ↔ ${d.toName}`;
+            document.getElementById('ht-worlds').textContent = `Diplomatic Status: ${d.type.charAt(0).toUpperCase() + d.type.slice(1)}`;
+            const dDelta = document.getElementById('ht-delta');
+            if (dDelta) {
+              const curEra = HISTORICAL_ERAS[state.activeEraIdx];
+              dDelta.textContent = curEra ? `Active in ${curEra.year} · ${curEra.name}` : 'Active diplomatic relation';
+              dDelta.classList.remove('hidden');
+            }
+            const x = Math.min(window.innerWidth - 245, e.clientX + 16);
+            const y = Math.max(70, Math.min(window.innerHeight - 95, e.clientY - 12));
+            hoverTooltipEl.style.left = `${x}px`;
+            hoverTooltipEl.style.top = `${y}px`;
+            hoverTooltipEl.classList.remove('hidden');
+            return;
+          }
+        }
         domEl.style.cursor = quickMeasureState.active ? 'crosshair' : 'grab';
         if (hoverTooltipEl) hoverTooltipEl.classList.add('hidden');
       });
@@ -6493,7 +6601,7 @@
       }
 
       function selectObject(objId, shouldFly = false) {
-        document.getElementById('galactic-feature-card')?.classList.add('hidden');
+        ['galactic-feature-card', 'corridor-card', 'compare-card'].forEach((id) => document.getElementById(id)?.classList.add('hidden'));
         const obj = state.objects.find((o) => o.id === objId);
         if (!obj) return;
         state.selectedId = objId;
@@ -7089,6 +7197,7 @@
         const route = computeOptimalFtlRoute(state.selectedId, state.measureTargetId);
         if (!route) {
           box.classList.add('hidden');
+          if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
           return;
         }
         const byId = new Map(state.objects.map((o) => [o.id, o]));
@@ -7123,11 +7232,11 @@
             ${warnHtml}
             <div class="flex items-center justify-between gap-2 px-2 py-1 rounded bg-slate-950/65 border border-slate-800/70">
               <span class="text-slate-400 truncate"><strong class="text-emerald-300 font-mono">P1</strong> ${originName} → Rim (${route.depLegAu.toFixed(1)} AU)</span>
-              <span class="font-mono text-slate-200 shrink-0 tabular-nums">${formatFtlDays(route.depBurn.days)} · ${route.depBurn.vPeakPctC.toFixed(2)}%c</span>
+              <span class="font-mono text-slate-200 shrink-0 tabular-nums">${formatFtlDays(route.depBurn.days)}</span>
             </div>
             <div class="flex items-center justify-between gap-2 px-2 py-1 rounded bg-slate-950/65 border border-slate-800/70">
               <span class="text-slate-400 truncate"><strong class="text-emerald-300 font-mono">P3</strong> Rim → ${destName} (${route.arrLegAu.toFixed(1)} AU)</span>
-              <span class="font-mono text-slate-200 shrink-0 tabular-nums">${formatFtlDays(route.arrBurn.days)} · ${route.arrBurn.vPeakPctC.toFixed(2)}%c</span>
+              <span class="font-mono text-slate-200 shrink-0 tabular-nums">${formatFtlDays(route.arrBurn.days)}</span>
             </div>`;
         }
 
@@ -7171,11 +7280,15 @@
                   rebuildVectors();
                   updateMeasureReadout();
                 }
+              } else if (id) {
+                const sameObj = byId.get(id);
+                if (sameObj) camCtrl.desiredTarget.copy(sameObj.pos);
               }
             });
           });
         }
         box.classList.remove('hidden');
+        if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
       }
 
       // Autocomplete & Search
@@ -7304,6 +7417,34 @@
               });
               dropdownEl.appendChild(item);
             });
+
+          ismLabelAnchors
+            .map((a) => a.feat)
+            .filter((feat) => feat && (feat.name.toLowerCase().includes(q) || (feat.kind && feat.kind.toLowerCase().includes(q))))
+            .slice(0, 2)
+            .forEach((feat) => {
+              const item = document.createElement('button');
+              item.type = 'button';
+              item.dataset.acItem = '1';
+              item.className = 'w-full px-3 py-2 text-left hover:bg-slate-800/90 flex items-center justify-between gap-2 transition border-b border-slate-800/50';
+              item.innerHTML = `
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${feat.color || '#38bdf8'}"></span>
+                  <div class="min-w-0">
+                    <div class="text-xs font-medium text-sky-100 truncate">${feat.name}</div>
+                    <div class="text-[10px] text-slate-400 truncate">${feat.kind || 'Galactic Landmark'}</div>
+                  </div>
+                </div>
+                <span class="text-[9.5px] font-mono uppercase px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-200 border border-cyan-400/35 shrink-0">Landmark</span>
+              `;
+              item.addEventListener('click', () => {
+                searchInput.value = '';
+                dropdownEl.classList.add('hidden');
+                if (!state.showIsm && typeof setIsmAndLandmarksVisible === 'function') setIsmAndLandmarksVisible(true);
+                openGalacticFeatureCard(feat);
+              });
+              dropdownEl.appendChild(item);
+            });
         }
 
         const matches = pool.filter((o) => {
@@ -7342,7 +7483,10 @@
             </div>
             <span class="text-[11px] font-mono text-indigo-300 shrink-0">${obj.distLy.toLocaleString()} ly</span>
           `;
+          item.addEventListener('mouseenter', () => { listHoveredStarId = obj.id; });
+          item.addEventListener('mouseleave', () => { if (listHoveredStarId === obj.id) listHoveredStarId = null; });
           item.addEventListener('click', () => {
+            listHoveredStarId = null;
             searchInput.value = '';
             dropdownEl.classList.add('hidden');
             selectObject(obj.id, true);
@@ -8219,26 +8363,29 @@
           if (solarCircleMat) solarCircleMat.opacity = keyHighlight.type === 'solar' ? 0.92 : (0.12 + 0.16 * tZoom);
         }
 
-        // Zoom-adaptive Milky Way & Orion Arm cloud scaling with 3-step Starfield Contrast control
+        // Zoom- and tilt-adaptive Milky Way & Orion Arm scaling (attenuates edge-on additive stacking)
         const tGal = THREE.MathUtils.clamp((camCtrl.radius - 6000) / 38000, 0, 1);
-        const sfMult = state.starfieldContrast === 'minimal' ? 0.38 : state.starfieldContrast === 'rich' ? 1.45 : 1.0;
+        const edgeFactor = Math.pow(Math.sin(camCtrl.phi), 4);
+        const dustTiltFade = 1 - 0.62 * edgeFactor;
+        const starTiltFade = 1 - 0.34 * edgeFactor;
+        const sfMult = state.starfieldContrast === 'minimal' ? 0.38 : state.starfieldContrast === 'rich' ? 1.38 : 1.0;
         if (mwStarMat) {
-          mwStarMat.size = 95 + 195 * tGal;
-          const baseOp = (mwStarMat.userData && mwStarMat.userData.baseOpacity) || 0.78;
-          mwStarMat.opacity = Math.min(1.0, baseOp * (0.72 + 0.28 * tGal) * sfMult);
+          mwStarMat.size = 92 + 165 * tGal;
+          const baseOp = (mwStarMat.userData && mwStarMat.userData.baseOpacity) || 0.66;
+          mwStarMat.opacity = Math.min(0.92, baseOp * (0.74 + 0.26 * tGal) * starTiltFade * sfMult);
         }
         if (mwDustMat) {
-          mwDustMat.size = 2400 + 2800 * tGal;
-          const baseOp = (mwDustMat.userData && mwDustMat.userData.baseOpacity) || 0.22;
-          mwDustMat.opacity = Math.min(0.65, baseOp * (0.68 + 0.32 * tGal) * sfMult);
+          mwDustMat.size = 2400 + 2500 * tGal;
+          const baseOp = (mwDustMat.userData && mwDustMat.userData.baseOpacity) || 0.12;
+          mwDustMat.opacity = Math.min(0.28, baseOp * (0.72 + 0.28 * tGal) * dustTiltFade * sfMult);
         }
         if (orionArmPointsMat) {
-          const baseOp = (orionArmPointsMat.userData && orionArmPointsMat.userData.baseOpacity) || 0.78;
-          orionArmPointsMat.opacity = Math.min(1.0, baseOp * (1 - 0.58 * tGal) * sfMult);
+          const baseOp = (orionArmPointsMat.userData && orionArmPointsMat.userData.baseOpacity) || 0.68;
+          orionArmPointsMat.opacity = Math.min(0.92, baseOp * (1 - 0.56 * tGal) * starTiltFade * sfMult);
         }
         if (orionDustMat) {
-          const baseOp = (orionDustMat.userData && orionDustMat.userData.baseOpacity) || 0.18;
-          orionDustMat.opacity = Math.min(0.55, baseOp * (1 - 0.62 * tGal) * sfMult);
+          const baseOp = (orionDustMat.userData && orionDustMat.userData.baseOpacity) || 0.11;
+          orionDustMat.opacity = Math.min(0.24, baseOp * (1 - 0.58 * tGal) * dustTiltFade * sfMult);
         }
         if (state.showLikelyHz) {
           Object.values(likelyHzClouds).forEach((pts) => {
@@ -9158,6 +9305,15 @@
         if (activeTerritorySectorId && !document.getElementById('territory-card')?.classList.contains('hidden')) {
           openTerritoryCard(activeTerritorySectorId);
         }
+        if (compareState.idA && compareState.idB && !document.getElementById('compare-card')?.classList.contains('hidden')) {
+          openSystemCompare(compareState.idA, compareState.idB);
+        }
+        if (quickMeasureState.fromId && quickMeasureState.toId) {
+          renderQuickMeasureArc(quickMeasureState.fromId, quickMeasureState.toId);
+        }
+        if (!document.getElementById('reader-modal')?.classList.contains('hidden') && typeof renderAstrogationLedger === 'function') {
+          renderAstrogationLedger();
+        }
         renderDiplomacyAndEras();
         if (announce) showToast(`${era.name} (${era.year}): ${era.summary}`, 'info');
       }
@@ -9270,23 +9426,43 @@
             ctx.fillText(text, x, y);
           });
         }
+        if (state.showIsm && state.showLabels) {
+          ismLabelAnchors.forEach((a) => {
+            if (!a.el || a.el.style.display === 'none') return;
+            const x = parseFloat(a.el.style.left) * dpr;
+            const y = parseFloat(a.el.style.top) * dpr;
+            const txt = a.feat ? a.feat.name : a.el.textContent;
+            ctx.font = `500 ${Math.round(9.5 * dpr)}px "JetBrains Mono", monospace`;
+            const tw = ctx.measureText(txt).width + 12 * dpr;
+            const th = 16 * dpr;
+            ctx.fillStyle = 'rgba(4, 12, 24, 0.76)';
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+            ctx.lineWidth = 0.9 * dpr;
+            ctx.beginPath();
+            ctx.roundRect(x - tw / 2, y - th / 2, tw, th, 4 * dpr);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#bae6fd';
+            ctx.fillText(txt, x, y);
+          });
+        }
         if (state.showLabels) {
           objectVisuals.forEach((v) => {
             if (v.labelEl.style.display === 'none') return;
             const x = parseFloat(v.labelEl.style.left) * dpr;
             const y = parseFloat(v.labelEl.style.top) * dpr;
             const txt = v.obj.alias || v.obj.name;
-            ctx.font = `600 ${Math.round(11 * dpr)}px Inter, sans-serif`;
+            ctx.font = `600 ${Math.round(11 * dpr)}px "IBM Plex Sans", sans-serif`;
             const tw = ctx.measureText(txt).width + 14 * dpr;
             const th = 19 * dpr;
-            ctx.fillStyle = 'rgba(5, 35, 27, 0.84)';
-            ctx.strokeStyle = 'rgba(16, 185, 129, 0.65)';
+            ctx.fillStyle = 'rgba(7, 13, 24, 0.88)';
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.58)';
             ctx.lineWidth = 1 * dpr;
             ctx.beginPath();
             ctx.roundRect(x - tw / 2, y - th, tw, th, 5 * dpr);
             ctx.fill();
             ctx.stroke();
-            ctx.fillStyle = '#ecfdf5';
+            ctx.fillStyle = '#e0f2fe';
             ctx.fillText(txt, x, y - th / 2);
           });
         }
@@ -9588,6 +9764,7 @@
       const orreryCtrl = { playing: true, simTime: 0, lastTs: null, scaleMode: 'log', speed: 1 };
       let orreryObj = null;
       let orrerySelectedPlanet = '';
+      let orreryHoveredBodyName = null;
       let orreryHitTargets = [];
 
       const SOL_PLANET_AU = {
@@ -10207,6 +10384,38 @@
             }
           }
           ctx.restore();
+          if (orreryHoveredBodyName) {
+            const hPos = bodyMetaPos.get(orreryHoveredBodyName) || bodyPositions.get(orreryHoveredBodyName);
+            if (hPos) {
+              ctx.save();
+              ctx.strokeStyle = 'rgba(103, 232, 249, 0.92)';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.arc(hPos.x, hPos.y, 11.5, 0, Math.PI * 2);
+              ctx.stroke();
+              let hLabel = orreryHoveredBodyName;
+              if (typeof hPos.au === 'number' && Number.isFinite(hPos.au)) {
+                const pYr = Math.sqrt(Math.pow(Math.max(0.01, hPos.au), 3) / Math.max(0.08, prof.massMsun));
+                const pStr = pYr < 1.5 ? `${Math.round(pYr * 365.25)} d` : `${pYr.toFixed(1)} yr`;
+                hLabel = `${orreryHoveredBodyName} · ${hPos.au.toFixed(2)} AU · ${pStr}`;
+              }
+              ctx.font = '600 9.5px "JetBrains Mono", monospace';
+              const htw = ctx.measureText(hLabel).width + 12;
+              const htx = Math.max(8, Math.min(w - htw - 8, hPos.x - htw / 2));
+              const hty = hPos.y > 32 ? hPos.y - 26 : hPos.y + 15;
+              ctx.fillStyle = 'rgba(2, 6, 23, 0.92)';
+              ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.roundRect(htx, hty, htw, 17, 4);
+              ctx.fill();
+              ctx.stroke();
+              ctx.fillStyle = '#e0f2fe';
+              ctx.textAlign = 'left';
+              ctx.fillText(hLabel, htx + 6, hty + 11.5);
+              ctx.restore();
+            }
+          }
           orreryAnimId = requestAnimationFrame(drawOrrery);
         };
         if (orreryAnimId) cancelAnimationFrame(orreryAnimId);
@@ -10527,6 +10736,17 @@
       }
 
       let latestLedgerBbcode = '';
+      const ledgerSortState = { sec: { key: null, dir: 1 }, hub: { key: 'links', dir: -1 } };
+      document.querySelectorAll('[data-ledger-sort]').forEach((th) => {
+        th.dataset.baseLabel = th.textContent.trim();
+        th.addEventListener('click', () => {
+          const [tbl, key] = th.dataset.ledgerSort.split(':');
+          const cur = ledgerSortState[tbl];
+          if (cur.key === key) cur.dir *= -1;
+          else { cur.key = key; cur.dir = (key === 'name' || key === 'polity' || key === 'capital') ? 1 : -1; }
+          renderAstrogationLedger();
+        });
+      });
 
       function renderAstrogationLedger() {
         const secBody = document.getElementById('ledger-sectors-body');
@@ -10546,8 +10766,41 @@
           '[table][tr][th]Sector[/th][th]Polity[/th][th]Systems / HZ[/th][th]3D Diameter[/th][th]Corridors (I/II/III)[/th][th]Capital[/th][/tr]',
         ];
 
+        document.querySelectorAll('[data-ledger-sort]').forEach((th) => {
+          const [tbl, key] = th.dataset.ledgerSort.split(':');
+          const st = ledgerSortState[tbl];
+          const base = th.dataset.baseLabel || th.textContent.replace(/[▲▼]/g, '').trim();
+          th.textContent = st && st.key === key ? `${base} ${st.dir > 0 ? '▲' : '▼'}` : base;
+          th.classList.toggle('text-cyan-200', Boolean(st && st.key === key));
+        });
+
         secBody.innerHTML = '';
-        FEDERATION_SECTORS.forEach((sec) => {
+        const secEntries = FEDERATION_SECTORS.map((sec) => {
+          const civ = getCivById(sec.civId);
+          const worlds = state.objects.filter((o) => o.sectorId === sec.id);
+          const wIds = new Set(worlds.map((w) => w.id));
+          let links = 0;
+          activeRoutes.forEach((r) => { if (wIds.has(r.from) || wIds.has(r.to)) links++; });
+          let maxDiam = 0;
+          for (let i = 0; i < worlds.length; i++) {
+            for (let j = i + 1; j < worlds.length; j++) {
+              const d = worlds[i].pos.distanceTo(worlds[j].pos);
+              if (d > maxDiam) maxDiam = d;
+            }
+          }
+          const cap = byId.get(sec.capitalId) || worlds[0];
+          return { sec, polity: civ ? civ.name : 'Independent', systems: worlds.length, span: maxDiam, links, capital: cap ? (cap.alias || cap.name) : '' };
+        });
+        if (ledgerSortState.sec.key) {
+          const { key, dir } = ledgerSortState.sec;
+          secEntries.sort((a, b) => {
+            if (key === 'name') return a.sec.name.localeCompare(b.sec.name) * dir;
+            if (key === 'polity') return a.polity.localeCompare(b.polity) * dir;
+            if (key === 'capital') return a.capital.localeCompare(b.capital) * dir;
+            return ((a[key] || 0) - (b[key] || 0)) * dir;
+          });
+        }
+        secEntries.map((e) => e.sec).forEach((sec) => {
           const civ = getCivById(sec.civId);
           const worlds = state.objects.filter((o) => o.sectorId === sec.id);
           const hzCount = worlds.reduce((acc, w) => acc + ((w.hzPlanets && w.hzPlanets.length) || 0), 0);
@@ -10604,6 +10857,20 @@
           .filter((x) => x.obj)
           .sort((a, b) => b.trunks - a.trunks || b.total - a.total || a.obj.distLy - b.obj.distLy)
           .slice(0, 12);
+        if (ledgerSortState.hub.key) {
+          const { key, dir } = ledgerSortState.hub;
+          topHubs.sort((a, b) => {
+            if (key === 'name') return (a.obj.alias || a.obj.name).localeCompare(b.obj.alias || b.obj.name) * dir;
+            if (key === 'polity') {
+              const ca = getCivById((FEDERATION_SECTORS.find((s) => s.id === a.obj.sectorId) || {}).civId)?.name || 'Unaligned';
+              const cb = getCivById((FEDERATION_SECTORS.find((s) => s.id === b.obj.sectorId) || {}).civId)?.name || 'Unaligned';
+              return ca.localeCompare(cb) * dir;
+            }
+            if (key === 'rim') return (getStellarAstrophysics(a.obj).rimAu - getStellarAstrophysics(b.obj).rimAu) * dir;
+            if (key === 'lag') return (a.obj.distLy - b.obj.distLy) * dir;
+            return ((a.trunks * 10 + a.total) - (b.trunks * 10 + b.total)) * dir;
+          });
+        }
 
         hubBody.innerHTML = '';
         topHubs.forEach(({ obj, total, trunks }) => {
@@ -10852,6 +11119,7 @@
             if (CIVILIZATIONS.some((c) => c.id === isoId)) {
               state.isolatedCivId = isoId;
               renderMapKeyPolities();
+              renderObjectList();
             }
           }
           if (params.get('hull') === 'circle' || params.get('hull') === 'organic') {
@@ -10928,15 +11196,24 @@
         copyTextSafe(url, `Copied WorldAnvil Route URL (${fromObj?.alias || fromObj?.name || state.selectedId} → ${toObj?.alias || toObj?.name || state.measureTargetId})!`);
       });
 
-      // Orrery Canvas Hover & Click -> Select Planet or Station & Load Telemetry + Lore
+      // Orrery Canvas Hover & Click -> Select Planet or Station (Shift+Click sets Leg Destination)
       const orreryCanvasEl = document.getElementById('orrery-canvas');
       orreryCanvasEl.addEventListener('mousemove', (e) => {
-        if (!orreryObj || orreryHitTargets.length === 0) { orreryCanvasEl.style.cursor = 'default'; return; }
+        if (!orreryObj || orreryHitTargets.length === 0) {
+          orreryCanvasEl.style.cursor = 'default';
+          orreryHoveredBodyName = null;
+          return;
+        }
         const rect = orreryCanvasEl.getBoundingClientRect();
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
-        const hit = orreryHitTargets.some((h) => Math.hypot(mx - h.x, my - h.y) <= h.r);
+        const hit = orreryHitTargets.find((h) => Math.hypot(mx - h.x, my - h.y) <= h.r) || null;
+        orreryHoveredBodyName = hit ? hit.name : null;
         orreryCanvasEl.style.cursor = hit ? 'pointer' : 'default';
+      });
+      orreryCanvasEl.addEventListener('mouseleave', () => {
+        orreryHoveredBodyName = null;
+        orreryCanvasEl.style.cursor = 'default';
       });
       orreryCanvasEl.addEventListener('click', (e) => {
         if (!orreryObj || orreryHitTargets.length === 0) return;
@@ -10946,6 +11223,19 @@
         for (let i = 0; i < orreryHitTargets.length; i++) {
           const h = orreryHitTargets[i];
           if (Math.hypot(mx - h.x, my - h.y) <= h.r) {
+            if (e.shiftKey) {
+              const fromSel = document.getElementById('orrery-leg-from');
+              const toSel = document.getElementById('orrery-leg-to');
+              if (toSel && Array.from(toSel.options).some((o) => o.value === h.name)) {
+                if (fromSel && orrerySelectedPlanet && orrerySelectedPlanet !== h.name && Array.from(fromSel.options).some((o) => o.value === orrerySelectedPlanet)) {
+                  fromSel.value = orrerySelectedPlanet;
+                }
+                toSel.value = h.name;
+                updateOrreryFusionCalc();
+                showToast(`Orrery transit leg set to ${h.name}.`, 'info');
+                return;
+              }
+            }
             orrerySelectedPlanet = h.name;
             const pSel = document.getElementById('orrery-planet-select');
             if (pSel && Array.from(pSel.options).some((o) => o.value === h.name)) {
@@ -11003,18 +11293,23 @@
         if (!orreryObj) return;
         const srcCanvas = document.getElementById('orrery-canvas');
         if (!srcCanvas) return;
-        const w = Math.max(960, srcCanvas.width);
-        const h = Math.max(720, srcCanvas.height + 140);
+        const w = 1280;
+        const h = 880;
         const out = document.createElement('canvas');
         out.width = w;
         out.height = h;
         const ctx = out.getContext('2d');
         ctx.fillStyle = '#030712';
         ctx.fillRect(0, 0, w, h);
-        // Draw Orrery centered
-        const ox = Math.floor((w - srcCanvas.width) / 2);
-        const oy = 84;
-        ctx.drawImage(srcCanvas, ox, oy);
+        // Draw Orrery scaled cleanly inside the framed astrogation viewport (HiDPI-safe)
+        const availW = w - 64;
+        const availH = h - 148;
+        const scale = Math.min(availW / Math.max(1, srcCanvas.width), availH / Math.max(1, srcCanvas.height));
+        const drawW = Math.round(srcCanvas.width * scale);
+        const drawH = Math.round(srcCanvas.height * scale);
+        const ox = Math.floor((w - drawW) / 2);
+        const oy = 86 + Math.floor((availH - drawH) / 2);
+        ctx.drawImage(srcCanvas, ox, oy, drawW, drawH);
         // Hard Sci-Fi Astrogation Frame
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
         ctx.lineWidth = 1.5;
@@ -11111,28 +11406,28 @@
         if (orionArmPointsMat) {
           orionArmPointsMat.blending = blendMode;
           orionArmPointsMat.color.setHex(cfg.armPts);
-          orionArmPointsMat.userData = { baseOpacity: isLight ? 0.65 : 0.78 };
+          orionArmPointsMat.userData = { baseOpacity: isLight ? 0.56 : 0.68 };
           orionArmPointsMat.opacity = orionArmPointsMat.userData.baseOpacity;
           orionArmPointsMat.needsUpdate = true;
         }
         if (orionDustMat) {
           orionDustMat.blending = blendMode;
           orionDustMat.color.setHex(cfg.armDust);
-          orionDustMat.userData = { baseOpacity: isLight ? 0.14 : 0.18 };
+          orionDustMat.userData = { baseOpacity: isLight ? 0.10 : 0.11 };
           orionDustMat.opacity = orionDustMat.userData.baseOpacity;
           orionDustMat.needsUpdate = true;
         }
         if (mwStarMat) {
           mwStarMat.blending = blendMode;
           mwStarMat.color.setHex(cfg.mwStars);
-          mwStarMat.userData = { baseOpacity: isLight ? 0.62 : 0.78 };
+          mwStarMat.userData = { baseOpacity: isLight ? 0.56 : 0.66 };
           mwStarMat.opacity = mwStarMat.userData.baseOpacity;
           mwStarMat.needsUpdate = true;
         }
         if (mwDustMat) {
           mwDustMat.blending = blendMode;
           mwDustMat.color.setHex(cfg.mwDust);
-          mwDustMat.userData = { baseOpacity: isLight ? 0.18 : 0.22 };
+          mwDustMat.userData = { baseOpacity: isLight ? 0.11 : 0.12 };
           mwDustMat.opacity = mwDustMat.userData.baseOpacity;
           mwDustMat.needsUpdate = true;
         }
@@ -11198,12 +11493,17 @@
         const capBtn = document.getElementById('tc-capital-btn');
         if (capObj) {
           capBtn.textContent = capObj.alias || capObj.name;
+          capBtn.onmouseenter = () => { listHoveredStarId = capObj.id; };
+          capBtn.onmouseleave = () => { if (listHoveredStarId === capObj.id) listHoveredStarId = null; };
           capBtn.onclick = () => {
+            listHoveredStarId = null;
             document.getElementById('territory-card').classList.add('hidden');
             selectObject(capObj.id, true);
           };
         } else {
           capBtn.textContent = 'Unassigned';
+          capBtn.onmouseenter = null;
+          capBtn.onmouseleave = null;
           capBtn.onclick = null;
         }
 
@@ -11265,7 +11565,10 @@
           pill.type = 'button';
           pill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-200 transition';
           pill.textContent = w.alias || w.name;
+          pill.addEventListener('mouseenter', () => { listHoveredStarId = w.id; });
+          pill.addEventListener('mouseleave', () => { if (listHoveredStarId === w.id) listHoveredStarId = null; });
           pill.addEventListener('click', () => {
+            listHoveredStarId = null;
             document.getElementById('territory-card').classList.add('hidden');
             selectObject(w.id, true);
           });
@@ -11318,7 +11621,9 @@
       function openGalacticFeatureCard(feat) {
         if (!feat) return;
         activeGalacticFeature = feat;
-        document.getElementById('territory-card')?.classList.add('hidden');
+        ['territory-card', 'corridor-card', 'compare-card'].forEach((id) => {
+          document.getElementById(id)?.classList.add('hidden');
+        });
         state.selectedId = null;
         state.selectedSectorId = null;
         renderInspector();
@@ -11333,11 +11638,40 @@
         document.getElementById('gf-lore-input').value = loreVal;
         const roEl = document.getElementById('gf-lore-readonly');
         if (roEl) roEl.textContent = loreVal || 'No expedition notes recorded yet.';
+        const nearEl = document.getElementById('gf-nearest-systems');
+        if (nearEl && feat.pos) {
+          nearEl.innerHTML = '';
+          const nearest = state.objects
+            .map((o) => ({ o, dist: o.pos.distanceTo(feat.pos), dz: Math.round(o.pos.y - feat.pos.y) }))
+            .sort((a, b) => a.dist - b.dist)
+            .slice(0, 3);
+          nearest.forEach(({ o, dist, dz }) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full px-2 py-1.5 rounded-lg bg-slate-950/70 hover:bg-slate-800/85 border border-slate-800/80 flex items-center justify-between gap-2 text-left transition';
+            btn.innerHTML = `
+              <span class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:${o.color || '#38bdf8'}"></span>
+                <span class="text-[11px] font-medium text-slate-100 truncate">${o.alias || o.name}</span>
+              </span>
+              <span class="text-[9.5px] font-mono text-cyan-200 tabular-nums shrink-0">${Math.round(dist).toLocaleString()} ly · ΔZ ${dz >= 0 ? '+' : ''}${dz}</span>
+            `;
+            btn.addEventListener('mouseenter', () => { listHoveredStarId = o.id; });
+            btn.addEventListener('mouseleave', () => { if (listHoveredStarId === o.id) listHoveredStarId = null; });
+            btn.addEventListener('click', () => {
+              listHoveredStarId = null;
+              document.getElementById('galactic-feature-card')?.classList.add('hidden');
+              selectObject(o.id, true);
+            });
+            nearEl.appendChild(btn);
+          });
+        }
         document.getElementById('galactic-feature-card').classList.remove('hidden');
 
         if (feat.pos) {
           camCtrl.desiredTarget.copy(feat.pos);
-          if (feat.zoomRadius) camCtrl.desiredRadius = feat.zoomRadius;
+          const targetRad = feat.zoomRadius || feat.camRadius;
+          if (targetRad) camCtrl.desiredRadius = targetRad;
         }
       }
 
@@ -11364,6 +11698,7 @@
       function stopRouteFlythrough() {
         if (routeFlyTimer) { clearTimeout(routeFlyTimer); routeFlyTimer = null; }
         routeFlyActive = false;
+        listHoveredStarId = null;
         const lbl = document.getElementById('btn-fly-route-label');
         if (lbl) lbl.textContent = 'Fly Along Route';
       }
@@ -11392,6 +11727,7 @@
             return;
           }
           const star = stops[idx];
+          listHoveredStarId = star.id;
           camCtrl.desiredTarget.copy(star.pos);
           const nextStar = stops[idx + 1];
           const legDist = nextStar ? star.pos.distanceTo(nextStar.pos) : 600;
@@ -11470,7 +11806,7 @@
         if (sumEl) {
           const commStr = route ? `${route.bestDays.toFixed(1)}d comm` : '—';
           const dirStr = route ? `${route.directDays.toFixed(1)}d direct` : '—';
-          sumEl.textContent = `${Math.round(sepLy).toLocaleString()} ly (ΔZ ${dzCmp >= 0 ? '+' : ''}${dzCmp} ly) · Radio ${Math.round(cmpSepLy).toLocaleString()} yr · ${commStr} · ${dirStr}`;
+          sumEl.textContent = `${Math.round(sepLy).toLocaleString()} ly (ΔZ ${dzCmp >= 0 ? '+' : ''}${dzCmp} ly) · Radio ${Math.round(sepLy).toLocaleString()} yr · ${commStr} · ${dirStr}`;
         }
 
         const buildCol = (obj) => {
@@ -11620,6 +11956,7 @@
           banner.querySelector('button').addEventListener('click', () => {
             state.isolatedCivId = null;
             renderMapKeyPolities();
+            renderObjectList();
             if (state.showElevProfile) renderElevationProfile();
           });
           box.appendChild(banner);
@@ -11642,6 +11979,7 @@
             e.stopPropagation();
             state.isolatedCivId = isIso ? null : civ.id;
             renderMapKeyPolities();
+            renderObjectList();
             if (state.showElevProfile) renderElevationProfile();
             showToast(state.isolatedCivId ? `Isolated ${civ.name}.` : 'Showing all polities.', 'info');
           });
@@ -11709,10 +12047,13 @@
       });
 
       // Custom Camera Bookmarks (localStorage persisted)
-      const BOOKMARKS_KEY = 'orion_atlas_bookmarks_v1';
+      const BOOKMARKS_KEY = 'orion_atlas_bookmarks_v2';
       const DEFAULT_BOOKMARKS = [
-        { name: 'Federation Core Corridor', target: { x: 700, y: 0, z: 250 }, radius: 4600, theta: -0.35, phi: 0.72 },
-        { name: 'Milky Way Panorama', target: { x: 0, y: 0, z: -25000 }, radius: 62000, theta: -0.22, phi: 0.56 },
+        { name: 'Federation', target: { x: 700, y: 0, z: 250 }, radius: 4600, theta: -0.35, phi: 0.72 },
+        { name: 'Coalition', target: { x: -6077, y: 18, z: -2603 }, radius: 3200, theta: -0.35, phi: 0.72 },
+        { name: 'Orion Arm', target: { x: -2400, y: 60, z: -1250 }, radius: 11800, theta: -0.18, phi: 0.62 },
+        { name: 'Plate', target: { x: 700, y: 0, z: 250 }, radius: 7200, theta: 0, phi: 0.06 },
+        { name: 'Cross-Sec', target: { x: 700, y: 0, z: 250 }, radius: 4600, theta: 0.28, phi: 1.54, showZStems: true },
       ];
       function loadBookmarks() {
         try {
@@ -11721,6 +12062,17 @@
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed) && parsed.length > 0) return parsed;
           }
+          // Migrate any user-created custom bookmarks from v1 while replacing old defaults
+          const legacyRaw = localStorage.getItem('orion_atlas_bookmarks_v1');
+          const oldDefaults = new Set(['Federation Core Corridor', 'Generation Coalition (Pelagia)', 'Milky Way Panorama']);
+          const fresh = DEFAULT_BOOKMARKS.map((b) => ({ ...b, target: { ...b.target } }));
+          if (legacyRaw) {
+            const legacy = JSON.parse(legacyRaw);
+            if (Array.isArray(legacy)) {
+              legacy.filter((b) => b && b.name && !oldDefaults.has(b.name)).forEach((b) => fresh.push(b));
+            }
+          }
+          return fresh;
         } catch (_) {}
         return DEFAULT_BOOKMARKS.map((b) => ({ ...b, target: { ...b.target } }));
       }
@@ -11754,8 +12106,10 @@
             if (bm.isolatedCivId !== undefined && bm.isolatedCivId !== state.isolatedCivId) {
               state.isolatedCivId = bm.isolatedCivId || null;
               renderMapKeyPolities();
+              renderObjectList();
               if (state.showElevProfile) renderElevationProfile();
             }
+            if (bm.showZStems && typeof setZStemsVisible === 'function') setZStemsVisible(true);
             camCtrl.desiredTarget.set(bm.target.x, bm.target.y, bm.target.z);
             camCtrl.desiredRadius = bm.radius;
             camCtrl.desiredTheta = bm.theta;
@@ -11786,6 +12140,18 @@
           if (lp) lp.classList.add('hidden');
         });
       }
+      document.getElementById('new-bookmark-name')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('btn-save-bookmark')?.click();
+        }
+      });
+      document.getElementById('btn-reset-bookmarks')?.addEventListener('click', () => {
+        cameraBookmarks = DEFAULT_BOOKMARKS.map((b) => ({ ...b, target: { ...b.target } }));
+        saveBookmarks(cameraBookmarks);
+        renderBookmarksList();
+        showToast('Restored default camera bookmarks.', 'info');
+      });
       document.getElementById('btn-save-bookmark').addEventListener('click', () => {
         const inp = document.getElementById('new-bookmark-name');
         const name = (inp.value || '').trim() || `View ${cameraBookmarks.length + 1}`;
@@ -11898,13 +12264,21 @@
       document.getElementById('btn-close-corridor-card')?.addEventListener('click', () => {
         document.getElementById('corridor-card')?.classList.add('hidden');
       });
-      document.getElementById('btn-cor-from')?.addEventListener('click', () => {
+      const btnCorFrom = document.getElementById('btn-cor-from');
+      const btnCorTo = document.getElementById('btn-cor-to');
+      btnCorFrom?.addEventListener('mouseenter', () => { if (activeCorridorData) listHoveredStarId = activeCorridorData.fromId; });
+      btnCorFrom?.addEventListener('mouseleave', () => { if (activeCorridorData && listHoveredStarId === activeCorridorData.fromId) listHoveredStarId = null; });
+      btnCorFrom?.addEventListener('click', () => {
         if (!activeCorridorData) return;
+        listHoveredStarId = null;
         document.getElementById('corridor-card')?.classList.add('hidden');
         selectObject(activeCorridorData.fromId, true);
       });
-      document.getElementById('btn-cor-to')?.addEventListener('click', () => {
+      btnCorTo?.addEventListener('mouseenter', () => { if (activeCorridorData) listHoveredStarId = activeCorridorData.toId; });
+      btnCorTo?.addEventListener('mouseleave', () => { if (activeCorridorData && listHoveredStarId === activeCorridorData.toId) listHoveredStarId = null; });
+      btnCorTo?.addEventListener('click', () => {
         if (!activeCorridorData) return;
+        listHoveredStarId = null;
         document.getElementById('corridor-card')?.classList.add('hidden');
         selectObject(activeCorridorData.toId, true);
       });
@@ -11936,15 +12310,22 @@
         const oNm = byId.get(state.selectedId)?.alias || byId.get(state.selectedId)?.name || state.selectedId;
         const dNm = byId.get(state.measureTargetId)?.alias || byId.get(state.measureTargetId)?.name || state.measureTargetId;
         const activeEra = HISTORICAL_ERAS[state.activeEraIdx];
+        const origObj = byId.get(state.selectedId);
+        const destObj = byId.get(state.measureTargetId);
+        const dzLog = (origObj && destObj) ? Math.round(destObj.pos.y - origObj.pos.y) : 0;
+        const viaObj = state.measureWaypointId ? byId.get(state.measureWaypointId) : null;
+        const constraints = [];
+        if (viaObj) constraints.push(`Via ${viaObj.alias || viaObj.name}`);
+        if (state.avoidRivalSpace) constraints.push('Avoid Rival Space');
         const lines = [
           `ZAVALA-ROSS TRANSIT LOG (${activeEra ? activeEra.year : '2640 CE'})`,
-          `Route: ${oNm} -> ${dNm} (${route.mode === 'hyperlane' ? 'Commercial Scheduled' : 'Naval Direct Projection'})`,
-          `Direct Separation: ${route.directLy.toFixed(1)} ly | Radio Lag: ${Math.round(route.directLy).toLocaleString()} yr`,
+          `Route: ${oNm} -> ${dNm} (${route.mode === 'hyperlane' ? 'Commercial Scheduled' : 'Naval Direct Projection'}${constraints.length ? ' · ' + constraints.join(', ') : ''})`,
+          `Direct Separation: ${route.directLy.toFixed(1)} ly | ΔZ: ${dzLog >= 0 ? '+' : ''}${dzLog} ly | Radio Lag: ${Math.round(route.directLy).toLocaleString()} yr`,
           `Total Transit: ${formatFtlDays(route.bestDays)}`,
-          `Phase 1 (Departure Burn @ ${route.burnG.toFixed(2)}g): ${route.depLegAu.toFixed(1)} AU -> ${formatFtlDays(route.depBurn.days)} (v_peak ${route.depBurn.vPeakPctC.toFixed(2)}%c)`,
+          `Phase 1 (Departure Burn @ ${route.burnG.toFixed(2)}g): ${route.depLegAu.toFixed(1)} AU -> ${formatFtlDays(route.depBurn.days)}`,
           `Phase 2 (Tunnel Legs):`,
           ...route.legs.map((l, idx) => `  ${idx + 1}. ${(byId.get(l.fromId)?.alias || byId.get(l.fromId)?.name)} -> ${(byId.get(l.toId)?.alias || byId.get(l.toId)?.name)} (${Math.round(l.distLy)} ly, ${l.tier.toUpperCase()})`),
-          `Phase 3 (Arrival Burn @ ${route.burnG.toFixed(2)}g): ${route.arrLegAu.toFixed(1)} AU -> ${formatFtlDays(route.arrBurn.days)} (v_peak ${route.arrBurn.vPeakPctC.toFixed(2)}%c)`,
+          `Phase 3 (Arrival Burn @ ${route.burnG.toFixed(2)}g): ${route.arrLegAu.toFixed(1)} AU -> ${formatFtlDays(route.arrBurn.days)}`,
         ];
         const text = lines.join('\n');
         const copyFallback = () => {
