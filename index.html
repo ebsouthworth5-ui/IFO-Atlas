@@ -269,57 +269,117 @@
     body.embed-mode #embed-exit-btn {
       display: flex !important;
     }
+    /* Theme 2: Tactical Naval CIC (Phosphor Emerald Radar) */
+    body.theme-tactical {
+      background: #01160e !important;
+      color: #d1fae5;
+    }
+    body.theme-tactical::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background:
+        repeating-linear-gradient(0deg, rgba(16, 185, 129, 0.045) 0px, rgba(16, 185, 129, 0.045) 1px, transparent 1px, transparent 3px),
+        radial-gradient(circle at center, transparent 58%, rgba(1, 24, 15, 0.52) 100%);
+    }
     body.theme-tactical .glass-panel {
-      background: rgba(3, 18, 12, 0.90) !important;
-      border-color: rgba(16, 185, 129, 0.38) !important;
+      background: rgba(2, 26, 17, 0.92) !important;
+      border-color: rgba(16, 185, 129, 0.58) !important;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.14), inset 0 1px 0 rgba(52, 211, 153, 0.22) !important;
     }
     body.theme-tactical .map-label {
-      background: rgba(2, 24, 16, 0.92);
-      border-color: rgba(52, 211, 153, 0.65);
+      background: rgba(2, 32, 20, 0.94);
+      border-color: rgba(52, 211, 153, 0.8);
       color: #a7f3d0;
     }
+    body.theme-tactical .hud-corner-tick { border-color: rgba(52, 211, 153, 0.85); }
+    body.theme-tactical header h1, body.theme-tactical .font-encyclopedia { color: #6ee7b7 !important; }
+
+    /* Theme 3: Aerospace Blueprint (Prussian Cyanotype Drafting Plate) */
     body.theme-blueprint {
-      background: #061830 !important;
-      color: #e0f2fe;
-    }
-    body.theme-blueprint .glass-panel {
-      background: rgba(7, 28, 56, 0.90) !important;
-      border-color: rgba(125, 211, 252, 0.45) !important;
-    }
-    body.theme-blueprint .map-label {
-      background: rgba(6, 26, 54, 0.92);
-      border-color: rgba(186, 230, 253, 0.72);
+      background: #0a2a5c !important;
       color: #f0f9ff;
     }
-    body.theme-blueprint .hud-corner-tick { border-color: rgba(186, 230, 253, 0.55); }
+    body.theme-blueprint::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background:
+        linear-gradient(rgba(186, 230, 253, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(186, 230, 253, 0.055) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    body.theme-blueprint .glass-panel {
+      background: rgba(9, 41, 90, 0.92) !important;
+      border-color: rgba(186, 230, 253, 0.65) !important;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.18), inset 0 0 0 1px rgba(224, 242, 254, 0.18) !important;
+    }
+    body.theme-blueprint .map-label {
+      background: rgba(8, 38, 86, 0.95);
+      border-color: rgba(224, 242, 254, 0.9);
+      color: #ffffff;
+    }
+    body.theme-blueprint .hud-corner-tick { border-color: rgba(224, 242, 254, 0.9); }
+    body.theme-blueprint header h1, body.theme-blueprint .font-encyclopedia { color: #e0f2fe !important; }
+
+    /* Theme 4: Amber CRT Bridge Terminal (Retro Monochrome Phosphor) */
     body.theme-amber {
-      background: #0c0802 !important;
+      background: #170d02 !important;
       color: #fef3c7;
     }
+    body.theme-amber::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background:
+        repeating-linear-gradient(0deg, rgba(245, 158, 11, 0.06) 0px, rgba(245, 158, 11, 0.06) 1px, transparent 1px, transparent 3px),
+        radial-gradient(circle at center, transparent 52%, rgba(18, 9, 1, 0.62) 100%);
+    }
     body.theme-amber .glass-panel {
-      background: rgba(20, 13, 4, 0.92) !important;
-      border-color: rgba(245, 158, 11, 0.42) !important;
+      background: rgba(30, 17, 4, 0.93) !important;
+      border-color: rgba(245, 158, 11, 0.62) !important;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.16), inset 0 1px 0 rgba(251, 191, 36, 0.25) !important;
     }
     body.theme-amber .map-label {
-      background: rgba(24, 15, 4, 0.92);
-      border-color: rgba(251, 191, 36, 0.65);
+      background: rgba(34, 19, 4, 0.95);
+      border-color: rgba(251, 191, 36, 0.85);
       color: #fde68a;
     }
-    body.theme-amber .hud-corner-tick { border-color: rgba(251, 191, 36, 0.48); }
+    body.theme-amber .hud-corner-tick { border-color: rgba(251, 191, 36, 0.85); }
+    body.theme-amber header h1, body.theme-amber .font-encyclopedia { color: #fcd34d !important; }
+
+    /* Theme 5: Red Alert Combat CIC (Night-Vision Crimson) */
     body.theme-crimson {
-      background: #0d0305 !important;
+      background: #1b0408 !important;
       color: #ffe4e6;
     }
+    body.theme-crimson::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      background:
+        radial-gradient(circle at center, transparent 50%, rgba(136, 19, 55, 0.34) 100%);
+    }
     body.theme-crimson .glass-panel {
-      background: rgba(24, 6, 10, 0.92) !important;
-      border-color: rgba(244, 63, 94, 0.42) !important;
+      background: rgba(38, 7, 14, 0.93) !important;
+      border-color: rgba(244, 63, 94, 0.65) !important;
+      box-shadow: 0 0 26px rgba(225, 29, 72, 0.20), inset 0 1px 0 rgba(251, 113, 133, 0.25) !important;
     }
     body.theme-crimson .map-label {
-      background: rgba(28, 6, 12, 0.92);
-      border-color: rgba(251, 113, 133, 0.65);
+      background: rgba(44, 8, 16, 0.95);
+      border-color: rgba(251, 113, 133, 0.85);
       color: #fecdd3;
     }
-    body.theme-crimson .hud-corner-tick { border-color: rgba(251, 113, 133, 0.48); }
+    body.theme-crimson .hud-corner-tick { border-color: rgba(251, 113, 133, 0.9); }
+    body.theme-crimson header h1, body.theme-crimson .font-encyclopedia { color: #fda4af !important; }
     body.zen-mode header,
     body.zen-mode #catalog-drawer,
     body.zen-mode #inspector-panel,
@@ -530,7 +590,7 @@
   <!-- Left Drawer: Habitable Zone Stars & Orion Arm Landmarks -->
   <aside
     id="catalog-drawer"
-    class="fixed top-[68px] left-3 bottom-14 w-72 max-w-[calc(100vw-24px)] glass-panel rounded-2xl z-20 flex flex-col overflow-hidden transition-transform duration-200"
+    class="fixed top-[68px] left-3 bottom-14 sm:bottom-[116px] w-72 max-w-[calc(100vw-24px)] glass-panel rounded-2xl z-20 flex flex-col overflow-hidden transition-transform duration-200"
   >
     <div class="p-3 border-b border-slate-800/80">
       <div class="flex items-center justify-between gap-2">
@@ -538,9 +598,6 @@
         <div class="flex items-center gap-1">
           <button id="btn-hull-mode" type="button" title="Toggle Organic Star-Driven Hulls vs Circular Sector Radii" class="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-400/35 transition">
             Hulls
-          </button>
-          <button id="btn-border-mode" type="button" title="Switch border colors between Civilizations and Intranational Sectors" class="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/35 transition">
-            By Civ
           </button>
           <button id="btn-sync-nasa" type="button" title="Fetch all confirmed HZ stars from NASA Exoplanet Archive" class="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 transition">
             NASA
@@ -595,26 +652,6 @@
       </div>
     </details>
 
-    <!-- Cartographic Legend Footer -->
-    <div class="px-3 py-2.5 border-t border-slate-800/80 bg-slate-950/50 space-y-1.5 text-[10px]">
-      <div class="flex items-center justify-between">
-        <span class="flex items-center gap-1.5 text-emerald-300">
-          <span class="w-2.5 h-2.5 rounded-full border-2 border-emerald-400 inline-block"></span>
-          Charter HZ World
-        </span>
-        <span class="flex items-center gap-1.5 text-cyan-300">
-          <span class="w-2 h-2 rounded-full bg-cyan-400/80 inline-block"></span>
-          Likely HZ (η⊕)
-        </span>
-      </div>
-      <div class="flex items-center justify-between text-slate-400 font-mono">
-        <span class="flex items-center gap-1.5 text-amber-300">
-          <span class="w-3.5 h-0.5 bg-amber-300/80 inline-block"></span>
-          Scheduled Tunnel
-        </span>
-        <span class="text-slate-400">Sector Borders</span>
-      </div>
-    </div>
   </aside>
 
   <!-- Right Panel: Object & Habitable Zone Inspector -->
@@ -690,25 +727,18 @@
       <div id="insp-desc-card" class="hidden bg-pink-950/35 border border-pink-500/30 rounded-xl p-2.5 text-[11px] text-pink-100/90 leading-relaxed"></div>
 
       <!-- Key Metrics -->
-      <div class="grid grid-cols-2 gap-2">
-        <div class="bg-slate-900/75 border border-slate-800/80 rounded-xl p-2.5">
+      <div class="bg-slate-900/75 border border-slate-800/80 rounded-xl p-2.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
           <div class="text-[10px] uppercase tracking-wider text-slate-400">Region / Type</div>
-          <div id="insp-region" class="text-xs font-semibold text-indigo-300 mt-0.5">Orion Arm</div>
-          <div id="insp-spectral" class="text-[10px] font-mono text-slate-400 mt-0.5">—</div>
+          <div id="insp-region" class="text-xs font-semibold text-indigo-300 mt-0.5 truncate">Orion Arm</div>
         </div>
-        <div class="bg-slate-900/75 border border-slate-800/80 rounded-xl p-2.5">
-          <div class="text-[10px] uppercase tracking-wider text-slate-400">Distance from Sol</div>
-          <div id="insp-dist-ly" class="text-sm font-mono font-semibold text-sky-300 mt-0.5">0 ly</div>
-          <div id="insp-dist-pc" class="text-[10px] font-mono text-slate-400">0 pc</div>
-          <div id="insp-gal-coords" class="text-[9.5px] font-mono text-cyan-300/90 mt-0.5 tabular-nums">l 000.0° · b +0.0° · Z 0 ly</div>
-        </div>
+        <div id="insp-spectral" class="text-[10px] font-mono text-slate-400 shrink-0 text-right">—</div>
       </div>
 
       <!-- Stellar Astrophysics & Gravity-Well Aperture Rim -->
       <div class="bg-slate-900/75 border border-slate-800/80 rounded-xl p-2 space-y-1" title="Safe Zavala-Ross Tunnel Aperture Rim scales with stellar gravity-well depth (R_rim ∝ √M★)">
         <div class="flex items-center justify-between text-[9px] font-mono uppercase tracking-wider text-slate-400">
           <span>Stellar Physics &amp; Gravity Well</span>
-          <span class="text-cyan-300/80">R_rim ∝ √M★</span>
         </div>
         <div class="grid grid-cols-4 gap-1 text-center font-mono">
           <div class="bg-slate-950/75 rounded-lg py-1 px-1 border border-slate-800/70">
@@ -744,14 +774,11 @@
 
       <!-- Quick Side-by-Side System Comparison Trigger -->
       <div class="flex items-center gap-1.5">
-        <select id="insp-compare-select" class="flex-1 bg-slate-950 border border-slate-700/80 rounded-xl px-2.5 py-1.5 text-[11px] text-slate-200 focus:outline-none focus:border-amber-400">
+        <select id="insp-compare-select" class="flex-1 min-w-0 bg-slate-950 border border-slate-700/80 rounded-xl px-2.5 py-1.5 text-[11px] text-slate-200 focus:outline-none focus:border-amber-400">
           <option value="">Compare with another system...</option>
         </select>
         <button id="btn-open-compare" type="button" title="Open Side-by-Side System Comparison" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/40 text-[11px] font-medium transition shrink-0">
           Compare
-        </button>
-        <button id="btn-copy-system-bbcode" type="button" title="Copy WorldAnvil BBCode Dossier for this system" class="px-2 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/35 text-[11px] font-mono transition shrink-0">
-          BBCode
         </button>
       </div>
 
@@ -864,10 +891,16 @@
                   <span>Frame Route</span>
                 </button>
               </div>
-              <button id="btn-copy-itinerary" type="button" class="w-full py-1.5 px-2 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-600/60 text-[10.5px] font-medium flex items-center justify-center gap-1 transition">
-                <i data-lucide="clipboard-copy" class="w-3 h-3 text-amber-300 shrink-0"></i>
-                <span>Copy Log</span>
-              </button>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="btn-copy-itinerary" type="button" class="py-1.5 px-2 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-600/60 text-[10.5px] font-medium flex items-center justify-center gap-1 transition">
+                  <i data-lucide="clipboard-copy" class="w-3 h-3 text-amber-300 shrink-0"></i>
+                  <span>Copy Log</span>
+                </button>
+                <button id="btn-copy-route-link" type="button" title="Copy WorldAnvil Embed URL for this plotted route" class="py-1.5 px-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 text-[10.5px] font-medium flex items-center justify-center gap-1 transition">
+                  <i data-lucide="link-2" class="w-3 h-3 shrink-0"></i>
+                  <span>Route URL</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1052,7 +1085,7 @@
   </div>
 
   <!-- Publication-Grade Floating Cartographic Key -->
-  <div id="map-key-pill" class="hidden fixed bottom-[114px] left-3 z-20 glass-panel rounded-2xl p-3 border border-slate-700/75 shadow-xl w-64 space-y-2 text-[11px]">
+  <div id="map-key-pill" class="hidden fixed bottom-[114px] left-3 z-20 glass-panel rounded-2xl p-3 border border-slate-700/75 shadow-xl w-64 space-y-2 text-[11px] transition-all duration-200">
     <div class="flex items-center justify-between">
       <span class="text-[10px] font-semibold uppercase tracking-wider text-cyan-200 font-mono">Cartographic Key</span>
       <button id="btn-close-map-key" type="button" class="text-slate-400 hover:text-white text-xs leading-none">✕</button>
@@ -1061,7 +1094,9 @@
     <div class="border-t border-slate-800/80 pt-1.5 space-y-0.5 text-[10px] text-slate-300">
       <div class="flex items-center gap-2 px-1.5 py-0.5"><span class="w-3 h-3 rounded-full border border-amber-300 ring-1 ring-amber-300/50 ring-offset-1 ring-offset-slate-950 inline-block shrink-0"></span><span>Polity Capital (Double Ring)</span></div>
       <div class="flex items-center gap-2 px-1.5 py-0.5"><span class="w-2.5 h-2.5 rotate-45 border border-cyan-300 inline-block shrink-0"></span><span>Major Tunnel Relay Hub</span></div>
-      <div data-key-hl="hz" class="flex items-center gap-2 px-1.5 py-0.5 rounded-lg cursor-pointer hover:bg-slate-800/80 transition"><span class="w-2.5 h-2.5 rounded-full border-2 border-emerald-400 inline-block shrink-0"></span><span>Habitable-Zone World</span></div>
+      <div data-key-hl="hz" class="flex items-center gap-2 px-1.5 py-0.5 rounded-lg cursor-pointer hover:bg-slate-800/80 transition"><span class="w-2.5 h-2.5 rounded-full border-2 border-emerald-400 inline-block shrink-0"></span><span>Charter HZ World</span></div>
+      <div class="flex items-center gap-2 px-1.5 py-0.5"><span class="w-2 h-2 rounded-full bg-cyan-400/80 inline-block shrink-0 ml-0.5"></span><span>Likely HZ Star (η⊕)</span></div>
+      <div class="flex items-center gap-2 px-1.5 py-0.5"><span class="w-3.5 h-2 rounded-sm border border-dashed border-slate-400/80 inline-block shrink-0"></span><span>Sector Borders</span></div>
       <div data-key-hl="corridors" data-key-tier="trunk" title="Click to toggle Class I Trunk corridors" class="flex items-center justify-between gap-2 px-1.5 py-0.5 rounded-lg cursor-pointer hover:bg-slate-800/80 transition"><span class="flex items-center gap-2 min-w-0"><span class="w-4 h-0.5 bg-amber-300 inline-block shrink-0"></span><span class="truncate">Class I · Trunk</span></span><span id="key-count-trunk" class="text-[9px] font-mono text-amber-300/90 shrink-0 tabular-nums">—</span></div>
       <div data-key-hl="corridors" data-key-tier="regional" title="Click to toggle Class II Feeder corridors" class="flex items-center justify-between gap-2 px-1.5 py-0.5 rounded-lg cursor-pointer hover:bg-slate-800/80 transition"><span class="flex items-center gap-2 min-w-0"><span class="w-4 h-0.5 bg-sky-400/90 inline-block shrink-0"></span><span class="truncate">Class II · Feeder</span></span><span id="key-count-regional" class="text-[9px] font-mono text-sky-300/90 shrink-0 tabular-nums">—</span></div>
       <div data-key-hl="corridors" data-key-tier="frontier" title="Click to toggle Class III On-Demand / Naval corridors" class="flex items-center justify-between gap-2 px-1.5 py-0.5 rounded-lg cursor-pointer hover:bg-slate-800/80 transition"><span class="flex items-center gap-2 min-w-0"><span class="w-4 border-t border-dashed border-violet-400 inline-block shrink-0"></span><span class="truncate">Class III · Naval</span></span><span id="key-count-frontier" class="text-[9px] font-mono text-violet-300/90 shrink-0 tabular-nums">—</span></div>
@@ -1243,9 +1278,9 @@
         <span class="flex items-center gap-2"><i data-lucide="handshake" class="w-3.5 h-3.5"></i> Diplomatic Relations</span>
         <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">OFF</span>
       </button>
-      <button id="btn-toggle-stems" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-slate-400 hover:text-white hover:bg-slate-800/90 transition">
-        <span class="flex items-center gap-2"><i data-lucide="move-vertical" class="w-3.5 h-3.5"></i> Z-Height Drop Stems</span>
-        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">OFF</span>
+      <button id="btn-toggle-zstems" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-sky-300 bg-sky-500/15 hover:bg-sky-500/25 transition">
+        <span class="flex items-center gap-2"><i data-lucide="move-vertical" class="w-3.5 h-3.5"></i> 3D Z-Height Stems</span>
+        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">ON</span>
       </button>
       <button id="btn-toggle-elev-profile" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-slate-400 hover:text-white hover:bg-slate-800/90 transition">
         <span class="flex items-center gap-2"><i data-lucide="activity" class="w-3.5 h-3.5"></i> Elevation Profile (Z)</span>
@@ -1255,30 +1290,15 @@
         <span class="flex items-center gap-2"><i data-lucide="layers" class="w-3.5 h-3.5"></i> Likely HZ Stars (η⊕)</span>
         <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">OFF</span>
       </button>
-      <button id="btn-toggle-zstems" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-sky-300 bg-sky-500/15 hover:bg-sky-500/25 transition">
-        <span class="flex items-center gap-2"><i data-lucide="move-vertical" class="w-3.5 h-3.5"></i> 3D Plane Z-Stems</span>
-        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">ON</span>
-      </button>
       <button id="btn-toggle-ism" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-indigo-300 bg-indigo-500/15 hover:bg-indigo-500/25 transition">
-        <span class="flex items-center gap-2"><i data-lucide="cloud" class="w-3.5 h-3.5"></i> ISM Dust &amp; Bubble</span>
+        <span class="flex items-center gap-2"><i data-lucide="cloud" class="w-3.5 h-3.5"></i> ISM &amp; Galactic Landmarks</span>
         <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">ON</span>
-      </button>
-      <button id="btn-toggle-landmarks" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-slate-400 hover:text-white hover:bg-slate-800/90 transition">
-        <span class="flex items-center gap-2"><i data-lucide="star" class="w-3.5 h-3.5"></i> Galactic Landmarks</span>
-        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">OFF</span>
       </button>
       <div class="border-t border-slate-800/80 my-1"></div>
       <button id="btn-cycle-theme" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-amber-200 bg-amber-500/10 hover:bg-amber-500/20 transition">
         <span class="flex items-center gap-2"><i data-lucide="palette" class="w-3.5 h-3.5"></i> Map Theme</span>
         <span id="layer-theme-badge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">Space</span>
       </button>
-      <div id="theme-swatch-grid" class="grid grid-cols-2 gap-1 px-1 pt-0.5 pb-1">
-        <button type="button" data-theme-pick="space" class="px-2 py-1 rounded text-[10px] font-mono flex items-center gap-1.5 bg-sky-500/20 text-sky-100 border border-sky-400/50 transition"><span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>Space</button>
-        <button type="button" data-theme-pick="tactical" class="px-2 py-1 rounded text-[10px] font-mono flex items-center gap-1.5 text-slate-300 hover:text-white border border-slate-700/60 transition"><span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>Tactical</button>
-        <button type="button" data-theme-pick="blueprint" class="px-2 py-1 rounded text-[10px] font-mono flex items-center gap-1.5 text-slate-300 hover:text-white border border-slate-700/60 transition"><span class="w-2 h-2 rounded-full bg-blue-400 shrink-0"></span>Blueprint</button>
-        <button type="button" data-theme-pick="amber" class="px-2 py-1 rounded text-[10px] font-mono flex items-center gap-1.5 text-slate-300 hover:text-white border border-slate-700/60 transition"><span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>Amber CRT</button>
-        <button type="button" data-theme-pick="crimson" class="col-span-2 px-2 py-1 rounded text-[10px] font-mono flex items-center justify-center gap-1.5 text-slate-300 hover:text-white border border-slate-700/60 transition"><span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>Red Alert</button>
-      </div>
     </div>
 
     <div class="glass-panel rounded-xl p-1 flex items-center gap-0.5">
@@ -1838,7 +1858,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
                 <label for="embed-base-url" class="block text-[10px] font-mono text-slate-400 mb-1">Your Hosted Atlas URL (HTTPS)</label>
-                <input id="embed-base-url" type="url" value="" placeholder="https://username.github.io/repo/orion_arm_map.html" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-[11px] text-white font-mono placeholder:text-slate-500" />
+                <input id="embed-base-url" type="url" value="https://ebsouthworth5-ui.github.io/IFO-Atlas/" placeholder="https://ebsouthworth5-ui.github.io/IFO-Atlas/" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-[11px] text-white font-mono placeholder:text-slate-500" />
               </div>
               <div>
                 <label for="embed-focus-select" class="block text-[10px] font-mono text-slate-400 mb-1">Initial Focus Star</label>
@@ -5477,6 +5497,11 @@
             e.stopPropagation();
             selectObject(obj.id, true);
           });
+          labelEl.addEventListener('dblclick', (e) => {
+            e.stopPropagation();
+            selectObject(obj.id, true);
+            openSystemOrrery(obj);
+          });
           labelsLayer.appendChild(labelEl);
 
           objectVisuals.set(obj.id, { group, coreMesh, glowSprite, hzRing, symbolMesh, stemGroup, hitMesh, labelEl, obj });
@@ -5802,7 +5827,32 @@
         clearRouteLegBadges();
         routePulseState = null;
         const route = computeOptimalFtlRoute(state.selectedId, state.measureTargetId);
-        if (!route) return;
+        if (!route) {
+          if (state.selectedId && state.showHyperlanes) {
+            const byIdMap = new Map(state.objects.map((o) => [o.id, o]));
+            const selObj = byIdMap.get(state.selectedId);
+            if (selObj) {
+              const activeEra = HISTORICAL_ERAS[state.activeEraIdx];
+              const maxRoutes = activeEra && activeEra.maxRouteCount ? activeEra.maxRouteCount : HYPERLANE_ROUTES.length;
+              const tierVis = state.tierVisibility || { trunk: true, regional: true, frontier: true };
+              const tierHex = { trunk: 0xfbbf24, regional: 0x38bdf8, frontier: 0xc084fc };
+              HYPERLANE_ROUTES.forEach((r, idx) => {
+                if (r.minEra !== undefined ? state.activeEraIdx < r.minEra : idx >= maxRoutes) return;
+                const tier = r.tier || 'regional';
+                if (tierVis[tier] === false) return;
+                const otherId = r.from === selObj.id ? r.to : (r.to === selObj.id ? r.from : null);
+                if (!otherId) return;
+                const other = byIdMap.get(otherId);
+                if (!other) return;
+                const col = tierHex[tier] || 0x38bdf8;
+                const lineGeom = new THREE.BufferGeometry().setFromPoints([selObj.pos, other.pos]);
+                const lineMat = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.88, depthWrite: false });
+                vectorsGroup.add(new THREE.Line(lineGeom, lineMat));
+              });
+            }
+          }
+          return;
+        }
         const byId = new Map(state.objects.map((o) => [o.id, o]));
         const pts = route.pathIds.map((id) => byId.get(id)?.pos).filter(Boolean);
         if (pts.length < 2) return;
@@ -5982,10 +6032,8 @@
           camCtrl.desiredRadius = 4600;
           camCtrl.desiredTheta = 0.28;
           camCtrl.desiredPhi = 1.54;
-          if (!state.showDropStems) {
-            state.showDropStems = true;
-            objectVisuals.forEach((v) => { if (v.stemGroup) v.stemGroup.visible = true; });
-            styleToggle('btn-toggle-stems', true, 'emerald');
+          if (typeof setZStemsVisible === 'function') {
+            setZStemsVisible(true);
           }
         } else if (preset === 'galaxy') {
           camCtrl.desiredTarget.set(0, 0, -25000);
@@ -6551,44 +6599,6 @@
             listEl.appendChild(card);
           });
 
-          // Compact Polity Almanac Summary Table
-          const alm = document.createElement('div');
-          alm.className = 'mt-2 p-2.5 rounded-xl bg-slate-950/75 border border-cyan-400/25 space-y-1.5';
-          const almRows = CIVILIZATIONS.map((civ) => {
-            const secIds = new Set(FEDERATION_SECTORS.filter((s) => s.civId === civ.id).map((s) => s.id));
-            const stars = state.objects.filter((o) => secIds.has(o.sectorId));
-            let maxSpan = 0;
-            for (let i = 0; i < stars.length; i++) {
-              for (let j = i + 1; j < stars.length; j++) {
-                const d = stars[i].pos.distanceTo(stars[j].pos);
-                if (d > maxSpan) maxSpan = d;
-              }
-            }
-            const specCounts = { G: 0, K: 0, M: 0, F: 0 };
-            stars.forEach((s) => {
-              const c = String(s.spectral || 'G').trim().toUpperCase()[0];
-              if (specCounts[c] !== undefined) specCounts[c]++;
-            });
-            const mix = Object.entries(specCounts).filter(([, n]) => n > 0).map(([k, n]) => `${n}${k}`).join(' ');
-            return `
-              <div class="flex items-center justify-between gap-2 text-[9.5px] font-mono border-t border-slate-800/70 pt-1">
-                <span class="flex items-center gap-1.5 min-w-0">
-                  <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${civ.color}"></span>
-                  <span class="text-slate-200 truncate">${civ.name.replace('Federation of ', '').replace(' Generation', 'Gen.').slice(0, 14)}</span>
-                </span>
-                <span class="text-cyan-200 shrink-0 tabular-nums">${Math.round(maxSpan).toLocaleString()} ly</span>
-                <span class="text-slate-400 shrink-0">${mix || '—'}</span>
-              </div>
-            `;
-          }).join('');
-          alm.innerHTML = `
-            <div class="flex items-center justify-between text-[9px] font-mono uppercase tracking-wider text-cyan-300">
-              <span>Polity Almanac</span>
-              <span class="text-slate-500">Span · Spectral</span>
-            </div>
-            ${almRows}
-          `;
-          listEl.appendChild(alm);
           return;
         }
 
@@ -6641,6 +6651,7 @@
         [
           { id: 'dist', label: 'Sol' },
           { id: 'near', label: 'Near' },
+          { id: 'hops', label: 'Hops' },
           { id: 'alpha', label: 'A–Z' },
           { id: 'mass', label: 'Mass' },
           { id: 'z', label: '|Z|' },
@@ -6691,8 +6702,39 @@
           return idx === -1 ? 99 : idx;
         };
         const anchorObj = (state.selectedId && state.objects.find((o) => o.id === state.selectedId)) || state.objects.find((o) => o.id === 'sol') || state.objects[0];
+        const hopMap = new Map();
+        if (anchorObj) {
+          const activeEra = HISTORICAL_ERAS[state.activeEraIdx];
+          const maxRoutes = activeEra && activeEra.maxRouteCount ? activeEra.maxRouteCount : HYPERLANE_ROUTES.length;
+          const adj = new Map();
+          HYPERLANE_ROUTES.forEach((r, idx) => {
+            if (r.minEra !== undefined ? state.activeEraIdx < r.minEra : idx >= maxRoutes) return;
+            if (!adj.has(r.from)) adj.set(r.from, []);
+            if (!adj.has(r.to)) adj.set(r.to, []);
+            adj.get(r.from).push(r.to);
+            adj.get(r.to).push(r.from);
+          });
+          hopMap.set(anchorObj.id, 0);
+          const q = [anchorObj.id];
+          for (let qi = 0; qi < q.length; qi++) {
+            const cur = q[qi];
+            const d = hopMap.get(cur);
+            const nbrs = adj.get(cur) || [];
+            for (const nxt of nbrs) {
+              if (!hopMap.has(nxt)) {
+                hopMap.set(nxt, d + 1);
+                q.push(nxt);
+              }
+            }
+          }
+        }
         const sorted = [...filtered].sort((a, b) => {
           if (state.catalogSort === 'near' && anchorObj) return a.pos.distanceTo(anchorObj.pos) - b.pos.distanceTo(anchorObj.pos);
+          if (state.catalogSort === 'hops' && anchorObj) {
+            const ha = hopMap.has(a.id) ? hopMap.get(a.id) : 999;
+            const hb = hopMap.has(b.id) ? hopMap.get(b.id) : 999;
+            return ha - hb || a.pos.distanceTo(anchorObj.pos) - b.pos.distanceTo(anchorObj.pos);
+          }
           if (state.catalogSort === 'alpha') return (a.alias || a.name).localeCompare(b.alias || b.name);
           if (state.catalogSort === 'mass') return getStellarAstrophysics(b).massMsun - getStellarAstrophysics(a).massMsun || a.distLy - b.distLy;
           if (state.catalogSort === 'z') return Math.abs(b.pos.y) - Math.abs(a.pos.y) || a.distLy - b.distLy;
@@ -6721,7 +6763,7 @@
           if (isSel) row.setAttribute('data-selected-world', '1');
           const ringCls = obj.hasHz ? 'ring-2 ring-emerald-400/80 ring-offset-1 ring-offset-slate-950' : '';
           let metricStr = `${obj.distLy.toLocaleString()} ly`;
-          if (state.catalogSort === 'near' && anchorObj) {
+          if ((state.catalogSort === 'near' || state.catalogSort === 'hops') && anchorObj) {
             const dAnchor = obj.pos.distanceTo(anchorObj.pos);
             const aLbl = (anchorObj.alias || anchorObj.name).split(' ')[0];
             metricStr = obj.id === anchorObj.id ? `Anchor (0 ly)` : `${dAnchor.toFixed(1)} ly from ${aLbl}`;
@@ -6732,6 +6774,17 @@
             const zLy = Math.round(obj.pos.y);
             metricStr = `Z ${zLy >= 0 ? '+' : ''}${zLy} ly · ${obj.distLy.toLocaleString()} ly`;
           }
+          const hops = anchorObj ? hopMap.get(obj.id) : undefined;
+          let hopBadge = '';
+          if (anchorObj && obj.id !== anchorObj.id) {
+            if (hops === 1) {
+              hopBadge = `<span title="1 Zavala-Ross tunnel hop from ${anchorObj.alias || anchorObj.name} in ${HISTORICAL_ERAS[state.activeEraIdx]?.year || ''}" class="shrink-0 text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-400/35 tabular-nums">1 hop</span>`;
+            } else if (hops !== undefined) {
+              hopBadge = `<span title="${hops} Zavala-Ross tunnel hops from ${anchorObj.alias || anchorObj.name} in ${HISTORICAL_ERAS[state.activeEraIdx]?.year || ''}" class="shrink-0 text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300/90 border border-cyan-400/25 tabular-nums">${hops}h</span>`;
+            } else {
+              hopBadge = `<span title="No active tunnel path from ${anchorObj.alias || anchorObj.name} in ${HISTORICAL_ERAS[state.activeEraIdx]?.year || ''} (Naval Direct only)" class="shrink-0 text-[9px] font-mono px-1.5 py-0.5 rounded bg-violet-500/10 text-violet-300/80 border border-violet-400/25">Nav</span>`;
+            }
+          }
           row.innerHTML = `
             <span class="w-2.5 h-2.5 rounded-full shrink-0 ${ringCls}" style="background:${obj.color}; box-shadow:0 0 8px ${obj.color}"></span>
             <div class="min-w-0 flex-1">
@@ -6741,6 +6794,7 @@
               </div>
               <div class="text-[10px] font-mono text-slate-400 truncate">${sec ? sec.shortName : obj.region} · ${metricStr}</div>
             </div>
+            ${hopBadge}
           `;
           row.addEventListener('mouseenter', () => { listHoveredStarId = obj.id; });
           row.addEventListener('mouseleave', () => { if (listHoveredStarId === obj.id) listHoveredStarId = null; });
@@ -6834,12 +6888,7 @@
 
         document.getElementById('insp-region').textContent = sec ? sec.shortName : obj.region;
         document.getElementById('insp-spectral').textContent = obj.spectral;
-        document.getElementById('insp-dist-ly').textContent = `${obj.distLy.toLocaleString()} ly`;
-        const lagStr = obj.distLy === 0 ? '0 yr' : `${obj.distLy.toLocaleString()} yr`;
-        const pelObj = state.objects.find((o) => o.id === 'pelagia-gc01');
-        const pelDistLy = pelObj ? Math.round(obj.pos.distanceTo(pelObj.pos)) : null;
-        const pelLagStr = pelDistLy !== null ? ` · Pelagia ${pelDistLy.toLocaleString()} yr` : '';
-        document.getElementById('insp-dist-pc').textContent = `${(obj.distLy / 3.26156).toFixed(1)} pc · Radio: Sol ${lagStr}${pelLagStr}`;
+
         const astro = getStellarAstrophysics(obj);
         const mEl = document.getElementById('insp-astro-mass');
         const lEl = document.getElementById('insp-astro-lum');
@@ -6849,25 +6898,6 @@
         if (lEl) lEl.textContent = astro.lumLsun < 0.01 ? `${astro.lumLsun.toFixed(4)} L☉` : `${astro.lumLsun.toFixed(2)} L☉`;
         if (tEl) tEl.textContent = `${astro.teffK.toLocaleString()} K`;
         if (rEl) rEl.textContent = `${astro.rimAu.toFixed(1)} AU`;
-        const gcEl = document.getElementById('insp-gal-coords');
-        if (gcEl) {
-          const r3 = Math.hypot(obj.pos.x, obj.pos.y, obj.pos.z);
-          const lDeg = r3 > 0.1 ? ((Math.atan2(obj.pos.x, -obj.pos.z) * RAD2DEG) + 360) % 360 : 0;
-          const bDeg = r3 > 0.1 ? Math.asin(THREE.MathUtils.clamp(obj.pos.y / r3, -1, 1)) * RAD2DEG : 0;
-          const zLy = Math.round(obj.pos.y);
-          const zDir = zLy > 0 ? 'N' : zLy < 0 ? 'S' : '';
-          const coordText = `l ${lDeg.toFixed(1)}° · b ${bDeg >= 0 ? '+' : ''}${bDeg.toFixed(1)}° · Z ${zLy >= 0 ? '+' : ''}${zLy} ly${zDir ? ' ' + zDir : ''}`;
-          gcEl.textContent = coordText;
-          gcEl.title = 'Click to copy Galactic coordinates & dual-capital distances';
-          gcEl.className = zLy < 0
-            ? 'text-[9.5px] font-mono text-amber-300/90 hover:text-amber-100 mt-0.5 tabular-nums cursor-pointer underline decoration-dotted decoration-amber-400/40 underline-offset-2 transition'
-            : 'text-[9.5px] font-mono text-cyan-300/90 hover:text-cyan-100 mt-0.5 tabular-nums cursor-pointer underline decoration-dotted decoration-cyan-400/40 underline-offset-2 transition';
-          gcEl.onclick = () => {
-            const pObj = state.objects.find((o) => o.id === 'pelagia-gc01');
-            const pDist = pObj ? ` · Pelagia ${Math.round(obj.pos.distanceTo(pObj.pos)).toLocaleString()} ly` : '';
-            copyTextSafe(`${obj.alias || obj.name} · ${coordText} · Sol ${obj.distLy.toLocaleString()} ly${pDist}`, `Copied Galactic coordinates for ${obj.alias || obj.name}!`);
-          };
-        }
         if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
 
         const selEl = document.getElementById('measure-target-select');
@@ -7119,7 +7149,11 @@
               </div>`;
           }).join('');
           legsEl.querySelectorAll('[data-hop-focus]').forEach((btn) => {
+            const hopId = btn.getAttribute('data-hop-focus');
+            btn.addEventListener('mouseenter', () => { if (hopId) listHoveredStarId = hopId; });
+            btn.addEventListener('mouseleave', () => { if (listHoveredStarId === hopId) listHoveredStarId = null; });
             btn.addEventListener('click', () => {
+              listHoveredStarId = null;
               const id = btn.getAttribute('data-hop-focus');
               if (id && id !== state.selectedId) {
                 const keepTarget = state.measureTargetId;
@@ -7422,6 +7456,10 @@
       function applyDrawerVisibility() {
         const drawer = document.getElementById('catalog-drawer');
         drawer.style.transform = state.drawerOpen ? 'translateX(0)' : 'translateX(calc(-100% - 20px))';
+        const keyPill = document.getElementById('map-key-pill');
+        if (keyPill) {
+          keyPill.style.left = (state.drawerOpen && window.innerWidth >= 640) ? '312px' : '12px';
+        }
       }
       document.getElementById('btn-toggle-drawer').addEventListener('click', () => {
         state.drawerOpen = !state.drawerOpen;
@@ -7480,13 +7518,6 @@
       document.getElementById('btn-tab-polities').addEventListener('click', () => { state.activeTab = 'polities'; updateTabButtons(); renderObjectList(); });
       document.getElementById('btn-tab-sectors').addEventListener('click', () => { state.activeTab = 'sectors'; updateTabButtons(); renderObjectList(); });
       document.getElementById('btn-tab-hz').addEventListener('click', () => { state.activeTab = 'hz'; updateTabButtons(); renderObjectList(); });
-      document.getElementById('btn-border-mode').addEventListener('click', () => {
-        state.borderColorMode = state.borderColorMode === 'civilization' ? 'sector' : 'civilization';
-        document.getElementById('btn-border-mode').textContent = state.borderColorMode === 'civilization' ? 'By Civ' : 'By Sec';
-        buildFederationGeopolitics();
-        renderObjectList();
-        showToast(`Coloring borders by ${state.borderColorMode === 'civilization' ? 'Sovereign Civilization' : 'Intranational Sector'}.`, 'info');
-      });
 
       // Inline Encyclopedia Lore Editor
       document.getElementById('btn-edit-lore').addEventListener('click', () => {
@@ -7919,7 +7950,11 @@
           });
         }
         if (zStemsGroup && zStemsGroup.visible) {
+          const stemBaseScale = THREE.MathUtils.clamp(camCtrl.radius / 2200, 0.06, 1.35);
           zStemsGroup.children.forEach((child) => {
+            if (child.userData && child.userData.isStemBase) {
+              child.scale.set(stemBaseScale, 1, stemBaseScale);
+            }
             if (child.material && child.userData.baseStemOpacity !== undefined) {
               if (khType === 'civ' && khVal && child.userData.civId) {
                 child.material.opacity = child.userData.civId === khVal ? child.userData.baseStemOpacity : 0.04;
@@ -9921,54 +9956,6 @@
             bodyMetaPos.set(clean, { x: px, y: py, ang, r, au: pAu });
           });
 
-          // Live 1/3g Fusion Flip-and-Burn Vector from selected/primary HZ planet to Tunnel Aperture Rim
-          const activeVecKey = (orrerySelectedPlanet && bodyMetaPos.has(orrerySelectedPlanet))
-            ? orrerySelectedPlanet
-            : Array.from(bodyMetaPos.keys())[0];
-          if (activeVecKey) {
-            const b = bodyMetaPos.get(activeVecKey);
-            const rx = cx + Math.cos(b.ang) * rimR;
-            const ry = cy + Math.sin(b.ang) * rimR;
-            const legDistAu = Math.max(0.5, Math.abs(rimAu - b.au));
-            const curBurnG = Math.max(0.05, Number(document.getElementById('orrery-burn-g')?.value) || (1 / 3));
-            const legFb = computeFlipBurn(legDistAu, curBurnG);
-            ctx.save();
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
-            ctx.lineWidth = 1.4;
-            ctx.setLineDash([4, 3]);
-            ctx.beginPath();
-            ctx.moveTo(b.x, b.y);
-            ctx.lineTo(rx, ry);
-            ctx.stroke();
-            ctx.setLineDash([]);
-            // Flip-and-burn midpoint marker (◆)
-            const mx = (b.x + rx) * 0.5;
-            const my = (b.y + ry) * 0.5;
-            ctx.fillStyle = '#38bdf8';
-            ctx.beginPath();
-            ctx.moveTo(mx, my - 4);
-            ctx.lineTo(mx + 4, my);
-            ctx.lineTo(mx, my + 4);
-            ctx.lineTo(mx - 4, my);
-            ctx.closePath();
-            ctx.fill();
-            // Compact telemetry pill next to flip midpoint
-            const tag = `${legDistAu.toFixed(1)} AU · ${formatFtlDays(legFb.days)} · ${legFb.vPeakPctC.toFixed(2)}%c`;
-            ctx.font = '600 8.5px "JetBrains Mono", monospace';
-            const tw = ctx.measureText(tag).width + 10;
-            const lx = Math.max(tw / 2 + 6, Math.min(w - tw / 2 - 6, mx));
-            const ly = Math.max(24, Math.min(h - 24, my - 10));
-            ctx.fillStyle = 'rgba(6, 12, 24, 0.88)';
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
-            ctx.lineWidth = 1;
-            ctx.fillRect(lx - tw / 2, ly - 8, tw, 15);
-            ctx.strokeRect(lx - tw / 2, ly - 8, tw, 15);
-            ctx.fillStyle = '#bae6fd';
-            ctx.textAlign = 'center';
-            ctx.fillText(tag, lx, ly + 2.5);
-            ctx.restore();
-          }
-
           // Custom Fictional Planets & Asteroid/Kuiper Belts (#1)
           const customP = state.customPlanets[obj.id] || [];
           const hzMidR0 = (hzInner + hzOuter) * 0.5;
@@ -10019,6 +10006,7 @@
               ctx.fillText(cp.name, px, py - rad - 5);
               orreryHitTargets.push({ name: cp.name, x: px, y: py, r: Math.max(12, rad + 8) });
               bodyPositions.set(cp.name, { x: px, y: py });
+              bodyMetaPos.set(cp.name, { x: px, y: py, ang, r: cr, au: cp.au });
             }
           });
 
@@ -10065,6 +10053,56 @@
           const wx = cx + Math.cos(wAng) * rimR;
           const wy = cy + Math.sin(wAng) * rimR;
           bodyPositions.set('Outer Tunnel Aperture Rim', { x: wx, y: wy });
+
+          // Unified Live Fusion Flip-and-Burn Transit Line from active orbiting planet directly to the Wormhole Aperture
+          const lf = document.getElementById('orrery-leg-from')?.value;
+          const lt = document.getElementById('orrery-leg-to')?.value;
+          const activeVecKey = (orrerySelectedPlanet && bodyMetaPos.has(orrerySelectedPlanet))
+            ? orrerySelectedPlanet
+            : (lf && bodyMetaPos.has(lf) ? lf : Array.from(bodyMetaPos.keys())[0]);
+          if (activeVecKey) {
+            const b = bodyMetaPos.get(activeVecKey);
+            // Exact instantaneous orbital distance (Law of Cosines) updating live as the planet orbits
+            const legDistAu = Math.max(0.1, Math.sqrt(b.au * b.au + rimAu * rimAu - 2 * b.au * rimAu * Math.cos(b.ang - wAng)));
+            const curBurnG = Math.max(0.05, Number(document.getElementById('orrery-burn-g')?.value) || (1 / 3));
+            const legFb = computeFlipBurn(legDistAu, curBurnG);
+            ctx.save();
+            ctx.strokeStyle = 'rgba(34, 211, 238, 0.80)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 3]);
+            ctx.beginPath();
+            ctx.moveTo(b.x, b.y);
+            ctx.lineTo(wx, wy);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            // Flip-and-burn midpoint marker (◆)
+            const mx = (b.x + wx) * 0.5;
+            const my = (b.y + wy) * 0.5;
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.moveTo(mx, my - 4);
+            ctx.lineTo(mx + 4, my);
+            ctx.lineTo(mx, my + 4);
+            ctx.lineTo(mx - 4, my);
+            ctx.closePath();
+            ctx.fill();
+            // Compact live telemetry pill (AU & days only, updating as planet orbits)
+            const tag = `${legDistAu.toFixed(1)} AU · ${formatFtlDays(legFb.days)}`;
+            ctx.font = '600 8.5px "JetBrains Mono", monospace';
+            const tw = ctx.measureText(tag).width + 10;
+            const lx = Math.max(tw / 2 + 6, Math.min(w - tw / 2 - 6, mx));
+            const ly = Math.max(24, Math.min(h - 24, my - 10));
+            ctx.fillStyle = 'rgba(6, 12, 24, 0.88)';
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+            ctx.lineWidth = 1;
+            ctx.fillRect(lx - tw / 2, ly - 8, tw, 15);
+            ctx.strokeRect(lx - tw / 2, ly - 8, tw, 15);
+            ctx.fillStyle = '#bae6fd';
+            ctx.textAlign = 'center';
+            ctx.fillText(tag, lx, ly + 2.5);
+            ctx.restore();
+          }
+
           const pulse = 0.6 + 0.4 * Math.sin((ts || 0) * 0.004);
           const wGrad = ctx.createRadialGradient(wx, wy, 1, wx, wy, 14 * pulse + 4);
           wGrad.addColorStop(0, 'rgba(255,255,255,0.95)');
@@ -10076,16 +10114,18 @@
           ctx.font = '600 9px "JetBrains Mono", monospace';
           ctx.fillText('WORMHOLE APERTURE', wx, wy + 18);
 
-          // Draw subtle dashed Fusion Transit arc between selected From & To bodies (planets, facilities, or rim)
-          const lf = document.getElementById('orrery-leg-from')?.value;
-          const lt = document.getElementById('orrery-leg-to')?.value;
+          // Draw custom From -> To leg only when it differs from the unified active planet <-> Wormhole Aperture line
+          const isSameAsUnified = activeVecKey && (
+            (lf === activeVecKey && lt === 'Outer Tunnel Aperture Rim') ||
+            (lt === activeVecKey && lf === 'Outer Tunnel Aperture Rim')
+          );
           const pFrom = bodyPositions.get(lf);
           const pTo = bodyPositions.get(lt);
-          if (pFrom && pTo && lf !== lt) {
+          if (!isSameAsUnified && pFrom && pTo && lf !== lt) {
             ctx.save();
             ctx.setLineDash([4, 4]);
-            ctx.strokeStyle = 'rgba(34, 211, 238, 0.78)';
-            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
+            ctx.lineWidth = 1.4;
             ctx.beginPath();
             ctx.moveTo(pFrom.x, pFrom.y);
             ctx.lineTo(pTo.x, pTo.y);
@@ -10347,10 +10387,10 @@
         if (inputEl && !inputEl.dataset.initialized) {
           inputEl.dataset.initialized = '1';
           const detected = getAutoDetectedHostedUrl();
-          if (detected && !inputEl.value.trim()) inputEl.value = detected;
+          if (detected) inputEl.value = detected;
         }
         const rawBase = (inputEl?.value || '').trim();
-        const base = rawBase || 'https://username.github.io/repo/orion_arm_map.html';
+        const base = rawBase || 'https://ebsouthworth5-ui.github.io/IFO-Atlas/';
         const focus = useExactCamera ? (state.selectedId || 'kepler-442') : (document.getElementById('embed-focus-select')?.value || state.selectedId || 'kepler-442');
         const view = useExactCamera ? state.activeView : (document.getElementById('embed-view-select')?.value || 'arm');
         const sep = base.includes('?') ? '&' : '?';
@@ -10688,12 +10728,25 @@
         showToast(`Saved scenario slot "${name}".`, 'success');
       });
 
-      // Wire Z-height drop stems toggle
-      document.getElementById('btn-toggle-stems').addEventListener('click', () => {
-        state.showDropStems = !state.showDropStems;
-        objectVisuals.forEach((v) => { if (v.stemGroup) v.stemGroup.visible = state.showDropStems; });
-        styleToggle('btn-toggle-stems', state.showDropStems, 'emerald');
-      });
+      // Unified 3D Z-Height Stems helper (syncs both 3D plane Z-stems and per-star drop stems)
+      function setZStemsVisible(visible) {
+        const v = Boolean(visible);
+        state.showZStems = v;
+        state.showDropStems = v;
+        if (typeof zStemsGroup !== 'undefined') zStemsGroup.visible = v;
+        objectVisuals.forEach((item) => { if (item.stemGroup) item.stemGroup.visible = v; });
+        styleToggle('btn-toggle-zstems', v, 'sky');
+      }
+
+      // Unified ISM Dust & Galactic Landmarks helper
+      function setIsmAndLandmarksVisible(visible) {
+        const v = Boolean(visible);
+        state.showIsm = v;
+        state.showGalacticLandmarks = v;
+        if (typeof ismGroup !== 'undefined') ismGroup.visible = v;
+        if (typeof landmarksGroup !== 'undefined') landmarksGroup.visible = v;
+        styleToggle('btn-toggle-ism', v, 'indigo');
+      }
 
       // Parse URL parameters for WorldAnvil Embed Mode (?embed=1&focus=...&view=...&era=...)
       function applyUrlEmbedParams() {
@@ -10715,14 +10768,10 @@
             applyAtlasTheme(params.get('theme'), false);
           }
           if (params.has('zstems')) {
-            state.showZStems = params.get('zstems') !== '0';
-            if (typeof zStemsGroup !== 'undefined') zStemsGroup.visible = state.showZStems;
-            styleToggle('btn-toggle-zstems', state.showZStems, 'sky');
+            setZStemsVisible(params.get('zstems') !== '0');
           }
           if (params.has('ism')) {
-            state.showIsm = params.get('ism') !== '0';
-            if (typeof ismGroup !== 'undefined') ismGroup.visible = state.showIsm;
-            styleToggle('btn-toggle-ism', state.showIsm, 'violet');
+            setIsmAndLandmarksVisible(params.get('ism') !== '0');
           }
           if (params.has('isolate')) {
             const isoId = params.get('isolate');
@@ -10740,7 +10789,39 @@
           if (params.has('focus')) {
             const fId = params.get('focus');
             const obj = state.objects.find((o) => o.id === fId || o.name.toLowerCase() === fId.toLowerCase());
-            if (obj) selectObject(obj.id, !params.has('r'));
+            if (obj) selectObject(obj.id, !params.has('r') && !params.has('to'));
+          }
+          if (params.has('profile') && (params.get('profile') === 'commercial' || params.get('profile') === 'naval')) {
+            if (typeof setTransitProfile === 'function') setTransitProfile(params.get('profile'));
+            else state.transitProfile = params.get('profile');
+          }
+          if (params.get('avoid') === '1') {
+            state.avoidRivalSpace = true;
+            const avCb = document.getElementById('ftl-avoid-rival');
+            if (avCb) avCb.checked = true;
+          }
+          if (params.has('via')) {
+            const vId = params.get('via');
+            const vObj = state.objects.find((o) => o.id === vId || o.name.toLowerCase() === vId.toLowerCase());
+            if (vObj) {
+              state.measureWaypointId = vObj.id;
+              const wpSel = document.getElementById('measure-waypoint-select');
+              if (wpSel) wpSel.value = vObj.id;
+            }
+          }
+          if (params.has('to')) {
+            const tId = params.get('to');
+            const tObj = state.objects.find((o) => o.id === tId || o.name.toLowerCase() === tId.toLowerCase());
+            if (tObj && state.selectedId && tObj.id !== state.selectedId) {
+              state.measureTargetId = tObj.id;
+              const tSel = document.getElementById('measure-target-select');
+              if (tSel) tSel.value = tObj.id;
+              const tpDet = document.getElementById('transit-planner-details');
+              if (tpDet) tpDet.open = true;
+              rebuildVectors();
+              updateMeasureReadout();
+              if (!params.has('r') && typeof frameActiveRoute === 'function') frameActiveRoute();
+            }
           }
           if (params.has('tx') && params.has('ty') && params.has('tz') && params.has('r')) {
             camCtrl.desiredTarget.set(Number(params.get('tx')) || 0, Number(params.get('ty')) || 0, Number(params.get('tz')) || 0);
@@ -10753,6 +10834,24 @@
 
       document.getElementById('btn-copy-deeplink').addEventListener('click', () => {
         copyTextSafe(buildDeepLinkUrl(true), 'Copied WorldAnvil deep link for this exact 3D view!');
+      });
+
+      document.getElementById('btn-copy-route-link')?.addEventListener('click', () => {
+        if (!state.selectedId || !state.measureTargetId) {
+          showToast('Plot a route first to copy its shareable URL.', 'info');
+          return;
+        }
+        const focusSel = document.getElementById('embed-focus-select');
+        if (focusSel) focusSel.value = state.selectedId;
+        let url = buildDeepLinkUrl(false);
+        const extra = [`to=${encodeURIComponent(state.measureTargetId)}`];
+        if (state.measureWaypointId) extra.push(`via=${encodeURIComponent(state.measureWaypointId)}`);
+        if (state.transitProfile === 'naval') extra.push('profile=naval');
+        if (state.avoidRivalSpace) extra.push('avoid=1');
+        url += '&' + extra.join('&');
+        const fromObj = state.objects.find((o) => o.id === state.selectedId);
+        const toObj = state.objects.find((o) => o.id === state.measureTargetId);
+        copyTextSafe(url, `Copied WorldAnvil Route URL (${fromObj?.alias || fromObj?.name || state.selectedId} → ${toObj?.alias || toObj?.name || state.measureTargetId})!`);
       });
 
       // Orrery Canvas Hover & Click -> Select Planet or Station & Load Telemetry + Lore
@@ -10893,26 +10992,31 @@
           short: 'Space', label: 'Deep Space', bodyClass: null, bg: 0x02040d, light: false,
           armPts: 0xffffff, armDust: 0xffffff, mwStars: 0xffffff, mwDust: 0xffffff, hzCloud: 0xffffff,
           ribbon: null, localGrid: 0x1e293b, galaxyGrid: 0x334155, solarCircle: 0x38bdf8, gcAxis: 0xf59e0b,
+          gridOpacity: 0.28,
         },
         tactical: {
-          short: 'Tactical', label: 'Tactical Naval', bodyClass: 'theme-tactical', bg: 0x020c08, light: false,
+          short: 'Tactical', label: 'Tactical Naval', bodyClass: 'theme-tactical', bg: 0x01160e, light: false,
           armPts: 0x6ee7b7, armDust: 0x10b981, mwStars: 0x34d399, mwDust: 0x059669, hzCloud: 0xa7f3d0,
-          ribbon: 0x10b981, localGrid: 0x065f46, galaxyGrid: 0x047857, solarCircle: 0x34d399, gcAxis: 0x10b981,
+          ribbon: 0x10b981, localGrid: 0x059669, galaxyGrid: 0x10b981, solarCircle: 0x6ee7b7, gcAxis: 0x34d399,
+          gridOpacity: 0.44,
         },
         blueprint: {
-          short: 'Blueprint', label: 'Aerospace Blueprint', bodyClass: 'theme-blueprint', bg: 0x061830, light: false,
-          armPts: 0xe0f2fe, armDust: 0x38bdf8, mwStars: 0xbae6fd, mwDust: 0x0284c7, hzCloud: 0xf0f9ff,
-          ribbon: 0x38bdf8, localGrid: 0x1d4e89, galaxyGrid: 0x2563eb, solarCircle: 0xbae6fd, gcAxis: 0x7dd3fc,
+          short: 'Blueprint', label: 'Aerospace Blueprint', bodyClass: 'theme-blueprint', bg: 0x0a2a5c, light: false,
+          armPts: 0xffffff, armDust: 0x7dd3fc, mwStars: 0xe0f2fe, mwDust: 0x38bdf8, hzCloud: 0xffffff,
+          ribbon: 0xbae6fd, localGrid: 0x60a5fa, galaxyGrid: 0x93c5fd, solarCircle: 0xffffff, gcAxis: 0xe0f2fe,
+          gridOpacity: 0.50,
         },
         amber: {
-          short: 'Amber CRT', label: 'Amber CRT Terminal', bodyClass: 'theme-amber', bg: 0x0c0802, light: false,
-          armPts: 0xfde68a, armDust: 0xd97706, mwStars: 0xfbbf24, mwDust: 0x92400e, hzCloud: 0xfef3c7,
-          ribbon: 0xd97706, localGrid: 0x451a03, galaxyGrid: 0x78350f, solarCircle: 0xfbbf24, gcAxis: 0xf59e0b,
+          short: 'Amber CRT', label: 'Amber CRT Terminal', bodyClass: 'theme-amber', bg: 0x170d02, light: false,
+          armPts: 0xfef08a, armDust: 0xf59e0b, mwStars: 0xfbbf24, mwDust: 0xb45309, hzCloud: 0xfef3c7,
+          ribbon: 0xf59e0b, localGrid: 0xb45309, galaxyGrid: 0xd97706, solarCircle: 0xfde68a, gcAxis: 0xfbbf24,
+          gridOpacity: 0.44,
         },
         crimson: {
-          short: 'Red Alert', label: 'Red Alert Combat', bodyClass: 'theme-crimson', bg: 0x0d0305, light: false,
-          armPts: 0xfecdd3, armDust: 0xe11d48, mwStars: 0xfb7185, mwDust: 0x881337, hzCloud: 0xffe4e6,
-          ribbon: 0xe11d48, localGrid: 0x4c0519, galaxyGrid: 0x881337, solarCircle: 0xfb7185, gcAxis: 0xf43f5e,
+          short: 'Red Alert', label: 'Red Alert Combat', bodyClass: 'theme-crimson', bg: 0x1b0408, light: false,
+          armPts: 0xffe4e6, armDust: 0xf43f5e, mwStars: 0xfb7185, mwDust: 0xbe123c, hzCloud: 0xffe4e6,
+          ribbon: 0xf43f5e, localGrid: 0xbe123c, galaxyGrid: 0xe11d48, solarCircle: 0xfda4af, gcAxis: 0xfb7185,
+          gridOpacity: 0.46,
         },
       };
 
@@ -10970,6 +11074,15 @@
         if (galaxyGridMat) galaxyGridMat.color.setHex(cfg.galaxyGrid);
         if (solarCircleMat) solarCircleMat.color.setHex(cfg.solarCircle);
         if (gcAxisMat) gcAxisMat.color.setHex(cfg.gcAxis);
+        if (typeof gridGroup !== 'undefined') {
+          gridGroup.children.forEach((ch) => {
+            if (ch.userData && ch.userData.isExtendedRangeRing && ch.material) {
+              ch.material.color.setHex(cfg.galaxyGrid);
+              ch.material.opacity = cfg.gridOpacity || 0.3;
+              ch.material.needsUpdate = true;
+            }
+          });
+        }
 
         if (typeof applyStarfieldContrast === 'function' && state.starfieldContrast) {
           applyStarfieldContrast(state.starfieldContrast, false);
@@ -10979,14 +11092,7 @@
         if (sel) sel.value = resolvedName;
         const tBadge = document.getElementById('layer-theme-badge');
         if (tBadge) tBadge.textContent = cfg.short;
-        document.querySelectorAll('#theme-swatch-grid [data-theme-pick]').forEach((btn) => {
-          const active = btn.getAttribute('data-theme-pick') === resolvedName;
-          btn.classList.toggle('bg-sky-500/20', active);
-          btn.classList.toggle('text-sky-100', active);
-          btn.classList.toggle('border-sky-400/50', active);
-          btn.classList.toggle('text-slate-300', !active);
-          btn.classList.toggle('border-slate-700/60', !active);
-        });
+
         updateEmbedSnippets();
         if (announce) {
           showToast(`Switched theme to ${cfg.label}.`, 'info');
@@ -11633,11 +11739,7 @@
         const next = order[(order.indexOf(state.theme) + 1) % order.length];
         applyAtlasTheme(next, true);
       });
-      document.querySelectorAll('#theme-swatch-grid [data-theme-pick]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          applyAtlasTheme(btn.getAttribute('data-theme-pick'), true);
-        });
-      });
+
 
       // Reworked Tunnel Transit Planner Controls (Profile, Swap, Clear, Copy Log)
       function setTransitProfile(prof) {
@@ -11807,52 +11909,6 @@
       });
 
       // Wire One-Click WorldAnvil BBCode Dossier Export (System Inspector & Territory Card)
-      document.getElementById('btn-copy-system-bbcode')?.addEventListener('click', () => {
-        const obj = state.objects.find((o) => o.id === state.selectedId);
-        if (!obj) return;
-        const sec = FEDERATION_SECTORS.find((s) => s.id === obj.sectorId);
-        const civ = sec ? getCivById(sec.civId) : null;
-        const prof = getStellarAstrophysics(obj);
-        const fb = computeFlipBurn(prof.legAu, 1 / 3);
-        const r3 = Math.hypot(obj.pos.x, obj.pos.y, obj.pos.z);
-        const lDeg = r3 > 0.1 ? ((Math.atan2(obj.pos.x, -obj.pos.z) * RAD2DEG) + 360) % 360 : 0;
-        const bDeg = r3 > 0.1 ? Math.asin(THREE.MathUtils.clamp(obj.pos.y / r3, -1, 1)) * RAD2DEG : 0;
-        const zLy = Math.round(obj.pos.y);
-        const lumStr = prof.lumLsun < 0.01 ? prof.lumLsun.toFixed(4) : prof.lumLsun.toFixed(2);
-        const hzList = (obj.hzPlanets && obj.hzPlanets.length > 0) ? obj.hzPlanets.join(', ') : 'None cataloged';
-        const pelObj = state.objects.find((o) => o.id === 'pelagia-gc01');
-        const pelLagStr = pelObj ? ` / Pelagia ${Math.round(obj.pos.distanceTo(pelObj.pos)).toLocaleString()} yr` : '';
-        const activeEra = HISTORICAL_ERAS[state.activeEraIdx];
-        const maxRoutes = activeEra && activeEra.maxRouteCount ? activeEra.maxRouteCount : HYPERLANE_ROUTES.length;
-        const byId = new Map(state.objects.map((o) => [o.id, o]));
-        const links = [];
-        let trunks = 0;
-        HYPERLANE_ROUTES.filter((r, idx) => (r.minEra !== undefined ? state.activeEraIdx >= r.minEra : idx < maxRoutes)).forEach((r) => {
-          const otherId = r.from === obj.id ? r.to : (r.to === obj.id ? r.from : null);
-          if (!otherId || !byId.has(otherId)) return;
-          if (r.tier === 'trunk') trunks++;
-          const o = byId.get(otherId);
-          const tCode = r.tier === 'trunk' ? 'I' : r.tier === 'frontier' ? 'III' : 'II';
-          links.push(`${o.alias || o.name} (${Math.round(obj.pos.distanceTo(o.pos))} ly, Class ${tCode})`);
-        });
-        const hubRole = trunks >= 3 ? 'Trunk Hub' : links.length >= 3 ? 'Relay Node' : links.length >= 1 ? 'Spur' : 'Naval Only';
-        const nearest = state.objects
-          .filter((o) => o.id !== obj.id)
-          .map((o) => ({ o, d: obj.pos.distanceTo(o.pos) }))
-          .sort((a, b) => a.d - b.d)[0];
-        const nearStr = nearest ? `${nearest.o.alias || nearest.o.name} (${nearest.d.toFixed(1)} ly)` : '—';
-        const bb = [
-          `[h2]${obj.alias || obj.name}${obj.alias && obj.alias !== obj.name ? ' (' + obj.name + ')' : ''}[/h2]`,
-          `[b]Polity:[/b] ${civ ? civ.name : 'Unaligned'} | [b]Sector:[/b] ${sec ? sec.name : (obj.region || 'Orion Arm')}`,
-          `[b]Astrophysics:[/b] ${obj.spectral || '—'} · ${prof.massMsun.toFixed(2)} M☉ · ${lumStr} L☉ · ${prof.teffK.toLocaleString()} K`,
-          `[b]Galactic Position:[/b] ${obj.distLy.toLocaleString()} ly (${(obj.distLy / 3.26156).toFixed(1)} pc · Radio lag: Sol ${obj.distLy.toLocaleString()} yr${pelLagStr}) · l ${lDeg.toFixed(1)}°, b ${bDeg >= 0 ? '+' : ''}${bDeg.toFixed(1)}°, Z ${zLy >= 0 ? '+' : ''}${zLy} ly`,
-          `[b]Tunnel Aperture Rim:[/b] ${prof.rimAu.toFixed(1)} AU (${formatFtlDays(fb.days)} flip-and-burn @ 1/3g) | [b]Nearest 3D Neighbor:[/b] ${nearStr}`,
-          `[b]Zavala-Ross Network (${activeEra ? activeEra.year : '2640 CE'}):[/b] ${hubRole} (${links.length} link${links.length === 1 ? '' : 's'}${links.length ? ': ' + links.join('; ') : ''})`,
-          `[b]Habitable Zone Worlds:[/b] ${hzList}`,
-          obj.lore ? `\n${obj.lore}` : '',
-        ].filter(Boolean).join('\n');
-        copyTextSafe(bb, `Copied WorldAnvil BBCode dossier for ${obj.alias || obj.name}!`);
-      });
 
       document.getElementById('btn-tc-bbcode')?.addEventListener('click', () => {
         const sec = FEDERATION_SECTORS.find((s) => s.id === state.selectedSectorId);
@@ -12350,14 +12406,7 @@
       const exitZenBtn = document.getElementById('btn-exit-zen');
       if (exitZenBtn) exitZenBtn.addEventListener('click', () => toggleZenMode(false));
 
-      const lmToggleBtn = document.getElementById('btn-toggle-landmarks');
-      if (lmToggleBtn) {
-        lmToggleBtn.addEventListener('click', () => {
-          state.showGalacticLandmarks = !state.showGalacticLandmarks;
-          landmarksGroup.visible = state.showGalacticLandmarks;
-          styleToggle('btn-toggle-landmarks', state.showGalacticLandmarks, 'sky');
-        });
-      }
+
       function buildZStems() {
         while (zStemsGroup.children.length > 0) {
           const c = zStemsGroup.children.pop();
@@ -12379,15 +12428,16 @@
 
           const tickR = obj.isCapital ? 14 : 7;
           const tickPts = [
-            new THREE.Vector3(basePos.x - tickR, 0.2, basePos.z),
-            new THREE.Vector3(basePos.x + tickR, 0.2, basePos.z),
-            new THREE.Vector3(basePos.x, 0.2, basePos.z - tickR),
-            new THREE.Vector3(basePos.x, 0.2, basePos.z + tickR),
+            new THREE.Vector3(-tickR, 0, 0),
+            new THREE.Vector3(tickR, 0, 0),
+            new THREE.Vector3(0, 0, -tickR),
+            new THREE.Vector3(0, 0, tickR),
           ];
           const tickGeom = new THREE.BufferGeometry().setFromPoints(tickPts);
           const tickMat = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.46 });
           const tick = new THREE.LineSegments(tickGeom, tickMat);
-          tick.userData = { civId, baseStemOpacity: 0.46 };
+          tick.position.set(basePos.x, 0.2, basePos.z);
+          tick.userData = { civId, baseStemOpacity: 0.46, isStemBase: true };
           zStemsGroup.add(tick);
         });
       }
@@ -12544,18 +12594,14 @@
         });
       }
 
-      state.showZStems = true;
-      state.showIsm = true;
       document.getElementById('btn-toggle-zstems')?.addEventListener('click', () => {
-        state.showZStems = !state.showZStems;
-        zStemsGroup.visible = state.showZStems;
-        styleToggle('btn-toggle-zstems', state.showZStems, 'sky');
+        setZStemsVisible(!state.showZStems);
       });
       document.getElementById('btn-toggle-ism')?.addEventListener('click', () => {
-        state.showIsm = !state.showIsm;
-        ismGroup.visible = state.showIsm;
-        styleToggle('btn-toggle-ism', state.showIsm, 'indigo');
+        setIsmAndLandmarksVisible(!state.showIsm);
       });
+      setZStemsVisible(true);
+      setIsmAndLandmarksVisible(true);
 
       function buildGalacticBearingMarkers() {
         bearingLabelAnchors.forEach((a) => a.el.remove());
@@ -12592,6 +12638,7 @@
               new THREE.BufferGeometry().setFromPoints(pts),
               new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.28 })
             );
+            ringLine.userData.isExtendedRangeRing = true;
             gridGroup.add(ringLine);
           });
         }
@@ -12607,7 +12654,6 @@
       renderDiplomacyAndEras();
       renderScenarioSlots();
       styleToggle('btn-toggle-diplomacy', state.showDiplomacy, 'amber');
-      styleToggle('btn-toggle-stems', state.showDropStems, 'emerald');
       styleToggle('btn-toggle-likely-hz', state.showLikelyHz, 'sky');
       applyUrlEmbedParams();
       syncNasaHzCatalog(true);
