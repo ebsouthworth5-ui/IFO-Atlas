@@ -1095,8 +1095,8 @@
       <div class="flex items-center gap-2 px-1.5 py-0.5"><span class="w-3 h-3 rounded-full border border-amber-300 ring-1 ring-amber-300/50 ring-offset-1 ring-offset-slate-950 inline-block shrink-0"></span><span>Polity Capital (Double Ring)</span></div>
       <div class="flex items-center gap-2 px-1.5 py-0.5"><span class="w-2.5 h-2.5 rotate-45 border border-cyan-300 inline-block shrink-0"></span><span>Major Tunnel Relay Hub</span></div>
       <div data-key-hl="hz" class="flex items-center gap-2 px-1.5 py-0.5 rounded-lg cursor-pointer hover:bg-slate-800/80 transition"><span class="w-2.5 h-2.5 rounded-full border-2 border-emerald-400 inline-block shrink-0"></span><span>Charter HZ World</span></div>
-      <div class="flex items-center gap-2 px-1.5 py-0.5"><span class="w-2 h-2 rounded-full bg-cyan-400/80 inline-block shrink-0 ml-0.5"></span><span>Likely HZ Star (η⊕)</span></div>
-      <div class="flex items-center gap-2 px-1.5 py-0.5"><span class="w-3.5 h-2 rounded-sm border border-dashed border-slate-400/80 inline-block shrink-0"></span><span>Sector Borders</span></div>
+      <div id="key-toggle-likely-hz" title="Click to toggle Uncharted HZ Survey (η⊕)" class="flex items-center gap-2 px-1.5 py-0.5 rounded-lg cursor-pointer hover:bg-slate-800/80 transition"><span class="w-2 h-2 rounded-full bg-cyan-400/80 inline-block shrink-0 ml-0.5"></span><span>Uncharted HZ Survey (η⊕)</span></div>
+      <div id="key-toggle-borders" title="Click to toggle Jurisdiction Boundaries" class="flex items-center gap-2 px-1.5 py-0.5 rounded-lg cursor-pointer hover:bg-slate-800/80 transition"><span class="w-3.5 h-2 rounded-sm border border-dashed border-slate-400/80 inline-block shrink-0"></span><span>Jurisdiction Boundaries</span></div>
       <div data-key-hl="corridors" data-key-tier="trunk" title="Click to toggle Class I Trunk corridors" class="flex items-center justify-between gap-2 px-1.5 py-0.5 rounded-lg cursor-pointer hover:bg-slate-800/80 transition"><span class="flex items-center gap-2 min-w-0"><span class="w-4 h-0.5 bg-amber-300 inline-block shrink-0"></span><span class="truncate">Class I · Trunk</span></span><span id="key-count-trunk" class="text-[9px] font-mono text-amber-300/90 shrink-0 tabular-nums">—</span></div>
       <div data-key-hl="corridors" data-key-tier="regional" title="Click to toggle Class II Feeder corridors" class="flex items-center justify-between gap-2 px-1.5 py-0.5 rounded-lg cursor-pointer hover:bg-slate-800/80 transition"><span class="flex items-center gap-2 min-w-0"><span class="w-4 h-0.5 bg-sky-400/90 inline-block shrink-0"></span><span class="truncate">Class II · Feeder</span></span><span id="key-count-regional" class="text-[9px] font-mono text-sky-300/90 shrink-0 tabular-nums">—</span></div>
       <div data-key-hl="corridors" data-key-tier="frontier" title="Click to toggle Class III On-Demand / Naval corridors" class="flex items-center justify-between gap-2 px-1.5 py-0.5 rounded-lg cursor-pointer hover:bg-slate-800/80 transition"><span class="flex items-center gap-2 min-w-0"><span class="w-4 border-t border-dashed border-violet-400 inline-block shrink-0"></span><span class="truncate">Class III · Naval</span></span><span id="key-count-frontier" class="text-[9px] font-mono text-violet-300/90 shrink-0 tabular-nums">—</span></div>
@@ -1211,10 +1211,10 @@
   <div id="elevation-profile-strip" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-20 glass-panel rounded-xl px-3 py-2 border border-cyan-400/35 shadow-2xl w-[92vw] max-w-2xl">
     <div class="flex items-center justify-between gap-2 mb-1">
       <div class="flex items-center gap-2 text-[10px] font-mono">
-        <span class="uppercase tracking-wider text-cyan-200 font-semibold">Galactic Plane Elevation Profile (Z-Relief)</span>
+        <span class="uppercase tracking-wider text-cyan-200 font-semibold">Z-Axis Cross-Section (Galactic Relief)</span>
         <span id="elev-hover-readout" class="text-slate-400 hidden sm:inline">Click any star dot to focus</span>
       </div>
-      <button id="btn-close-elev-profile" type="button" class="text-slate-400 hover:text-white text-xs leading-none" title="Hide Elevation Profile">✕</button>
+      <button id="btn-close-elev-profile" type="button" class="text-slate-400 hover:text-white text-xs leading-none" title="Hide Z-Axis Cross-Section">✕</button>
     </div>
     <canvas id="elev-profile-canvas" class="w-full h-24 block rounded bg-slate-950/80 border border-slate-800/80 cursor-crosshair"></canvas>
   </div>
@@ -1230,23 +1230,24 @@
         <span id="timeline-era-year" class="font-mono text-amber-300 shrink-0">2640 CE</span>
       </div>
       <input id="timeline-slider" type="range" min="0" max="4" step="1" value="4" class="w-full h-1.5 accent-amber-400 cursor-pointer mt-0.5" />
+      <div id="timeline-era-ticks" class="flex items-center justify-between gap-1 mt-0.5"></div>
     </div>
   </div>
 
   <!-- Bottom-Right Floating Globe Navigation & Labeled Layers Popover -->
   <div id="bottom-right-controls" class="fixed bottom-3 right-3 z-20 flex flex-col items-end gap-2">
-    <div id="layers-popover" class="hidden w-60 glass-panel rounded-2xl p-2 space-y-1 border border-slate-700/80 shadow-2xl">
+    <div id="layers-popover" class="hidden w-64 glass-panel rounded-2xl p-2 space-y-1 border border-slate-700/80 shadow-2xl">
       <div class="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400 flex items-center justify-between">
-        <span>Map Layers</span>
+        <span>Chart Overlays</span>
         <span class="text-[9px] font-mono text-slate-500">Click to toggle</span>
       </div>
       <button id="btn-toggle-borders" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-amber-300 bg-amber-500/15 hover:bg-amber-500/25 transition">
-        <span class="flex items-center gap-2"><i data-lucide="shield" class="w-3.5 h-3.5"></i> Territory Borders</span>
-        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">ON</span>
+        <span class="flex items-center gap-2 truncate"><i data-lucide="shield" class="w-3.5 h-3.5 shrink-0"></i> Jurisdiction Boundaries</span>
+        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30 shrink-0">ON</span>
       </button>
       <button id="btn-toggle-hyperlanes" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-amber-300 bg-amber-500/15 hover:bg-amber-500/25 transition">
-        <span class="flex items-center gap-2"><i data-lucide="git-branch" class="w-3.5 h-3.5"></i> Tunnel Corridors</span>
-        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">ON</span>
+        <span class="flex items-center gap-2 truncate"><i data-lucide="git-branch" class="w-3.5 h-3.5 shrink-0"></i> Tunnel Transit Network</span>
+        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30 shrink-0">ON</span>
       </button>
       <div id="corridor-tier-filter" class="px-1.5 pb-0.5 grid grid-cols-3 gap-1">
         <button type="button" data-tier-toggle="trunk" title="Toggle Class I · High-Cadence Trunk Corridors" class="py-0.5 rounded text-[9px] font-mono bg-amber-500/20 text-amber-200 border border-amber-400/45 transition">I · Trunk</button>
@@ -1254,11 +1255,11 @@
         <button type="button" data-tier-toggle="frontier" title="Toggle Class III · On-Demand / Naval Corridors" class="py-0.5 rounded text-[9px] font-mono bg-violet-500/20 text-violet-200 border border-violet-400/45 transition">III · Nav</button>
       </div>
       <button id="btn-toggle-arm-cloud" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-indigo-300 bg-indigo-500/15 hover:bg-indigo-500/25 transition">
-        <span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Milky Way Cloud</span>
-        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">ON</span>
+        <span class="flex items-center gap-2 truncate"><i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i> Galactic Disk &amp; Arms</span>
+        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30 shrink-0">ON</span>
       </button>
       <div class="px-2 py-1 flex items-center justify-between gap-2">
-        <span class="text-[10px] font-mono text-slate-400">Starfield</span>
+        <span class="text-[10px] font-mono text-slate-400">Background Stars</span>
         <div id="starfield-contrast-group" class="flex items-center gap-0.5 bg-slate-950/80 border border-slate-700/70 rounded-lg p-0.5">
           <button type="button" data-sf-contrast="minimal" class="px-1.5 py-0.5 rounded text-[9px] font-mono text-slate-400 hover:text-white transition">Min</button>
           <button type="button" data-sf-contrast="standard" class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-cyan-500/25 text-cyan-200 border border-cyan-400/40 transition">Std</button>
@@ -1266,38 +1267,38 @@
         </div>
       </div>
       <button id="btn-toggle-grid" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-sky-300 bg-sky-500/15 hover:bg-sky-500/25 transition">
-        <span class="flex items-center gap-2"><i data-lucide="grid" class="w-3.5 h-3.5"></i> Galactic Grid</span>
-        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">ON</span>
+        <span class="flex items-center gap-2 truncate"><i data-lucide="grid" class="w-3.5 h-3.5 shrink-0"></i> Galactic Coordinate Grid</span>
+        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30 shrink-0">ON</span>
       </button>
       <button id="btn-toggle-labels" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-sky-300 bg-sky-500/15 hover:bg-sky-500/25 transition">
-        <span class="flex items-center gap-2"><i data-lucide="tag" class="w-3.5 h-3.5"></i> Map Labels</span>
-        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">ON</span>
+        <span class="flex items-center gap-2 truncate"><i data-lucide="tag" class="w-3.5 h-3.5 shrink-0"></i> System Designations</span>
+        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30 shrink-0">ON</span>
       </button>
       <div class="border-t border-slate-800/80 my-1"></div>
       <button id="btn-toggle-diplomacy" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-slate-400 hover:text-white hover:bg-slate-800/90 transition">
-        <span class="flex items-center gap-2"><i data-lucide="handshake" class="w-3.5 h-3.5"></i> Diplomatic Relations</span>
-        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">OFF</span>
+        <span class="flex items-center gap-2 truncate"><i data-lucide="handshake" class="w-3.5 h-3.5 shrink-0"></i> Diplomatic Relations</span>
+        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30 shrink-0">OFF</span>
       </button>
       <button id="btn-toggle-zstems" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-sky-300 bg-sky-500/15 hover:bg-sky-500/25 transition">
-        <span class="flex items-center gap-2"><i data-lucide="move-vertical" class="w-3.5 h-3.5"></i> 3D Z-Height Stems</span>
-        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">ON</span>
+        <span class="flex items-center gap-2 truncate"><i data-lucide="move-vertical" class="w-3.5 h-3.5 shrink-0"></i> Galactic Plane Drop-Lines</span>
+        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30 shrink-0">ON</span>
       </button>
       <button id="btn-toggle-elev-profile" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-slate-400 hover:text-white hover:bg-slate-800/90 transition">
-        <span class="flex items-center gap-2"><i data-lucide="activity" class="w-3.5 h-3.5"></i> Elevation Profile (Z)</span>
-        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">OFF</span>
+        <span class="flex items-center gap-2 truncate"><i data-lucide="activity" class="w-3.5 h-3.5 shrink-0"></i> Z-Axis Cross-Section</span>
+        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30 shrink-0">OFF</span>
       </button>
       <button id="btn-toggle-likely-hz" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-slate-400 hover:text-white hover:bg-slate-800/90 transition">
-        <span class="flex items-center gap-2"><i data-lucide="layers" class="w-3.5 h-3.5"></i> Likely HZ Stars (η⊕)</span>
-        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">OFF</span>
+        <span class="flex items-center gap-2 truncate"><i data-lucide="layers" class="w-3.5 h-3.5 shrink-0"></i> Uncharted HZ Survey (η⊕)</span>
+        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30 shrink-0">OFF</span>
       </button>
       <button id="btn-toggle-ism" data-layer-row="1" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-indigo-300 bg-indigo-500/15 hover:bg-indigo-500/25 transition">
-        <span class="flex items-center gap-2"><i data-lucide="cloud" class="w-3.5 h-3.5"></i> ISM &amp; Galactic Landmarks</span>
-        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">ON</span>
+        <span class="flex items-center gap-2 truncate"><i data-lucide="cloud" class="w-3.5 h-3.5 shrink-0"></i> Galactic Landmarks</span>
+        <span data-state-pill class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30 shrink-0">ON</span>
       </button>
       <div class="border-t border-slate-800/80 my-1"></div>
       <button id="btn-cycle-theme" type="button" class="w-full px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 text-amber-200 bg-amber-500/10 hover:bg-amber-500/20 transition">
-        <span class="flex items-center gap-2"><i data-lucide="palette" class="w-3.5 h-3.5"></i> Map Theme</span>
-        <span id="layer-theme-badge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30">Space</span>
+        <span class="flex items-center gap-2 truncate"><i data-lucide="palette" class="w-3.5 h-3.5 shrink-0"></i> Display Palette</span>
+        <span id="layer-theme-badge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/30 shrink-0">Space</span>
       </button>
     </div>
 
@@ -1325,7 +1326,7 @@
       <button id="btn-toggle-map-key" type="button" title="Show / Hide Floating Map Key" class="px-2 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/90 transition">
         Key
       </button>
-      <button id="btn-toggle-layers" type="button" title="Show or Hide Map Layers" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-sky-200 bg-sky-500/15 hover:bg-sky-500/25 flex items-center gap-1.5 transition">
+      <button id="btn-toggle-layers" type="button" title="Show or Hide Chart Overlays" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-sky-200 bg-sky-500/15 hover:bg-sky-500/25 flex items-center gap-1.5 transition">
         <i data-lucide="layers" class="w-3.5 h-3.5"></i>
         <span>Layers</span>
       </button>
@@ -1992,11 +1993,11 @@
           <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-cyan-200">[ / ]</kbd>
         </div>
         <div class="flex items-center justify-between bg-slate-900/75 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
-          <span class="text-slate-300">Z-Stems / ISM / Elev Strip</span>
+          <span class="text-slate-300">Drop-Lines / Landmarks / Z-Cross</span>
           <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-cyan-200">Z / I / E</kbd>
         </div>
         <div class="flex items-center justify-between bg-slate-900/75 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
-          <span class="text-slate-300">Borders / Corridors / Labels</span>
+          <span class="text-slate-300">Boundaries / Network / Designations</span>
           <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-cyan-200">B / H / L</kbd>
         </div>
         <div class="flex items-center justify-between bg-slate-900/75 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
@@ -4977,13 +4978,11 @@
       }
 
       const GALACTIC_LANDMARKS = [
-        { name: 'Sagittarius A* (Galactic Core)', l: 0, b: 0, distLy: 27000, color: 0xfbbf24, note: 'Supermassive black hole & gravitational center of the Milky Way (~27,000 ly).' },
         { name: 'Near Galactic Bar End', l: 27, b: 0, distLy: 18500, color: 0xf59e0b, note: 'Spinward terminus of the Milky Way central bar where the Scutum–Centaurus Arm emerges.' },
         { name: 'Cygnus X Complex', l: 80, b: 0.5, distLy: 4600, color: 0x38bdf8, note: 'Massive spinward star-forming region along the Orion–Cygnus Arm.' },
         { name: 'Carina Complex', l: 287.6, b: -0.6, distLy: 8500, color: 0x60a5fa, note: 'Luminous giant H II region and OB association along the inner Carina–Sagittarius Arm.' },
         { name: 'Vela Molecular Ridge', l: 265, b: 0, distLy: 2600, color: 0x93c5fd, note: 'Trailing-arm giant molecular cloud ridge bordering Vela–Dorado space.' },
         { name: 'Perseus Double Cluster', l: 134.8, b: -3.7, distLy: 7500, color: 0x818cf8, note: 'Twin rich open clusters (NGC 869 & NGC 884) anchoring the outer Perseus Arm.' },
-        { name: 'Orion Molecular Cloud', l: 209, b: -19.4, distLy: 1344, color: 0x7dd3fc, note: 'Nearest massive star-forming complex to Sol on the rimward side of the Local Arm.' },
       ];
       const landmarkVisuals = [];
 
@@ -6199,6 +6198,7 @@
         }
         const pill = document.getElementById('quick-measure-pill');
         if (pill) pill.classList.add('hidden');
+        if (typeof renderElevationProfile === 'function' && state.showElevProfile) renderElevationProfile();
       }
 
       function renderQuickMeasureArc(fromId, toId) {
@@ -6227,12 +6227,17 @@
         const dx = b.pos.x - a.pos.x;
         const dz = b.pos.z - a.pos.z;
         const bearingL = ((Math.atan2(dx, -dz) * RAD2DEG) + 360) % 360;
+        const qmRoute = computeOptimalFtlRoute(a.id, b.id);
+        const qmHopStr = qmRoute
+          ? (qmRoute.mode === 'hyperlane' ? ` · ${qmRoute.hops} hop${qmRoute.hops === 1 ? '' : 's'}` : ' · Naval Direct')
+          : '';
         const textEl = document.getElementById('qm-text');
         if (textEl) {
-          textEl.textContent = `${a.alias || a.name} ↔ ${b.alias || b.name} · ${distLy.toFixed(1)} ly · ΔZ ${dzLy >= 0 ? '+' : ''}${dzLy} ly · l ${bearingL.toFixed(0).padStart(3, '0')}° · Radio ${Math.round(distLy).toLocaleString()} yr`;
+          textEl.textContent = `${a.alias || a.name} ↔ ${b.alias || b.name} · ${distLy.toFixed(1)} ly · ΔZ ${dzLy >= 0 ? '+' : ''}${dzLy} ly · l ${bearingL.toFixed(0).padStart(3, '0')}° · Radio ${Math.round(distLy).toLocaleString()} yr${qmHopStr}`;
         }
         const pill = document.getElementById('quick-measure-pill');
         if (pill) pill.classList.remove('hidden');
+        if (typeof renderElevationProfile === 'function' && state.showElevProfile) renderElevationProfile();
       }
 
       domEl.addEventListener('click', (e) => {
@@ -7740,6 +7745,23 @@
         }
         if (inInput) return;
         const k = e.key.toLowerCase();
+        const orreryOpen = !!(document.getElementById('orrery-modal') && !document.getElementById('orrery-modal').classList.contains('hidden'));
+        if (orreryOpen && (k === 'arrowleft' || k === 'arrowright')) {
+          e.preventDefault();
+          stepSystemSelection(k === 'arrowright' ? 1 : -1);
+          return;
+        }
+        if (orreryOpen && (e.key === '[' || e.key === ']')) {
+          e.preventDefault();
+          const curIdx = ORRERY_SPEEDS.indexOf(orreryCtrl.speed);
+          const nextIdx = e.key === ']'
+            ? Math.min(ORRERY_SPEEDS.length - 1, (curIdx < 0 ? 1 : curIdx) + 1)
+            : Math.max(0, (curIdx < 0 ? 1 : curIdx) - 1);
+          orreryCtrl.speed = ORRERY_SPEEDS[nextIdx];
+          const sb = document.getElementById('btn-orrery-speed');
+          if (sb) sb.textContent = `${orreryCtrl.speed}×`;
+          return;
+        }
         if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
           e.preventDefault();
           pressedNavKeys.add(k);
@@ -7784,8 +7806,13 @@
         else if (e.key === '-' || e.key === '_') zoomBy(1.28);
         else if (e.key === ' ') {
           e.preventDefault();
-          state.autoRotate = !state.autoRotate;
-          styleToggle('btn-toggle-autorotate', state.autoRotate, 'sky');
+          const om = document.getElementById('orrery-modal');
+          if (om && !om.classList.contains('hidden')) {
+            document.getElementById('btn-orrery-play-pause')?.click();
+          } else {
+            state.autoRotate = !state.autoRotate;
+            styleToggle('btn-toggle-autorotate', state.autoRotate, 'sky');
+          }
         }
       });
       window.addEventListener('keyup', (e) => {
@@ -9101,13 +9128,33 @@
         }
         const nameEl = document.getElementById('timeline-era-name');
         const yearEl = document.getElementById('timeline-era-year');
+        const maxRoutesEra = era.maxRouteCount ? era.maxRouteCount : HYPERLANE_ROUTES.length;
+        const activeLinksCount = HYPERLANE_ROUTES.filter((r, i) => (r.minEra !== undefined ? clamped >= r.minEra : i < maxRoutesEra)).length;
         if (nameEl) nameEl.textContent = era.name;
-        if (yearEl) yearEl.textContent = era.year;
+        if (yearEl) yearEl.textContent = `${era.year} · ${activeLinksCount} links`;
+        const ticksEl = document.getElementById('timeline-era-ticks');
+        if (ticksEl) {
+          ticksEl.innerHTML = '';
+          HISTORICAL_ERAS.forEach((eObj, eIdx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const yrShort = String(eObj.year || '').replace(/\s*CE$/i, '');
+            btn.textContent = yrShort;
+            btn.title = `${eObj.name} (${eObj.year})`;
+            btn.className = eIdx === clamped
+              ? 'text-[9px] font-mono font-semibold text-amber-300 px-1 rounded bg-amber-500/15 transition'
+              : 'text-[9px] font-mono text-slate-500 hover:text-slate-200 px-1 rounded transition';
+            btn.addEventListener('click', () => applyHistoricalEra(eIdx, true));
+            ticksEl.appendChild(btn);
+          });
+        }
         buildFederationGeopolitics();
         updateLikelyHzDisplay();
         rebuildVectors();
         renderObjectList();
         renderInspector();
+        if (typeof renderMapKeyPolities === 'function') renderMapKeyPolities();
+        if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
         if (activeTerritorySectorId && !document.getElementById('territory-card')?.classList.contains('hidden')) {
           openTerritoryCard(activeTerritorySectorId);
         }
@@ -11051,6 +11098,9 @@
         const cfg = ATLAS_THEMES[themeName] || ATLAS_THEMES.space;
         const resolvedName = ATLAS_THEMES[themeName] ? themeName : 'space';
         state.theme = resolvedName;
+        if (announce) {
+          try { localStorage.setItem('orion_atlas_theme_v1', resolvedName); } catch (_) {}
+        }
         document.body.classList.remove('theme-tactical', 'theme-blueprint', 'theme-amber', 'theme-crimson');
         if (cfg.bodyClass) document.body.classList.add(cfg.bodyClass);
         scene.background = new THREE.Color(cfg.bg);
@@ -11633,8 +11683,25 @@
         el.addEventListener('mouseenter', () => { keyHighlight.type = el.dataset.keyHl; keyHighlight.value = null; });
         el.addEventListener('mouseleave', () => { keyHighlight.type = null; keyHighlight.value = null; });
       });
+      function syncMapKeyLayerStates() {
+        const keyHz = document.getElementById('key-toggle-likely-hz');
+        if (keyHz) keyHz.classList.toggle('opacity-45', !state.showLikelyHz);
+        const keyBorders = document.getElementById('key-toggle-borders');
+        if (keyBorders) keyBorders.classList.toggle('opacity-45', !state.showBorders);
+      }
+      document.getElementById('key-toggle-likely-hz')?.addEventListener('click', () => {
+        document.getElementById('btn-toggle-likely-hz')?.click();
+        syncMapKeyLayerStates();
+      });
+      document.getElementById('key-toggle-borders')?.addEventListener('click', () => {
+        document.getElementById('btn-toggle-borders')?.click();
+        syncMapKeyLayerStates();
+      });
+      document.getElementById('btn-toggle-likely-hz')?.addEventListener('click', () => setTimeout(syncMapKeyLayerStates, 0));
+      document.getElementById('btn-toggle-borders')?.addEventListener('click', () => setTimeout(syncMapKeyLayerStates, 0));
       document.getElementById('btn-toggle-map-key').addEventListener('click', () => {
         renderMapKeyPolities();
+        syncMapKeyLayerStates();
         document.getElementById('map-key-pill').classList.toggle('hidden');
       });
       document.getElementById('btn-close-map-key').addEventListener('click', () => {
@@ -11979,6 +12046,7 @@
 
       // Wire Galactic Plane Elevation Profile (Z-Axis Relief Strip)
       let elevHitTargets = [];
+      let elevHoveredId = null;
       function renderElevationProfile() {
         const canvas = document.getElementById('elev-profile-canvas');
         if (!canvas || !state.showElevProfile) return;
@@ -12052,6 +12120,23 @@
           }
         }
 
+        // Overlay Quick Measure vertical ΔZ vector if active
+        if (quickMeasureState.fromId && quickMeasureState.toId) {
+          const qa = state.objects.find((o) => o.id === quickMeasureState.fromId);
+          const qb = state.objects.find((o) => o.id === quickMeasureState.toId);
+          if (qa && qb) {
+            ctx.save();
+            ctx.strokeStyle = '#67e8f9';
+            ctx.lineWidth = 1.4;
+            ctx.setLineDash([3, 3]);
+            ctx.beginPath();
+            ctx.moveTo(mapX(qa.pos.x), mapY(qa.pos.y));
+            ctx.lineTo(mapX(qb.pos.x), mapY(qb.pos.y));
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
         // Plot all star systems with vertical relief stems (+Z sky-cyan / -Z amber matching 3D Z-Stems)
         elevHitTargets = [];
         state.objects.forEach((obj) => {
@@ -12080,6 +12165,33 @@
           ctx.globalAlpha = 1;
           elevHitTargets.push({ id: obj.id, name: obj.alias || obj.name, z: Math.round(obj.pos.y), distLy: obj.distLy, polity: civ ? civ.name : 'Unaligned', x: px, y: py });
         });
+
+        // Draw crisp 2D hover ring & micro-callout on hovered star dot
+        if (elevHoveredId) {
+          const hv = elevHitTargets.find((h) => h.id === elevHoveredId);
+          if (hv) {
+            ctx.save();
+            ctx.strokeStyle = hv.z < 0 ? '#fbbf24' : '#67e8f9';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(hv.x, hv.y, 6.5, 0, Math.PI * 2); ctx.stroke();
+            const tag = `${hv.name} (${hv.z >= 0 ? '+' : ''}${hv.z} ly)`;
+            ctx.font = '600 9px "JetBrains Mono", monospace';
+            const tw = ctx.measureText(tag).width + 10;
+            const tx = THREE.MathUtils.clamp(hv.x - tw / 2, padL, cssW - padR - tw);
+            const ty = hv.y > padT + 22 ? hv.y - 21 : hv.y + 10;
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.9)';
+            ctx.strokeStyle = hv.z < 0 ? 'rgba(251, 191, 36, 0.6)' : 'rgba(103, 232, 249, 0.6)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(tx, ty, tw, 15, 4);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#f8fafc';
+            ctx.textAlign = 'left';
+            ctx.fillText(tag, tx + 5, ty + 10.5);
+            ctx.restore();
+          }
+        }
       }
 
       function setElevProfileVisible(show) {
@@ -12102,7 +12214,12 @@
             const d = Math.hypot(mx - h.x, my - h.y);
             if (d < bestD) { bestD = d; best = h; }
           });
-          listHoveredStarId = best ? best.id : null;
+          const nextHoverId = best ? best.id : null;
+          listHoveredStarId = nextHoverId;
+          if (elevHoveredId !== nextHoverId) {
+            elevHoveredId = nextHoverId;
+            renderElevationProfile();
+          }
           elevCanvasEl.style.cursor = best ? 'pointer' : 'crosshair';
           const lbl = document.getElementById('elev-hover-readout');
           if (lbl) {
@@ -12117,6 +12234,10 @@
         });
         elevCanvasEl.addEventListener('mouseleave', () => {
           listHoveredStarId = null;
+          if (elevHoveredId !== null) {
+            elevHoveredId = null;
+            renderElevationProfile();
+          }
           const lbl = document.getElementById('elev-hover-readout');
           if (lbl) {
             lbl.textContent = 'Click any star dot to focus';
@@ -12689,6 +12810,10 @@
       renderScenarioSlots();
       styleToggle('btn-toggle-diplomacy', state.showDiplomacy, 'amber');
       styleToggle('btn-toggle-likely-hz', state.showLikelyHz, 'sky');
+      try {
+        const savedTheme = localStorage.getItem('orion_atlas_theme_v1');
+        if (savedTheme && ATLAS_THEMES[savedTheme]) applyAtlasTheme(savedTheme, false);
+      } catch (_) {}
       applyUrlEmbedParams();
       syncNasaHzCatalog(true);
       renderObjectList();
