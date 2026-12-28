@@ -608,9 +608,6 @@
           <button id="btn-hull-mode" type="button" title="Toggle Organic Star-Driven Hulls vs Circular Sector Radii" class="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-400/35 transition">
             Hulls
           </button>
-          <button id="btn-sync-nasa" type="button" title="Fetch all confirmed HZ stars from NASA Exoplanet Archive" class="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 transition">
-            NASA
-          </button>
         </div>
       </div>
       <p id="catalog-summary" class="text-[11px] text-slate-400 font-mono mt-1">4 Polities · 5 Sectors · 87 HZ</p>
@@ -635,7 +632,7 @@
     <!-- Optional Likely HZ Population Controls (collapsed by default) -->
     <details class="border-t border-slate-800/80 bg-slate-900/45">
       <summary class="px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400 hover:text-cyan-300 cursor-pointer flex items-center justify-between select-none">
-        <span>Likely HZ Model (η⊕)</span>
+        <span>Uncharted HZ Survey (η⊕)</span>
         <button id="btn-toggle-likely-panel" type="button" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 transition">
           OFF
         </button>
@@ -656,7 +653,7 @@
           <button id="btn-spec-g" type="button" class="flex-1 text-[10px] py-1 rounded-md font-mono transition text-sky-300/80 hover:text-sky-200 border border-transparent">G</button>
         </div>
         <p id="eta-model-readout" class="text-[10px] text-slate-400 leading-snug font-mono">
-          Likely HZ layer hidden · showing recorded HZ hosts only
+          Uncharted HZ survey hidden · showing charted worlds only
         </p>
       </div>
     </details>
@@ -1075,10 +1072,16 @@
         <button id="btn-cor-from" type="button" class="py-1.5 px-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 text-[10.5px] font-medium truncate transition">—</button>
         <button id="btn-cor-to" type="button" class="py-1.5 px-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 text-[10.5px] font-medium truncate transition">—</button>
       </div>
-      <button id="btn-corridor-plot" type="button" class="w-full py-1.5 px-2.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-400/45 text-[11px] font-medium flex items-center justify-center gap-1.5 transition">
-        <i data-lucide="route" class="w-3.5 h-3.5"></i>
-        <span>Plot Transit Across Corridor</span>
-      </button>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button id="btn-corridor-plot" type="button" class="py-1.5 px-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-400/45 text-[10.5px] font-medium flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="route" class="w-3.5 h-3.5 shrink-0"></i>
+          <span>Plot Transit</span>
+        </button>
+        <button id="btn-corridor-compare" type="button" class="py-1.5 px-2 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-400/45 text-[10.5px] font-medium flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="git-compare" class="w-3.5 h-3.5 shrink-0"></i>
+          <span>Compare</span>
+        </button>
+      </div>
     </div>
   </aside>
 
@@ -1166,6 +1169,7 @@
   <div id="quick-measure-pill" class="hidden fixed z-30 -translate-x-1/2 -translate-y-1/2 glass-panel rounded-full px-3 py-1 border border-cyan-400/55 shadow-lg flex items-center gap-2 text-[11px] font-mono text-cyan-100 whitespace-nowrap">
     <span id="qm-text"></span>
     <button id="btn-qm-plot" type="button" title="Load into Zavala-Ross Flight Computer" class="px-2 py-0.5 rounded-full bg-cyan-500/25 hover:bg-cyan-500/45 text-cyan-100 border border-cyan-400/50 text-[9.5px] uppercase tracking-wider transition leading-none">Plot Transit</button>
+    <button id="btn-qm-compare" type="button" title="Open Side-by-Side System Comparison" class="px-2 py-0.5 rounded-full bg-indigo-500/25 hover:bg-indigo-500/45 text-indigo-100 border border-indigo-400/50 text-[9.5px] uppercase tracking-wider transition leading-none">Compare</button>
     <button id="btn-clear-qm" type="button" title="Clear Measurement" class="text-slate-400 hover:text-white transition leading-none">✕</button>
   </div>
 
@@ -1229,7 +1233,7 @@
     <div class="flex items-center justify-between gap-2 mb-1">
       <div class="flex items-center gap-2 text-[10px] font-mono">
         <span class="uppercase tracking-wider text-cyan-200 font-semibold">Z-Axis Cross-Section (Galactic Relief)</span>
-        <span id="elev-hover-readout" class="text-slate-400 hidden sm:inline">Click any star dot to focus</span>
+        <span id="elev-hover-readout" class="text-slate-400 hidden sm:inline">Click to focus · Shift+Click to measure</span>
       </div>
       <button id="btn-close-elev-profile" type="button" class="text-slate-400 hover:text-white text-xs leading-none" title="Hide Z-Axis Cross-Section">✕</button>
     </div>
@@ -1872,7 +1876,7 @@
             <h3 class="text-xs font-semibold text-amber-200">Embed This 3D Atlas in a WorldAnvil Article</h3>
             <p class="text-[11px] text-slate-300 leading-relaxed">1. Download and upload this single HTML file to a free static host (<strong>GitHub Pages</strong>, <strong>Netlify Drop</strong>, <strong>Cloudflare Pages</strong>, or <strong>itch.io</strong>). 2. Paste your live HTTPS URL below (auto-filled when opened from your host). 3. On WorldAnvil, paste the <strong>Direct Embed URL</strong> into an <strong>iFrame Statblock</strong> and insert its <code class="text-emerald-300">[block:...]</code> tag into your article.</p>
             <div id="embed-url-warning" class="hidden rounded-lg bg-amber-500/15 border border-amber-400/40 px-3 py-2 text-[11px] text-amber-200 leading-snug">
-              <strong>Placeholder URL detected:</strong> Replace the URL below with the live HTTPS address where you uploaded <code class="text-amber-100">orion_arm_map.html</code> (for example, <code class="text-amber-100">https://username.github.io/repo-name/orion_arm_map.html</code>), otherwise the embed will show a <strong>404 page</strong>.
+              <strong>Placeholder URL detected:</strong> Replace the URL below with the live HTTPS address where you uploaded <code class="text-amber-100">index.html</code> (for example, <code class="text-amber-100">https://username.github.io/repo-name/</code>), otherwise the embed will show a <strong>404 page</strong>.
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
@@ -1896,15 +1900,29 @@
                   <option value="galaxy">Milky Way Overview</option>
                 </select>
               </div>
-              <div class="sm:col-span-3 flex items-center gap-2">
-                <label for="embed-theme-select" class="text-[10px] font-mono text-slate-400 shrink-0">Cartographic Theme:</label>
-                <select id="embed-theme-select" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-[11px] text-amber-100">
+              <div>
+                <label for="embed-era-select" class="block text-[10px] font-mono text-slate-400 mb-1">Initial Historical Era</label>
+                <select id="embed-era-select" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-[11px] text-white"></select>
+              </div>
+              <div>
+                <label for="embed-isolate-select" class="block text-[10px] font-mono text-slate-400 mb-1">Polity Isolation</label>
+                <select id="embed-isolate-select" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-[11px] text-white"></select>
+              </div>
+              <div>
+                <label for="embed-theme-select" class="block text-[10px] font-mono text-slate-400 mb-1">Display Palette</label>
+                <select id="embed-theme-select" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-[11px] text-amber-100">
                   <option value="space">Deep Space (Default)</option>
                   <option value="tactical">Tactical Naval (Emerald CIC)</option>
                   <option value="blueprint">Aerospace Blueprint (Cyanotype)</option>
                   <option value="amber">Amber CRT (Bridge Terminal)</option>
                   <option value="crimson">Red Alert (Combat Night-Vision)</option>
                 </select>
+              </div>
+              <div class="sm:col-span-3 flex items-center gap-2 pt-0.5">
+                <label class="inline-flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer select-none">
+                  <input id="embed-exact-camera" type="checkbox" class="rounded border-slate-600 bg-slate-950 text-cyan-400 focus:ring-0" />
+                  <span>Lock exact current 3D camera angle &amp; zoom (<code class="font-mono text-[10px] text-cyan-300">tx/ty/tz/r</code>)</span>
+                </label>
               </div>
             </div>
             <div class="space-y-2 pt-1">
@@ -2026,7 +2044,7 @@
           <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-cyan-200">+ / -</kbd>
         </div>
         <div class="flex items-center justify-between bg-slate-900/75 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
-          <span class="text-slate-300">Auto-Orbit</span>
+          <span class="text-slate-300">Auto-Orbit / Orrery Play</span>
           <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-cyan-200">Space</kbd>
         </div>
         <div class="flex items-center justify-between bg-slate-900/75 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
@@ -4711,7 +4729,7 @@
         const readoutEl = document.getElementById('eta-model-readout');
         if (readoutEl) {
           if (!state.showLikelyHz) {
-            readoutEl.textContent = 'Likely HZ layer hidden · showing recorded HZ hosts only';
+            readoutEl.textContent = 'Uncharted HZ survey hidden · showing charted worlds only';
           } else {
             const rates = isOpt
               ? 'η⊕ Opt: ~27% M, ~60% G/K (Bryson+21 / D&C15)'
@@ -4748,121 +4766,6 @@
           if (!el) return;
           el.className = `flex-1 text-[10px] py-1 rounded-md font-mono transition border ${state.likelySpecFilter === b.key ? b.active : b.idle}`;
         });
-      }
-
-      // Live NASA Exoplanet Archive TAP sync for ALL confirmed HZ planets in the Orion Arm (<= 2,500 pc / ~8,150 ly)
-      async function syncNasaHzCatalog(silent = false) {
-        if (state.isSyncingNasa) return;
-        state.isSyncingNasa = true;
-        const btn = document.getElementById('btn-sync-nasa');
-        if (btn) btn.textContent = 'Syncing…';
-
-        // Optimistic Kopparapu habitable-zone insolation window: 0.20 to 1.80 Earth flux
-        const sql = "select hostname,pl_name,ra,dec,sy_dist,st_spectype,pl_rade,pl_orbper,pl_insol from pscomppars where pl_insol between 0.2 and 1.8 and sy_dist is not null and sy_dist > 0 and sy_dist <= 2500 and ra is not null and dec is not null";
-        const url = `https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=${encodeURIComponent(sql)}&format=json`;
-        const controller = new AbortController();
-        const tid = setTimeout(() => controller.abort(), 11000);
-        try {
-          const resp = await fetch(url, { signal: controller.signal });
-          clearTimeout(tid);
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          const rows = await resp.json();
-          if (!Array.isArray(rows) || rows.length === 0) throw new Error('Empty response');
-
-          const existingNames = new Set(state.objects.map((o) => o.name.toLowerCase().replace(/[^a-z0-9]/g, '')));
-          const byHost = new Map();
-          rows.forEach((r) => {
-            if (!r.hostname || r.ra == null || r.dec == null || !r.sy_dist) return;
-            const norm = String(r.hostname).toLowerCase().replace(/[^a-z0-9]/g, '');
-            if (existingNames.has(norm)) return;
-            if (!byHost.has(norm)) {
-              byHost.set(norm, {
-                hostname: String(r.hostname).trim(),
-                raDeg: Number(r.ra),
-                decDeg: Number(r.dec),
-                distLy: Number((Number(r.sy_dist) * 3.26156).toFixed(1)),
-                spectral: r.st_spectype && String(r.st_spectype).trim() ? String(r.st_spectype).trim() : 'Main Seq.',
-                planets: [],
-              });
-            }
-            const rec = byHost.get(norm);
-            const parts = [];
-            if (r.pl_rade) parts.push(`${Number(r.pl_rade).toFixed(2)} R⊕`);
-            if (r.pl_orbper) parts.push(`${Number(r.pl_orbper).toFixed(1)} d`);
-            if (r.pl_insol) parts.push(`${Number(r.pl_insol).toFixed(2)} S⊕`);
-            rec.planets.push(parts.length ? `${r.pl_name} (${parts.join(', ')})` : String(r.pl_name));
-          });
-
-          let added = 0;
-          byHost.forEach((rec, norm) => {
-            const region = rec.distLy <= 150 ? 'Local Bubble / Inner Arm' : rec.distLy <= 500 ? 'Mid Orion Arm' : 'Deep Orion Arm';
-            state.objects.push(enrichObject({
-              id: 'nasa-' + norm,
-              kind: 'hz',
-              name: rec.hostname,
-              subtitle: 'NASA Exoplanet Archive · Confirmed HZ',
-              constellation: 'NASA TAP',
-              region,
-              spectral: rec.spectral,
-              distLy: rec.distLy,
-              raDeg: rec.raDeg,
-              decDeg: rec.decDeg,
-              hzPlanets: rec.planets,
-              hzNotes: 'Confirmed exoplanet(s) receiving 0.2–1.8× Earth insolation flux (NASA Exoplanet Archive).',
-            }));
-            added++;
-          });
-
-          // Also fetch non-HZ companion planets for newly synced NASA host stars
-          if (added > 0) {
-            try {
-              const hostNames = Array.from(byHost.values()).map((r) => `'${r.hostname.replace(/'/g, "''")}'`).slice(0, 120);
-              if (hostNames.length > 0) {
-                const compSql = `select hostname,pl_name,pl_rade,pl_orbper,pl_insol from pscomppars where hostname in (${hostNames.join(',')}) and (pl_insol is null or pl_insol < 0.2 or pl_insol > 1.8)`;
-                const compUrl = `https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=${encodeURIComponent(compSql)}&format=json`;
-                const compResp = await fetch(compUrl);
-                if (compResp.ok) {
-                  const compRows = await compResp.json();
-                  if (Array.isArray(compRows)) {
-                    const objByNorm = new Map(state.objects.map((o) => [o.name.toLowerCase().replace(/[^a-z0-9]/g, ''), o]));
-                    compRows.forEach((cr) => {
-                      const norm = String(cr.hostname || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-                      const hostObj = objByNorm.get(norm);
-                      if (!hostObj || !cr.pl_name) return;
-                      if (hostObj.otherPlanets.some((p) => p.name === cr.pl_name)) return;
-                      const insol = cr.pl_insol != null ? Number(cr.pl_insol) : null;
-                      const zone = insol !== null && insol < 0.2 ? 'outer' : 'inner';
-                      const rE = cr.pl_rade != null ? Number(cr.pl_rade) : 0;
-                      const kind = rE >= 6 ? 'gas-giant' : rE >= 3.5 ? 'ice-giant' : rE >= 1.8 ? 'sub-neptune' : rE >= 1.25 ? 'super-earth' : 'rocky';
-                      const parts = [];
-                      if (cr.pl_rade) parts.push(`${Number(cr.pl_rade).toFixed(2)} R⊕`);
-                      if (cr.pl_orbper) parts.push(`${Number(cr.pl_orbper).toFixed(1)} d`);
-                      hostObj.otherPlanets.push({ name: String(cr.pl_name), zone, kind, detail: parts.join(' · ') || 'Confirmed companion' });
-                    });
-                  }
-                }
-              }
-            } catch (_) {}
-          }
-
-          state.nasaSyncedCount += added;
-          if (added > 0) {
-            rebuildObjectVisuals();
-            renderObjectList();
-            renderInspector();
-          }
-          if (!silent || added > 0) {
-            showToast(`Loaded ${added} additional confirmed HZ host stars from NASA Exoplanet Archive.`, 'success');
-          }
-        } catch (err) {
-          clearTimeout(tid);
-          if (!silent) {
-            showToast('NASA Exoplanet Archive unavailable right now; showing 42 built-in verified HZ systems.', 'info');
-          }
-        } finally {
-          state.isSyncingNasa = false;
-          if (btn) btn.textContent = state.nasaSyncedCount > 0 ? 'NASA Synced' : 'Sync NASA';
-        }
       }
 
       // =========================================================================
@@ -5944,25 +5847,6 @@
           routePulseState = { pts, cumLens, totalLen, mesh: pulseGroup };
         }
 
-        // Add glowing node markers at each hop along the plotted route
-        route.pathIds.forEach((id, idx) => {
-          const obj = byId.get(id);
-          if (!obj) return;
-          const isEnd = idx === 0 || idx === route.pathIds.length - 1;
-          const rGeom = new THREE.RingGeometry(isEnd ? 18 : 13, isEnd ? 24 : 17, 24);
-          const rMat = new THREE.MeshBasicMaterial({
-            color: route.mode === 'hyperlane' ? (isEnd ? 0x38bdf8 : 0xfbbf24) : 0xf472b6,
-            side: THREE.DoubleSide,
-            transparent: true,
-            opacity: 0.92,
-            depthWrite: false,
-          });
-          const ring = new THREE.Mesh(rGeom, rMat);
-          ring.position.copy(obj.pos);
-          ring.rotation.x = -Math.PI / 2;
-          vectorsGroup.add(ring);
-        });
-
         // Create floating on-map leg telemetry badges for each hop
         const layer = document.getElementById('route-leg-labels-layer');
         if (layer && route.legs && route.legs.length > 0) {
@@ -6268,7 +6152,7 @@
 
         const distLy = a.pos.distanceTo(b.pos);
         const mid = new THREE.Vector3().addVectors(a.pos, b.pos).multiplyScalar(0.5);
-        mid.y += Math.min(260, distLy * 0.14 + 35);
+        mid.y += Math.min(260, distLy * 0.16);
         quickMeasureState.midPos = mid.clone();
 
         const curve = new THREE.QuadraticBezierCurve3(a.pos.clone(), mid, b.pos.clone());
@@ -6709,7 +6593,9 @@
               <p class="text-[10px] text-slate-400 leading-snug line-clamp-2">${civ.lore}</p>
               ${secs.length ? `<div class="flex flex-wrap gap-1 pt-0.5">${secPills}</div>` : '<div class="text-[9px] font-mono text-slate-500">No sectors assigned yet</div>'}
             `;
-            card.addEventListener('click', () => selectCivilization(civ.id, true));
+            card.addEventListener('mouseenter', () => { keyHighlight.type = 'civ'; keyHighlight.value = civ.id; });
+            card.addEventListener('mouseleave', () => { if (keyHighlight.type === 'civ' && keyHighlight.value === civ.id) { keyHighlight.type = null; keyHighlight.value = null; } });
+            card.addEventListener('click', () => { keyHighlight.type = null; keyHighlight.value = null; selectCivilization(civ.id, true); });
             listEl.appendChild(card);
           });
 
@@ -6737,7 +6623,9 @@
               <div class="text-[10px] font-mono truncate" style="color:${parentCiv ? parentCiv.color : '#94a3b8'}">${parentCiv ? parentCiv.name : 'Independent Sector'} · Cap: ${sec.capitalName}</div>
               <p class="text-[10px] text-slate-400 leading-snug line-clamp-2">${sec.summary}</p>
             `;
-            card.addEventListener('click', () => selectSector(sec.id, true));
+            card.addEventListener('mouseenter', () => { hoveredSectorBorderId = sec.id; });
+            card.addEventListener('mouseleave', () => { if (hoveredSectorBorderId === sec.id) hoveredSectorBorderId = null; });
+            card.addEventListener('click', () => { hoveredSectorBorderId = null; selectSector(sec.id, true); });
             listEl.appendChild(card);
           });
           return;
@@ -6913,6 +6801,12 @@
           row.addEventListener('mouseenter', () => { listHoveredStarId = obj.id; });
           row.addEventListener('mouseleave', () => { if (listHoveredStarId === obj.id) listHoveredStarId = null; });
           row.addEventListener('click', () => { listHoveredStarId = null; selectObject(obj.id, true); });
+          row.addEventListener('dblclick', (e) => {
+            e.stopPropagation();
+            listHoveredStarId = null;
+            selectObject(obj.id, true);
+            openSystemOrrery(obj);
+          });
           listEl.appendChild(row);
         });
       }
@@ -7113,10 +7007,18 @@
           });
           row.querySelector('[data-cor-plot]')?.addEventListener('click', (e) => {
             e.stopPropagation();
+            stopRouteFlythrough();
             state.measureTargetId = other.id;
-            state.measureWaypointId = null;
+            state.measureWaypointId = '';
+            const tSel = document.getElementById('measure-target-select');
+            if (tSel) tSel.value = other.id;
+            const wpSel = document.getElementById('measure-waypoint-select');
+            if (wpSel) wpSel.value = '';
             const det = document.getElementById('transit-planner-details');
-            if (det) det.open = true;
+            if (det) {
+              det.open = true;
+              det.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
             rebuildVectors();
             updateMeasureReadout();
           });
@@ -7171,10 +7073,18 @@
           row.addEventListener('click', () => { listHoveredStarId = null; selectObject(o.id, true); });
           row.querySelector('[data-nb-plot]')?.addEventListener('click', (e) => {
             e.stopPropagation();
+            stopRouteFlythrough();
             state.measureTargetId = o.id;
-            state.measureWaypointId = null;
+            state.measureWaypointId = '';
+            const tSel = document.getElementById('measure-target-select');
+            if (tSel) tSel.value = o.id;
+            const wpSel = document.getElementById('measure-waypoint-select');
+            if (wpSel) wpSel.value = '';
             const det = document.getElementById('transit-planner-details');
-            if (det) det.open = true;
+            if (det) {
+              det.open = true;
+              det.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
             rebuildVectors();
             updateMeasureReadout();
           });
@@ -7398,6 +7308,7 @@
               const item = document.createElement('button');
               item.type = 'button';
               item.dataset.acItem = '1';
+              item.dataset.acSectorId = sec.id;
               item.className = 'w-full px-3 py-2 text-left hover:bg-slate-800/90 flex items-center justify-between gap-2 transition border-b border-slate-800/50';
               item.innerHTML = `
                 <div class="flex items-center gap-2 min-w-0">
@@ -7409,8 +7320,12 @@
                 </div>
                 <span class="text-[9.5px] font-mono uppercase px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-400/35 shrink-0">Sector</span>
               `;
+              item.addEventListener('mouseenter', () => { hoveredSectorBorderId = sec.id; });
+              item.addEventListener('mouseleave', () => { if (hoveredSectorBorderId === sec.id) hoveredSectorBorderId = null; });
               item.addEventListener('click', () => {
+                hoveredSectorBorderId = null;
                 searchInput.value = '';
+                syncClearSearchBtn();
                 dropdownEl.classList.add('hidden');
                 openTerritoryCard(sec.id);
                 selectSector(sec.id, true);
@@ -7439,6 +7354,7 @@
               `;
               item.addEventListener('click', () => {
                 searchInput.value = '';
+                syncClearSearchBtn();
                 dropdownEl.classList.add('hidden');
                 if (!state.showIsm && typeof setIsmAndLandmarksVisible === 'function') setIsmAndLandmarksVisible(true);
                 openGalacticFeatureCard(feat);
@@ -7468,6 +7384,7 @@
           const item = document.createElement('button');
           item.type = 'button';
           item.dataset.acItem = '1';
+          item.dataset.acStarId = obj.id;
           item.className = 'w-full px-3 py-2 text-left hover:bg-slate-800/90 flex items-center justify-between gap-2 transition border-b border-slate-800/50 last:border-b-0';
           item.innerHTML = `
             <div class="flex items-center gap-2 min-w-0">
@@ -7488,6 +7405,7 @@
           item.addEventListener('click', () => {
             listHoveredStarId = null;
             searchInput.value = '';
+            syncClearSearchBtn();
             dropdownEl.classList.add('hidden');
             selectObject(obj.id, true);
           });
@@ -7507,6 +7425,7 @@
             dropdownEl.classList.add('hidden');
             handleSearch(query.trim());
             searchInput.value = '';
+            syncClearSearchBtn();
           });
           dropdownEl.appendChild(simbadRow);
         }
@@ -7516,15 +7435,38 @@
       async function handleSearch(queryText) {
         const q = queryText.trim();
         if (!q || state.isSearchingSimbad) return;
-        const local = state.objects.find((o) =>
-          o.name.toLowerCase() === q.toLowerCase() ||
-          o.name.toLowerCase().includes(q.toLowerCase()) ||
-          o.hzPlanets.some((p) => p.toLowerCase().includes(q.toLowerCase())) ||
-          (o.otherPlanets && o.otherPlanets.some((p) => p.name.toLowerCase().includes(q.toLowerCase())))
-        );
+        const ql = q.toLowerCase();
+        const local =
+          state.objects.find((o) => o.name.toLowerCase() === ql || (o.alias && o.alias.toLowerCase() === ql)) ||
+          state.objects.find((o) =>
+            o.name.toLowerCase().includes(ql) ||
+            (o.alias && o.alias.toLowerCase().includes(ql)) ||
+            o.hzPlanets.some((p) => p.toLowerCase().includes(ql)) ||
+            (o.otherPlanets && o.otherPlanets.some((p) => p.name.toLowerCase().includes(ql)))
+          );
         if (local) {
           selectObject(local.id, true);
-          showToast(`Focused on ${local.name} (${local.region}).`, 'info');
+          showToast(`Focused on ${local.alias || local.name} (${local.region}).`, 'info');
+          return;
+        }
+        const civMatch = CIVILIZATIONS.find((c) => c.name.toLowerCase().includes(ql) || (c.shortName && c.shortName.toLowerCase().includes(ql)));
+        if (civMatch) {
+          selectCivilization(civMatch.id, true);
+          showToast(`Focused on ${civMatch.name}.`, 'info');
+          return;
+        }
+        const secMatch = FEDERATION_SECTORS.find((s) => s.name.toLowerCase().includes(ql) || s.shortName.toLowerCase().includes(ql));
+        if (secMatch) {
+          openTerritoryCard(secMatch.id);
+          selectSector(secMatch.id, true);
+          showToast(`Focused on ${secMatch.name}.`, 'info');
+          return;
+        }
+        const featAnchor = ismLabelAnchors.find((a) => a.feat && a.feat.name.toLowerCase().includes(ql));
+        if (featAnchor && featAnchor.feat) {
+          if (!state.showIsm && typeof setIsmAndLandmarksVisible === 'function') setIsmAndLandmarksVisible(true);
+          openGalacticFeatureCard(featAnchor.feat);
+          showToast(`Focused on ${featAnchor.feat.name}.`, 'info');
           return;
         }
 
@@ -7580,8 +7522,16 @@
             el.classList.toggle('ring-1', idx === acActiveIdx);
             el.classList.toggle('ring-cyan-400/50', idx === acActiveIdx);
           });
+          const activeEl = items[acActiveIdx];
+          if (activeEl) {
+            activeEl.scrollIntoView({ block: 'nearest' });
+            listHoveredStarId = activeEl.dataset.acStarId || null;
+            hoveredSectorBorderId = activeEl.dataset.acSectorId || null;
+          }
         } else if (e.key === 'Enter' && acActiveIdx >= 0 && items[acActiveIdx]) {
           e.preventDefault();
+          listHoveredStarId = null;
+          hoveredSectorBorderId = null;
           items[acActiveIdx].click();
           acActiveIdx = -1;
         }
@@ -7589,6 +7539,8 @@
       document.addEventListener('click', (e) => {
         if (!e.target.closest('#star-search-form') && !e.target.closest('#autocomplete-dropdown')) {
           dropdownEl.classList.add('hidden');
+          listHoveredStarId = null;
+          hoveredSectorBorderId = null;
         }
       });
       document.getElementById('star-search-form').addEventListener('submit', (e) => {
@@ -7596,7 +7548,10 @@
         const val = searchInput.value.trim();
         if (!val) return;
         dropdownEl.classList.add('hidden');
+        listHoveredStarId = null;
+        hoveredSectorBorderId = null;
         searchInput.value = '';
+        syncClearSearchBtn();
         handleSearch(val);
       });
 
@@ -7705,12 +7660,14 @@
         renderInspector();
         showToast(`Updated encyclopedia entry for ${obj.alias}.`, 'success');
       });
-      document.getElementById('btn-sync-nasa').addEventListener('click', () => syncNasaHzCatalog(false));
 
-      document.getElementById('btn-toggle-likely-panel').addEventListener('click', () => {
+      document.getElementById('btn-toggle-likely-panel').addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         state.showLikelyHz = !state.showLikelyHz;
         updateLikelyHzDisplay();
         styleToggle('btn-toggle-likely-hz', state.showLikelyHz, 'sky');
+        if (typeof syncMapKeyLayerStates === 'function') syncMapKeyLayerStates();
       });
       document.getElementById('btn-eta-conservative').addEventListener('click', () => {
         state.etaMode = 'conservative';
@@ -7848,6 +7805,7 @@
       function toggleZenMode(force) {
         const next = typeof force === 'boolean' ? force : !document.body.classList.contains('zen-mode');
         document.body.classList.toggle('zen-mode', next);
+        requestAnimationFrame(() => { if (typeof syncHudTopOffset === 'function') syncHudTopOffset(); });
       }
 
       window.addEventListener('keydown', (e) => {
@@ -7873,6 +7831,7 @@
           if (dismissedOverlay) return;
 
           if (document.body.classList.contains('zen-mode')) toggleZenMode(false);
+          if (typeof tourActive !== 'undefined' && tourActive && typeof stopTour === 'function') stopTour();
           stopRouteFlythrough();
           ['map-key-pill', 'territory-card', 'galactic-feature-card', 'corridor-card'].forEach((id) => {
             const el = document.getElementById(id);
@@ -7904,6 +7863,11 @@
           orreryCtrl.speed = ORRERY_SPEEDS[nextIdx];
           const sb = document.getElementById('btn-orrery-speed');
           if (sb) sb.textContent = `${orreryCtrl.speed}×`;
+          return;
+        }
+        if (orreryOpen && k === 'l') {
+          e.preventDefault();
+          setOrreryScaleMode(orreryCtrl.scaleMode === 'linear' ? 'log' : 'linear');
           return;
         }
         if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
@@ -7968,6 +7932,7 @@
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
+        applyDrawerVisibility();
       });
 
       // =========================================================================
@@ -8087,12 +8052,16 @@
             v.labelEl.style.opacity = inFocus ? '1' : '0.28';
           }
         });
+        const corCardOpen = !!(activeCorridorData && !document.getElementById('corridor-card')?.classList.contains('hidden'));
         if (hyperlaneGroup) {
           hyperlaneGroup.traverse((child) => {
             if (child.material && child.material.opacity !== undefined) {
               if (child.userData.baseOpacity === undefined) child.userData.baseOpacity = child.material.opacity;
-              if (child === hoveredCorridorLine) {
+              const isInspectedCor = corCardOpen && child.userData.corridor === activeCorridorData;
+              if (child === hoveredCorridorLine || isInspectedCor) {
                 child.material.opacity = 1.0;
+              } else if (corCardOpen) {
+                child.material.opacity = child.userData.baseOpacity * 0.45;
               } else if (khType === 'corridors') {
                 child.material.opacity = 0.95;
               } else if (khType === 'civ' && khVal && child.userData.corridor) {
@@ -8105,12 +8074,13 @@
             }
           });
         }
+        const activeBorderSecId = hoveredSectorBorderId || (state.selectedSectorId && !document.getElementById('territory-card')?.classList.contains('hidden') ? state.selectedSectorId : null);
         if (sectorBordersGroup) {
           sectorBordersGroup.children.forEach((child) => {
             if (child.material && child.material.opacity !== undefined) {
               if (child.userData.baseBorderOpacity === undefined) child.userData.baseBorderOpacity = child.material.opacity;
-              if (hoveredSectorBorderId && child.userData.sectorId) {
-                child.material.opacity = child.userData.sectorId === hoveredSectorBorderId
+              if (activeBorderSecId && child.userData.sectorId) {
+                child.material.opacity = child.userData.sectorId === activeBorderSecId
                   ? Math.min(0.95, child.userData.baseBorderOpacity * 2.1)
                   : child.userData.baseBorderOpacity * 0.25;
               } else if (khType === 'civ' && khVal && child.userData.civId) {
@@ -8330,7 +8300,7 @@
           const segLen = Math.max(0.0001, cumLens[segIdx + 1] - cumLens[segIdx]);
           const localT = THREE.MathUtils.clamp((targetD - cumLens[segIdx]) / segLen, 0, 1);
           routePulseState.mesh.position.lerpVectors(pts[segIdx], pts[segIdx + 1], localT);
-          const pulseScale = THREE.MathUtils.clamp(camCtrl.radius * 0.0042, 3.2, 68);
+          const pulseScale = THREE.MathUtils.clamp(Math.min(camCtrl.radius * 0.0042, routePulseState.totalLen * 0.08), 0.25, 68);
           routePulseState.mesh.scale.setScalar(pulseScale);
         }
 
@@ -8423,7 +8393,11 @@
         const elevOverlay = document.getElementById('elevation-scale-overlay');
         if (elevOverlay) {
           const edgeTilt = Math.abs(Math.PI / 2 - camCtrl.phi);
-          const showElev = edgeTilt < 0.34 && camCtrl.radius < 22000;
+          const rightPanelOpen = ['inspector-panel', 'territory-card', 'galactic-feature-card', 'compare-card', 'corridor-card'].some((id) => {
+            const el = document.getElementById(id);
+            return el && !el.classList.contains('hidden');
+          });
+          const showElev = !rightPanelOpen && edgeTilt < 0.34 && camCtrl.radius < 22000;
           elevOverlay.style.opacity = showElev ? String(THREE.MathUtils.clamp(1 - edgeTilt / 0.34, 0.25, 0.96)) : '0';
           if (showElev) {
             const vFovRad = camera.fov * DEG2RAD;
@@ -9302,6 +9276,9 @@
         renderInspector();
         if (typeof renderMapKeyPolities === 'function') renderMapKeyPolities();
         if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
+        if (state.selectedSectorId && !document.getElementById('territory-card')?.classList.contains('hidden') && typeof openTerritoryCard === 'function') {
+          openTerritoryCard(state.selectedSectorId);
+        }
         if (activeTerritorySectorId && !document.getElementById('territory-card')?.classList.contains('hidden')) {
           openTerritoryCard(activeTerritorySectorId);
         }
@@ -9324,15 +9301,19 @@
         const btn = document.getElementById('btn-timeline-play');
         if (timelineTimer) { clearInterval(timelineTimer); timelineTimer = null; }
         if (state.timelinePlaying) {
-          if (btn) btn.innerHTML = '<i data-lucide="pause" class="w-3.5 h-3.5"></i>';
-          if (window.lucide) window.lucide.createIcons();
+          if (btn) {
+            btn.innerHTML = '<i data-lucide="pause" class="w-3.5 h-3.5"></i>';
+            if (window.lucide) window.lucide.createIcons({ nodes: [btn] });
+          }
           timelineTimer = setInterval(() => {
             const next = (state.activeEraIdx + 1) % HISTORICAL_ERAS.length;
             applyHistoricalEra(next, false);
           }, 2800);
         } else {
-          if (btn) btn.innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i>';
-          if (window.lucide) window.lucide.createIcons();
+          if (btn) {
+            btn.innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i>';
+            if (window.lucide) window.lucide.createIcons({ nodes: [btn] });
+          }
         }
       }
 
@@ -9522,7 +9503,7 @@
 
         // 5. Bottom-Left Polity Legend + Tunnel Tiers + Spectral Class Ramp
         const legH = (128 + CIVILIZATIONS.length * 20) * dpr;
-        const legW = 286 * dpr;
+        const legW = 312 * dpr;
         const legX = pad + 14 * dpr;
         const legY = h - pad - 14 * dpr - legH;
         ctx.fillStyle = 'rgba(6, 11, 20, 0.92)';
@@ -9616,6 +9597,39 @@
         ctx.font = `600 ${Math.round(10 * dpr)}px "JetBrains Mono", monospace`;
         ctx.fillText(`${chosenP.toLocaleString()} LY SCALE`, bx, by - 10 * dpr);
 
+        // Active Plotted Route Telemetry Strip (when a route is plotted)
+        if (state.selectedId && state.measureTargetId && state.selectedId !== state.measureTargetId) {
+          const origObj = state.objects.find((o) => o.id === state.selectedId);
+          const destObj = state.objects.find((o) => o.id === state.measureTargetId);
+          const rt = computeOptimalFtlRoute(state.selectedId, state.measureTargetId);
+          if (origObj && destObj && rt) {
+            const oName = origObj.alias || origObj.name;
+            const dName = destObj.alias || destObj.name;
+            const spanLy = Math.round(origObj.pos.distanceTo(destObj.pos)).toLocaleString();
+            const activeDays = state.transitProfile === 'naval' ? rt.directDays : rt.bestDays;
+            const hopStr = (state.transitProfile !== 'naval' && rt.mode === 'hyperlane')
+              ? `${rt.legs.length} hop${rt.legs.length === 1 ? '' : 's'}`
+              : 'Naval Direct';
+            const line1 = `PLOTTED TRANSIT · ${oName.toUpperCase()} → ${dName.toUpperCase()}`;
+            const line2 = `${spanLy} LY  ·  ${formatFtlDays(activeDays)}  ·  ${hopStr.toUpperCase()}`;
+            ctx.font = `600 ${Math.round(9.5 * dpr)}px "JetBrains Mono", monospace`;
+            const tw = Math.max(ctx.measureText(line1).width, ctx.measureText(line2).width);
+            const boxW = Math.min(w - pad * 2 - 340 * dpr, Math.max(barW + 24 * dpr, tw + 24 * dpr));
+            const boxH = 40 * dpr;
+            const boxX = w - pad - 12 * dpr - boxW;
+            const boxY = by - 24 * dpr - boxH - 8 * dpr;
+            ctx.fillStyle = 'rgba(6, 11, 20, 0.92)';
+            ctx.strokeStyle = 'rgba(34, 211, 238, 0.52)';
+            ctx.lineWidth = 1.2 * dpr;
+            ctx.fillRect(boxX, boxY, boxW, boxH);
+            ctx.strokeRect(boxX, boxY, boxW, boxH);
+            ctx.fillStyle = '#67e8f9';
+            ctx.fillText(line1, boxX + 12 * dpr, boxY + 15 * dpr);
+            ctx.fillStyle = '#fde68a';
+            ctx.fillText(line2, boxX + 12 * dpr, boxY + 30 * dpr);
+          }
+        }
+
         const url = out.toDataURL('image/png');
         const a = document.createElement('a');
         a.href = url;
@@ -9657,9 +9671,10 @@
         const pelObj = state.objects.find((o) => o.id === 'pelagia-gc01');
         const rows = [
           [
-            'ID', 'Name', 'Polity', 'Sector', 'Status', 'Spectral_Type',
+            'ID', 'Name', 'Catalog_Designation', 'Polity', 'Sector', 'Status', 'Spectral_Type',
             'Mass_Msun', 'Luminosity_Lsun', 'Teff_K', 'Aperture_Rim_AU', 'FlipBurn_1_3g_Days',
-            'Dist_Sol_ly', 'Dist_Pelagia_ly', 'Galactic_l_deg', 'Galactic_b_deg', 'Z_Offset_ly',
+            'Dist_Sol_ly', 'Dist_Pelagia_ly', 'Galactic_l_deg', 'Galactic_b_deg',
+            'Galactic_X_ly', 'Galactic_Y_ly', 'Galactic_Z_ly',
             'Active_Era_Tunnel_Links', 'HZ_Worlds',
           ],
         ];
@@ -9682,6 +9697,7 @@
           rows.push([
             obj.id,
             obj.alias || obj.name,
+            obj.name,
             civ ? civ.name : 'Unaligned',
             sec ? sec.shortName : (obj.region || ''),
             obj.geoStatus || 'Charter World',
@@ -9695,6 +9711,8 @@
             pelDist,
             lDeg.toFixed(2),
             bDeg.toFixed(2),
+            Math.round(-obj.pos.z),
+            Math.round(obj.pos.x),
             Math.round(obj.pos.y),
             linkCounts.get(obj.id) || 0,
             (obj.hzPlanets || []).join('; '),
@@ -10674,21 +10692,33 @@
         }
         const rawBase = (inputEl?.value || '').trim();
         const base = rawBase || 'https://ebsouthworth5-ui.github.io/IFO-Atlas/';
-        const focus = useExactCamera ? (state.selectedId || 'kepler-442') : (document.getElementById('embed-focus-select')?.value || state.selectedId || 'kepler-442');
+        const focusSel = document.getElementById('embed-focus-select');
+        const focus = useExactCamera ? (state.selectedId || '') : (focusSel ? focusSel.value : (state.selectedId || ''));
         const view = useExactCamera ? state.activeView : (document.getElementById('embed-view-select')?.value || 'arm');
+        const eraSel = document.getElementById('embed-era-select');
+        const eraIdx = (!useExactCamera && eraSel && eraSel.value !== '') ? eraSel.value : state.activeEraIdx;
+        const isoSel = document.getElementById('embed-isolate-select');
+        const isoCiv = (!useExactCamera && isoSel) ? isoSel.value : (state.isolatedCivId || '');
+        const lockCam = useExactCamera || Boolean(document.getElementById('embed-exact-camera')?.checked);
         const sep = base.includes('?') ? '&' : '?';
-        const parts = [
-          'embed=1',
-          `focus=${encodeURIComponent(focus)}`,
+        const parts = ['embed=1'];
+        if (focus) parts.push(`focus=${encodeURIComponent(focus)}`);
+        parts.push(
           `view=${encodeURIComponent(view)}`,
-          `era=${state.activeEraIdx}`,
+          `era=${eraIdx}`,
           `hull=${state.borderHullMode}`,
-          `theme=${document.getElementById('embed-theme-select')?.value || state.theme}`,
-        ];
+          `theme=${document.getElementById('embed-theme-select')?.value || state.theme}`
+        );
         if (!state.showZStems) parts.push('zstems=0');
         if (!state.showIsm) parts.push('ism=0');
-        if (state.isolatedCivId) parts.push(`isolate=${encodeURIComponent(state.isolatedCivId)}`);
-        if (useExactCamera) {
+        if (isoCiv) parts.push(`isolate=${encodeURIComponent(isoCiv)}`);
+        if (focus && state.selectedId === focus && state.measureTargetId && state.measureTargetId !== focus) {
+          parts.push(`to=${encodeURIComponent(state.measureTargetId)}`);
+          if (state.measureWaypointId) parts.push(`via=${encodeURIComponent(state.measureWaypointId)}`);
+          if (state.transitProfile === 'naval') parts.push('profile=naval');
+          if (state.avoidRivalSpace) parts.push('avoid=1');
+        }
+        if (lockCam) {
           parts.push(
             `tx=${Math.round(camCtrl.target.x)}`,
             `ty=${Math.round(camCtrl.target.y)}`,
@@ -10918,9 +10948,25 @@
         }
         const ef = document.getElementById('embed-focus-select');
         if (ef) {
-          ef.innerHTML = state.objects.map((o) => `<option value="${o.id}">${o.name}</option>`).join('');
-          ef.value = state.selectedId || 'kepler-442';
+          ef.innerHTML = '<option value="">None (Overview Only)</option>' + state.objects.map((o) => `<option value="${o.id}">${o.alias || o.name}</option>`).join('');
+          ef.value = state.selectedId || '';
         }
+        const ev = document.getElementById('embed-view-select');
+        if (ev && Array.from(ev.options).some((o) => o.value === state.activeView)) {
+          ev.value = state.activeView;
+        }
+        const ee = document.getElementById('embed-era-select');
+        if (ee) {
+          ee.innerHTML = HISTORICAL_ERAS.map((era, idx) => `<option value="${idx}">${era.year} — ${era.name}</option>`).join('');
+          ee.value = String(state.activeEraIdx);
+        }
+        const ei = document.getElementById('embed-isolate-select');
+        if (ei) {
+          ei.innerHTML = '<option value="">All Polities</option>' + CIVILIZATIONS.map((c) => `<option value="${c.id}">${c.name}</option>`).join('');
+          ei.value = state.isolatedCivId || '';
+        }
+        const et = document.getElementById('embed-theme-select');
+        if (et) et.value = state.theme || 'space';
         switchReaderTab('article');
         renderEncyclopediaReader();
         updateEmbedSnippets();
@@ -10938,9 +10984,24 @@
         copyTextSafe(latestLedgerBbcode, 'Copied WorldAnvil BBCode Sector Ledger table!');
       });
       document.getElementById('reader-subject-select').addEventListener('change', renderEncyclopediaReader);
-      ['embed-base-url', 'embed-focus-select', 'embed-view-select', 'embed-theme-select'].forEach((id) => {
+      ['embed-base-url', 'embed-focus-select', 'embed-view-select', 'embed-era-select', 'embed-isolate-select', 'embed-theme-select', 'embed-exact-camera'].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener('input', updateEmbedSnippets);
+        if (el) {
+          el.addEventListener('input', updateEmbedSnippets);
+          el.addEventListener('change', updateEmbedSnippets);
+        }
+      });
+      ['reader-modal', 'shortcuts-modal', 'orrery-modal', 'template-studio-modal'].forEach((id) => {
+        const modalEl = document.getElementById(id);
+        if (!modalEl) return;
+        modalEl.addEventListener('click', (e) => {
+          if (e.target !== modalEl) return;
+          modalEl.classList.add('hidden');
+          if (id === 'orrery-modal' && typeof orreryAnimId !== 'undefined' && orreryAnimId) {
+            cancelAnimationFrame(orreryAnimId);
+            orreryAnimId = null;
+          }
+        });
       });
       document.getElementById('btn-copy-wa-bbcode').addEventListener('click', () => copyTextSafe(document.getElementById('wa-bbcode-output').value, 'Copied WorldAnvil BBCode to clipboard!'));
       document.getElementById('btn-copy-embed-url')?.addEventListener('click', () => {
@@ -10983,11 +11044,13 @@
         document.getElementById('reader-modal').classList.add('hidden');
         state.embedMode = true;
         document.body.classList.add('embed-mode');
+        requestAnimationFrame(() => { if (typeof syncHudTopOffset === 'function') syncHudTopOffset(); });
         showToast('Previewing WorldAnvil Embed Mode — click "Full Atlas Controls" at top-left to exit.', 'info');
       });
       document.getElementById('embed-exit-btn').addEventListener('click', () => {
         state.embedMode = false;
         document.body.classList.remove('embed-mode');
+        requestAnimationFrame(() => { if (typeof syncHudTopOffset === 'function') syncHudTopOffset(); });
       });
 
       // =========================================================================
@@ -11335,7 +11398,7 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        showToast(`Exported System Orrery Plate PNG for ${orreryObj.name}.`, 'success');
+        showToast(`Exported System Orrery Plate PNG for ${orreryObj.alias || orreryObj.name}.`, 'success');
       }
 
       document.getElementById('btn-export-orrery-plate').addEventListener('click', exportOrreryPlatePng);
@@ -11476,7 +11539,10 @@
       function openTerritoryCard(sectorId) {
         const sec = getSectorById(sectorId);
         if (!sec) return;
-        document.getElementById('galactic-feature-card')?.classList.add('hidden');
+        ['galactic-feature-card', 'corridor-card', 'compare-card'].forEach((id) => {
+          document.getElementById(id)?.classList.add('hidden');
+        });
+        activeCorridorData = null;
         activeTerritorySectorId = sec.id;
         state.selectedSectorId = sec.id;
         state.selectedId = null;
@@ -11731,7 +11797,7 @@
           camCtrl.desiredTarget.copy(star.pos);
           const nextStar = stops[idx + 1];
           const legDist = nextStar ? star.pos.distanceTo(nextStar.pos) : 600;
-          camCtrl.desiredRadius = Math.max(480, Math.min(2400, legDist * 0.95));
+          camCtrl.desiredRadius = Math.max(48, Math.min(2400, legDist * 1.15));
           showToast(`Route Hop ${idx + 1}/${stops.length}: ${star.alias || star.name}`, 'info');
           idx++;
           if (idx < stops.length) {
@@ -11776,7 +11842,7 @@
           btn.innerHTML = orreryCtrl.playing
             ? '<i data-lucide="pause" class="w-3 h-3 text-emerald-300"></i><span id="orrery-play-label">Pause Orbits</span>'
             : '<i data-lucide="play" class="w-3 h-3 text-amber-300"></i><span id="orrery-play-label">Play Orbits</span>';
-          if (window.lucide) window.lucide.createIcons();
+          if (window.lucide) window.lucide.createIcons({ nodes: [btn] });
         }
       });
       // =========================================================================
@@ -11848,9 +11914,9 @@
           ['HZ Worlds', ca.hz, cb.hz],
         ];
 
-        const cmpSepLy = a.pos.distanceTo(b.pos);
-        const dzLy = Math.round(b.pos.y - a.pos.y);
-        const cmpRoute = computeOptimalFtlRoute(a.id, b.id);
+        const cmpSepLy = sepLy;
+        const dzLy = dzCmp;
+        const cmpRoute = route;
         const commText = cmpRoute && cmpRoute.mode === 'hyperlane'
           ? `${formatFtlDays(cmpRoute.bestDays)} (${cmpRoute.legs.length} hop${cmpRoute.legs.length === 1 ? '' : 's'})`
           : 'No commercial lane';
@@ -11902,7 +11968,10 @@
           </div>
         `;
         body.querySelectorAll('[data-cmp-focus]').forEach((btn) => {
+          btn.addEventListener('mouseenter', () => { listHoveredStarId = btn.dataset.cmpFocus; });
+          btn.addEventListener('mouseleave', () => { if (listHoveredStarId === btn.dataset.cmpFocus) listHoveredStarId = null; });
           btn.addEventListener('click', () => {
+            listHoveredStarId = null;
             document.getElementById('compare-card')?.classList.add('hidden');
             selectObject(btn.dataset.cmpFocus, true);
           });
@@ -12190,7 +12259,7 @@
         state.measureTargetId = null;
         state.measureWaypointId = null;
         clearQuickMeasure();
-        ['inspector-panel', 'territory-card', 'galactic-feature-card', 'compare-card', 'corridor-card', 'atlas-tools-menu'].forEach((id) => {
+        ['inspector-panel', 'territory-card', 'galactic-feature-card', 'compare-card', 'corridor-card', 'atlas-tools-menu', 'bookmarks-popover', 'layers-popover'].forEach((id) => {
           document.getElementById(id)?.classList.add('hidden');
         });
         rebuildVectors();
@@ -12232,18 +12301,22 @@
           showToast('Select a destination first to swap endpoints.', 'info');
           return;
         }
+        stopRouteFlythrough();
         const prevOrigin = state.selectedId;
         const prevDest = state.measureTargetId;
         state.measureTargetId = prevOrigin;
         selectObject(prevDest, true);
         const sel = document.getElementById('measure-target-select');
         if (sel) sel.value = prevOrigin;
+        const tpDet = document.getElementById('transit-planner-details');
+        if (tpDet) tpDet.open = true;
         rebuildVectors();
         updateMeasureReadout();
       });
       document.getElementById('btn-clear-route')?.addEventListener('click', () => {
-        state.measureTargetId = null;
-        state.measureWaypointId = null;
+        stopRouteFlythrough();
+        state.measureTargetId = '';
+        state.measureWaypointId = '';
         const sel = document.getElementById('measure-target-select');
         if (sel) sel.value = '';
         const wpSel = document.getElementById('measure-waypoint-select');
@@ -12263,6 +12336,7 @@
       });
       document.getElementById('btn-close-corridor-card')?.addEventListener('click', () => {
         document.getElementById('corridor-card')?.classList.add('hidden');
+        activeCorridorData = null;
       });
       const btnCorFrom = document.getElementById('btn-cor-from');
       const btnCorTo = document.getElementById('btn-cor-to');
@@ -12284,23 +12358,33 @@
       });
       document.getElementById('btn-corridor-plot')?.addEventListener('click', () => {
         if (!activeCorridorData) return;
+        stopRouteFlythrough();
         const fromId = activeCorridorData.fromId;
         const toId = activeCorridorData.toId;
+        activeCorridorData = null;
         document.getElementById('corridor-card')?.classList.add('hidden');
         state.measureTargetId = toId;
-        state.measureWaypointId = null;
+        state.measureWaypointId = '';
         selectObject(fromId, true);
         const det = document.getElementById('transit-planner-details');
         if (det) det.open = true;
         rebuildVectors();
         updateMeasureReadout();
       });
+      document.getElementById('btn-corridor-compare')?.addEventListener('click', () => {
+        if (!activeCorridorData) return;
+        const fromId = activeCorridorData.fromId;
+        const toId = activeCorridorData.toId;
+        activeCorridorData = null;
+        document.getElementById('corridor-card')?.classList.add('hidden');
+        openSystemCompare(fromId, toId);
+      });
       function frameActiveRoute() {
         const route = computeOptimalFtlRoute(state.selectedId, state.measureTargetId);
         if (!route || !route.pathIds || route.pathIds.length < 2) return;
         const byId = new Map(state.objects.map((o) => [o.id, o]));
         const pts = route.pathIds.map((id) => byId.get(id)?.pos).filter(Boolean);
-        if (pts.length >= 2) framePointsSmart(pts, 420, 14000);
+        if (pts.length >= 2) framePointsSmart(pts, 45, 14000);
       }
       document.getElementById('btn-frame-route')?.addEventListener('click', frameActiveRoute);
       document.getElementById('btn-copy-itinerary')?.addEventListener('click', () => {
@@ -12359,6 +12443,7 @@
           e.stopPropagation();
           toolsMenuEl.classList.toggle('hidden');
           if (layersPopEl) layersPopEl.classList.add('hidden');
+          document.getElementById('bookmarks-popover')?.classList.add('hidden');
         });
         toolsMenuEl.querySelectorAll('button').forEach((b) => {
           b.addEventListener('click', () => toolsMenuEl.classList.add('hidden'));
@@ -12369,6 +12454,7 @@
           e.stopPropagation();
           layersPopEl.classList.toggle('hidden');
           if (toolsMenuEl) toolsMenuEl.classList.add('hidden');
+          document.getElementById('bookmarks-popover')?.classList.add('hidden');
         });
       }
 
@@ -12582,7 +12668,7 @@
         styleToggle('btn-toggle-elev-profile', show, 'sky');
         if (show) renderElevationProfile();
       }
-      document.getElementById('btn-toggle-elev-profile')?.addEventListener('click', () => setElevProfileVisible(!state.showElevProfile));
+      document.getElementById('btn-toggle-elev-profile')?.addEventListener('click', () => { const next = !state.showElevProfile; if (next && typeof tourActive !== 'undefined' && tourActive && typeof stopTour === 'function') stopTour(); setElevProfileVisible(next); });
       document.getElementById('btn-close-elev-profile')?.addEventListener('click', () => setElevProfileVisible(false));
       const elevCanvasEl = document.getElementById('elev-profile-canvas');
       if (elevCanvasEl) {
@@ -12608,7 +12694,7 @@
               lbl.textContent = `${best.name} · Z ${best.z >= 0 ? '+' : ''}${best.z} ly · ${best.distLy.toLocaleString()} ly · ${best.polity}`;
               lbl.className = best.z < 0 ? 'text-amber-300 hidden sm:inline' : 'text-cyan-300 hidden sm:inline';
             } else {
-              lbl.textContent = 'Click any star dot to focus';
+              lbl.textContent = 'Click to focus · Shift+Click to measure';
               lbl.className = 'text-slate-400 hidden sm:inline';
             }
           }
@@ -12621,7 +12707,7 @@
           }
           const lbl = document.getElementById('elev-hover-readout');
           if (lbl) {
-            lbl.textContent = 'Click any star dot to focus';
+            lbl.textContent = 'Click to focus · Shift+Click to measure';
             lbl.className = 'text-slate-400 hidden sm:inline';
           }
         });
@@ -12635,8 +12721,29 @@
             if (d < bestD) { bestD = d; best = h; }
           });
           if (best) {
-            selectObject(best.id, true);
+            if (e.shiftKey && state.selectedId && state.selectedId !== best.id) {
+              renderQuickMeasureArc(state.selectedId, best.id);
+            } else {
+              selectObject(best.id, true);
+            }
             renderElevationProfile();
+          }
+        });
+        elevCanvasEl.addEventListener('dblclick', (e) => {
+          const rect = elevCanvasEl.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          let best = null, bestD = 14;
+          elevHitTargets.forEach((h) => {
+            const d = Math.hypot(mx - h.x, my - h.y);
+            if (d < bestD) { bestD = d; best = h; }
+          });
+          if (best) {
+            const obj = state.objects.find((o) => o.id === best.id);
+            if (obj) {
+              selectObject(obj.id, true);
+              openSystemOrrery(obj);
+            }
           }
         });
       }
@@ -12683,6 +12790,14 @@
           if (det) det.open = true;
           rebuildVectors();
           updateMeasureReadout();
+        });
+      }
+      const qmCmpBtn = document.getElementById('btn-qm-compare');
+      if (qmCmpBtn) {
+        qmCmpBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!quickMeasureState.fromId || !quickMeasureState.toId) return;
+          openSystemCompare(quickMeasureState.fromId, quickMeasureState.toId);
         });
       }
 
@@ -12779,13 +12894,21 @@
         document.getElementById('tour-caption-bar').classList.add('hidden');
       }
 
+      function syncTourPauseIcon() {
+        const pb = document.getElementById('btn-tour-pause');
+        if (!pb) return;
+        pb.innerHTML = `<i data-lucide="${tourPaused ? 'play' : 'pause'}" class="w-3.5 h-3.5"></i>`;
+        if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons({ nodes: [pb] });
+      }
       document.getElementById('btn-atlas-tour').addEventListener('click', () => {
         if (tourActive) {
           stopTour();
           return;
         }
+        if (state.showElevProfile && typeof setElevProfileVisible === 'function') setElevProfileVisible(false);
         tourActive = true;
         tourPaused = false;
+        syncTourPauseIcon();
         document.getElementById('tour-caption-bar').classList.remove('hidden');
         goToTourStop(0);
         scheduleTourTick();
@@ -12794,6 +12917,7 @@
       document.getElementById('btn-tour-next').addEventListener('click', () => { goToTourStop(tourIdx + 1); scheduleTourTick(); });
       document.getElementById('btn-tour-pause').addEventListener('click', () => {
         tourPaused = !tourPaused;
+        syncTourPauseIcon();
         showToast(tourPaused ? 'Guided tour paused.' : 'Guided tour resumed.', 'info');
       });
       document.getElementById('btn-tour-exit').addEventListener('click', () => {
@@ -12841,6 +12965,7 @@
           document.getElementById('insp-lore-editor')?.classList.add('hidden');
         }
         try { localStorage.setItem(ATLAS_MODE_KEY, state.atlasMode); } catch (_) {}
+        requestAnimationFrame(() => { if (typeof syncHudTopOffset === 'function') syncHudTopOffset(); });
         if (announce) {
           showToast(isEdit ? 'Edit Mode enabled — authoring tools unlocked.' : 'View Mode enabled — read-only atlas.', 'info');
         }
@@ -12927,11 +13052,17 @@
       // Wire Clickable Compass, Zen Mode, and Galactic Landmarks Toggle
       const compBtn = document.getElementById('galactic-compass-btn');
       if (compBtn) {
+        let compClickTimer = null;
         compBtn.addEventListener('click', () => {
-          camCtrl.desiredTheta = 0;
-          showToast('Oriented Galactic Center to North.', 'info');
+          if (compClickTimer) clearTimeout(compClickTimer);
+          compClickTimer = setTimeout(() => {
+            compClickTimer = null;
+            camCtrl.desiredTheta = 0;
+            showToast('Oriented Galactic Center to North.', 'info');
+          }, 210);
         });
         compBtn.addEventListener('dblclick', () => {
+          if (compClickTimer) { clearTimeout(compClickTimer); compClickTimer = null; }
           camCtrl.desiredTheta = 0;
           camCtrl.desiredPhi = 0.08;
           showToast('Aligned to top-down Galactic Plate view.', 'info');
@@ -13196,7 +13327,7 @@
         if (savedTheme && ATLAS_THEMES[savedTheme]) applyAtlasTheme(savedTheme, false);
       } catch (_) {}
       applyUrlEmbedParams();
-      syncNasaHzCatalog(true);
+      if (typeof syncHudTopOffset === 'function') syncHudTopOffset();
       renderObjectList();
       renderInspector();
       updateCameraFromSpherical();
