@@ -1694,6 +1694,7 @@
               <i data-lucide="pause" class="w-3 h-3 text-emerald-300"></i>
               <span id="orrery-play-label">Pause Orbits</span>
             </button>
+            <button id="btn-orrery-speed" type="button" title="Cycle Orbital Time-Lapse Speed (0.5× / 1× / 2× / 4×)" class="px-2 py-1 rounded-lg bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 text-[10px] font-mono text-amber-200 tabular-nums transition backdrop-blur">1×</button>
             <div class="flex items-center gap-0.5 bg-slate-900/85 border border-slate-700/80 rounded-lg p-0.5 backdrop-blur" title="Toggle Logarithmic (HZ detail) vs Linear (true AU scale to Tunnel Aperture Rim)">
               <button id="btn-orrery-scale-log" type="button" class="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/25 text-cyan-200 border border-cyan-400/50 transition">Log</button>
               <button id="btn-orrery-scale-linear" type="button" class="px-2 py-0.5 rounded text-[10px] font-mono text-slate-400 hover:text-white border border-transparent transition">Linear AU</button>
@@ -9537,7 +9538,7 @@
       // 13B. PLANETARY SYSTEM SUB-VIEW (HZ ORRERY & OUTER TUNNEL APERTURE RIM)
       // =========================================================================
       let orreryAnimId = null;
-      const orreryCtrl = { playing: true, simTime: 0, lastTs: null, scaleMode: 'log' };
+      const orreryCtrl = { playing: true, simTime: 0, lastTs: null, scaleMode: 'log', speed: 1 };
       let orreryObj = null;
       let orrerySelectedPlanet = '';
       let orreryHitTargets = [];
@@ -9703,8 +9704,9 @@
         const tMin = computeFlipBurn(minAu, burnG);
         const tMax = computeFlipBurn(maxAu, burnG);
         out.innerHTML = `
-          <div class="flex justify-between"><span>Closest (${minAu.toFixed(2)} AU):</span><strong class="text-emerald-300">${formatFtlDays(tMin.days)}</strong></div>
-          <div class="flex justify-between"><span>Opposition (${maxAu.toFixed(2)} AU):</span><strong class="text-sky-300">${formatFtlDays(tMax.days)}</strong></div>
+          <div class="flex justify-between border-b border-slate-800/80 pb-0.5 mb-0.5"><span class="text-cyan-300">Live Orbit:</span><strong id="orrery-leg-live" class="text-cyan-200 tabular-nums">—</strong></div>
+          <div class="flex justify-between"><span>Closest (${minAu.toFixed(2)} AU):</span><strong class="text-emerald-300 tabular-nums">${formatFtlDays(tMin.days)}</strong></div>
+          <div class="flex justify-between"><span>Opposition (${maxAu.toFixed(2)} AU):</span><strong class="text-sky-300 tabular-nums">${formatFtlDays(tMax.days)}</strong></div>
         `;
       }
 
@@ -9854,7 +9856,7 @@
           ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.fill();
 
           if (orreryCtrl.lastTs !== null && orreryCtrl.playing) {
-            orreryCtrl.simTime += Math.min(0.08, (ts - orreryCtrl.lastTs) * 0.001) * 0.52;
+            orreryCtrl.simTime += Math.min(0.08, (ts - orreryCtrl.lastTs) * 0.001) * 0.52 * (orreryCtrl.speed || 1);
           }
           orreryCtrl.lastTs = ts || 0;
           const t = orreryCtrl.simTime;
@@ -10046,6 +10048,7 @@
             ctx.fillText(`${inf.name.slice(0, 18)} (${au} AU)`, ix, iy - 8);
             orreryHitTargets.push({ name: inf.name, x: ix, y: iy, r: 13, au, kind: inf.kind, zone: 'infra' });
             bodyPositions.set(inf.name, { x: ix, y: iy });
+            bodyMetaPos.set(inf.name, { x: ix, y: iy, ang: ia, r: ir, au });
           });
 
           // Pulsing Outer-Edge Traversable Wormhole Aperture
@@ -10053,6 +10056,7 @@
           const wx = cx + Math.cos(wAng) * rimR;
           const wy = cy + Math.sin(wAng) * rimR;
           bodyPositions.set('Outer Tunnel Aperture Rim', { x: wx, y: wy });
+          bodyMetaPos.set('Outer Tunnel Aperture Rim', { x: wx, y: wy, ang: wAng, r: rimR, au: rimAu });
 
           // Unified Live Fusion Flip-and-Burn Transit Line from active orbiting planet directly to the Wormhole Aperture
           const lf = document.getElementById('orrery-leg-from')?.value;
@@ -10119,18 +10123,41 @@
             (lf === activeVecKey && lt === 'Outer Tunnel Aperture Rim') ||
             (lt === activeVecKey && lf === 'Outer Tunnel Aperture Rim')
           );
-          const pFrom = bodyPositions.get(lf);
-          const pTo = bodyPositions.get(lt);
-          if (!isSameAsUnified && pFrom && pTo && lf !== lt) {
-            ctx.save();
-            ctx.setLineDash([4, 4]);
-            ctx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
-            ctx.lineWidth = 1.4;
-            ctx.beginPath();
-            ctx.moveTo(pFrom.x, pFrom.y);
-            ctx.lineTo(pTo.x, pTo.y);
-            ctx.stroke();
-            ctx.restore();
+          const mFrom = bodyMetaPos.get(lf);
+          const mTo = bodyMetaPos.get(lt);
+          const curBurnGLive = Math.max(0.05, Number(document.getElementById('orrery-burn-g')?.value) || (1 / 3));
+          const liveEl = document.getElementById('orrery-leg-live');
+          if (mFrom && mTo && lf !== lt) {
+            const liveAu = Math.max(0.02, Math.sqrt(mFrom.au * mFrom.au + mTo.au * mTo.au - 2 * mFrom.au * mTo.au * Math.cos(mFrom.ang - mTo.ang)));
+            const liveFb = computeFlipBurn(liveAu, curBurnGLive);
+            if (liveEl) liveEl.textContent = `${liveAu.toFixed(1)} AU · ${formatFtlDays(liveFb.days)}`;
+            if (!isSameAsUnified) {
+              ctx.save();
+              ctx.setLineDash([4, 4]);
+              ctx.strokeStyle = 'rgba(251, 191, 36, 0.80)';
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.moveTo(mFrom.x, mFrom.y);
+              ctx.lineTo(mTo.x, mTo.y);
+              ctx.stroke();
+              ctx.setLineDash([]);
+              const cmx = (mFrom.x + mTo.x) * 0.5;
+              const cmy = (mFrom.y + mTo.y) * 0.5;
+              const cTag = `${liveAu.toFixed(1)} AU · ${formatFtlDays(liveFb.days)}`;
+              ctx.font = '600 8.5px "JetBrains Mono", monospace';
+              const ctw = ctx.measureText(cTag).width + 10;
+              const clx = Math.max(ctw / 2 + 6, Math.min(w - ctw / 2 - 6, cmx));
+              const cly = Math.max(24, Math.min(h - 24, cmy + 12));
+              ctx.fillStyle = 'rgba(20, 12, 4, 0.88)';
+              ctx.strokeStyle = 'rgba(251, 191, 36, 0.60)';
+              ctx.lineWidth = 1;
+              ctx.fillRect(clx - ctw / 2, cly - 8, ctw, 15);
+              ctx.strokeRect(clx - ctw / 2, cly - 8, ctw, 15);
+              ctx.fillStyle = '#fde68a';
+              ctx.textAlign = 'center';
+              ctx.fillText(cTag, clx, cly + 2.5);
+              ctx.restore();
+            }
           }
           ctx.restore();
           orreryAnimId = requestAnimationFrame(drawOrrery);
@@ -11348,6 +11375,13 @@
       }
       document.getElementById('btn-orrery-scale-log')?.addEventListener('click', () => setOrreryScaleMode('log'));
       document.getElementById('btn-orrery-scale-linear')?.addEventListener('click', () => setOrreryScaleMode('linear'));
+      const ORRERY_SPEEDS = [0.5, 1, 2, 4];
+      document.getElementById('btn-orrery-speed')?.addEventListener('click', () => {
+        const idx = ORRERY_SPEEDS.indexOf(orreryCtrl.speed);
+        orreryCtrl.speed = ORRERY_SPEEDS[(idx + 1) % ORRERY_SPEEDS.length];
+        const sb = document.getElementById('btn-orrery-speed');
+        if (sb) sb.textContent = `${orreryCtrl.speed}×`;
+      });
       document.getElementById('btn-orrery-play-pause')?.addEventListener('click', () => {
         orreryCtrl.playing = !orreryCtrl.playing;
         orreryCtrl.lastTs = null;
