@@ -1790,9 +1790,14 @@
             </div>
             <input id="planet-lore-moons" type="text" placeholder="Notable Satellites / Orbitals (e.g. Europa, Ganymede)" class="edit-only w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white" />
             <textarea id="planet-lore-notes" rows="2" placeholder="Colony, refinery, or encyclopedia notes for this world..." class="edit-only w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white resize-none"></textarea>
-            <button id="btn-save-planet-lore" type="button" class="edit-only w-full bg-amber-500/25 hover:bg-amber-500/40 text-amber-100 border border-amber-400/45 rounded-lg py-1 text-[11px] font-medium transition">
-              Save World Entry
-            </button>
+            <div class="edit-only flex items-center gap-1.5">
+              <button id="btn-save-planet-lore" type="button" class="flex-1 bg-amber-500/25 hover:bg-amber-500/40 text-amber-100 border border-amber-400/45 rounded-lg py-1 text-[11px] font-medium transition">
+                Save World Entry
+              </button>
+              <button id="btn-del-custom-planet" type="button" title="Remove this custom planet or belt" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-200 border border-rose-400/40 text-[11px] font-medium transition shrink-0">
+                Remove
+              </button>
+            </div>
           </div>
 
           <!-- Add Custom Fictional Planet or Asteroid Belt (#1) -->
@@ -5102,7 +5107,8 @@
 
           let bannerAnchorPos = new THREE.Vector3(sec.centerThree.x, yPlane + 35, sec.centerThree.z + sec.radiusLy * 0.82);
 
-          if (useOrganic && memberStars.length > 0) {
+          if (useOrganic) {
+            if (memberStars.length === 0) return;
             const ptsXZ = memberStars.map((o) => ({ x: o.pos.x, z: o.pos.z }));
             const pad = memberStars.length === 1 ? Math.min(sec.radiusLy * 0.55, 240) : 135;
             const poly = computeOrganicHull2D(ptsXZ, pad);
@@ -7656,6 +7662,9 @@
             : `<span>${obj.alias}</span>`;
         }
         document.getElementById('insp-lore-editor').classList.add('hidden');
+        buildFederationGeopolitics();
+        if (typeof renderMapKeyPolities === 'function') renderMapKeyPolities();
+        if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
         renderObjectList();
         renderInspector();
         showToast(`Updated encyclopedia entry for ${obj.alias}.`, 'success');
@@ -8467,7 +8476,7 @@
               summary: s.summary,
               etaEstimate: s.etaEstimate || '',
             })),
-            routes: HYPERLANE_ROUTES.map((r) => ({ from: r.from, to: r.to, tier: r.tier })),
+            routes: HYPERLANE_ROUTES.map((r) => (r.minEra !== undefined ? { from: r.from, to: r.to, tier: r.tier, minEra: r.minEra } : { from: r.from, to: r.to, tier: r.tier })),
             customStars: state.objects.filter((o) => o.isCustom).map((o) => ({
               id: o.id,
               kind: o.kind,
@@ -8492,6 +8501,15 @@
             starOverrides: Object.fromEntries(
               state.objects.map((o) => [o.id, { alias: o.alias, sectorId: o.sectorId, geoStatus: o.geoStatus, lore: o.lore }])
             ),
+            diplomacy: DIPLOMATIC_RELATIONS.map((d) => ({ ...d })),
+            historicalEras: HISTORICAL_ERAS.map((e) => ({
+              ...e,
+              sectorOwners: e.sectorOwners ? { ...e.sectorOwners } : undefined,
+              diplomacy: Array.isArray(e.diplomacy) ? e.diplomacy.map((d) => ({ ...d })) : undefined,
+            })),
+            systemInfra: state.systemInfra ? JSON.parse(JSON.stringify(state.systemInfra)) : {},
+            planetLore: state.planetLore ? JSON.parse(JSON.stringify(state.planetLore)) : {},
+            customPlanets: state.customPlanets ? JSON.parse(JSON.stringify(state.customPlanets)) : {},
             galacticFeatureLore: typeof galacticFeatureLore === 'object' ? galacticFeatureLore : {},
             cameraBookmarks: typeof cameraBookmarks !== 'undefined' && Array.isArray(cameraBookmarks) ? cameraBookmarks : [],
           };
@@ -8542,7 +8560,7 @@
               capitalId: s.capitalId || '',
               capitalName: s.capitalName || 'Unassigned',
               governance: s.governance || 'Charter Sector',
-              centerThree: new THREE.Vector3(Number(s.cx) || 0, Number(s.cy) || 0, Number(s.cz) || 0),
+              centerThree: new THREE.Vector3(Number(s.cx ?? s.centerThree?.x) || 0, Number(s.cy ?? s.centerThree?.y) || 0, Number(s.cz ?? s.centerThree?.z) || 0),
               radiusLy: Math.max(50, Number(s.radiusLy) || 400),
               camRadius: Math.max(250, Number(s.camRadius) || (Number(s.radiusLy) || 400) * 2.4),
               summary: s.summary || '',
@@ -8574,6 +8592,17 @@
             });
           });
         }
+        if (Array.isArray(payload.stars)) {
+          const byId = new Map(payload.stars.map((s) => [s.id, s]));
+          state.objects.forEach((o) => {
+            const st = byId.get(o.id);
+            if (!st) return;
+            if (st.alias !== undefined && st.alias !== '') o.alias = st.alias;
+            if (st.sectorId !== undefined) o.sectorId = st.sectorId;
+            if (st.geoStatus) o.geoStatus = st.geoStatus;
+            if (st.lore !== undefined) o.lore = st.lore;
+          });
+        }
         if (payload.starOverrides && typeof payload.starOverrides === 'object') {
           state.objects.forEach((o) => {
             const ov = payload.starOverrides[o.id];
@@ -8587,8 +8616,38 @@
         if (Array.isArray(payload.routes)) {
           HYPERLANE_ROUTES.length = 0;
           payload.routes.forEach((r) => {
-            if (r.from && r.to) HYPERLANE_ROUTES.push({ from: r.from, to: r.to, tier: r.tier || 'regional' });
+            if (r.from && r.to) {
+              const entry = { from: r.from, to: r.to, tier: r.tier || 'regional' };
+              if (r.minEra !== undefined) entry.minEra = r.minEra;
+              HYPERLANE_ROUTES.push(entry);
+            }
           });
+        }
+        if (Array.isArray(payload.diplomacy)) {
+          DIPLOMATIC_RELATIONS.length = 0;
+          payload.diplomacy.forEach((d) => { if (d && d.fromCiv && d.toCiv) DIPLOMATIC_RELATIONS.push({ ...d }); });
+        }
+        if (Array.isArray(payload.historicalEras) && payload.historicalEras.length > 0) {
+          HISTORICAL_ERAS.length = 0;
+          payload.historicalEras.forEach((e) => {
+            if (e && e.name) {
+              HISTORICAL_ERAS.push({
+                ...e,
+                sectorOwners: e.sectorOwners ? { ...e.sectorOwners } : undefined,
+                diplomacy: Array.isArray(e.diplomacy) ? e.diplomacy.map((d) => ({ ...d })) : undefined,
+              });
+            }
+          });
+          if (state.activeEraIdx >= HISTORICAL_ERAS.length) state.activeEraIdx = HISTORICAL_ERAS.length - 1;
+        }
+        if (payload.systemInfra && typeof payload.systemInfra === 'object') {
+          state.systemInfra = JSON.parse(JSON.stringify(payload.systemInfra));
+        }
+        if (payload.planetLore && typeof payload.planetLore === 'object') {
+          state.planetLore = JSON.parse(JSON.stringify(payload.planetLore));
+        }
+        if (payload.customPlanets && typeof payload.customPlanets === 'object') {
+          state.customPlanets = JSON.parse(JSON.stringify(payload.customPlanets));
         }
         if (payload.galacticFeatureLore && typeof payload.galacticFeatureLore === 'object') {
           galacticFeatureLore = { ...galacticFeatureLore, ...payload.galacticFeatureLore };
@@ -8603,8 +8662,15 @@
             }
           } catch (_) {}
         }
+        if (state.isolatedCivId && !CIVILIZATIONS.some((c) => c.id === state.isolatedCivId)) {
+          state.isolatedCivId = null;
+        }
         buildFederationGeopolitics();
         rebuildObjectVisuals();
+        rebuildVectors();
+        updateMeasureReadout();
+        if (typeof renderMapKeyPolities === 'function') renderMapKeyPolities();
+        if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
         renderObjectList();
         renderInspector();
         renderTemplateStudio();
@@ -8714,6 +8780,8 @@
               civ.capitalId = card.querySelector('[data-field="capitalId"]').value;
               civ.lore = card.querySelector('[data-field="lore"]').value.trim();
               buildFederationGeopolitics();
+              if (typeof renderMapKeyPolities === 'function') renderMapKeyPolities();
+              if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
               renderObjectList();
               renderInspector();
               renderTemplateStudio();
@@ -8725,13 +8793,29 @@
               delBtn.addEventListener('click', () => {
                 const removedId = civ.id;
                 CIVILIZATIONS.splice(idx, 1);
-                FEDERATION_SECTORS.forEach((s) => { if (s.civId === removedId) s.civId = 'independent'; });
+                const removedSecIds = new Set(FEDERATION_SECTORS.filter((s) => s.civId === removedId).map((s) => s.id));
+                for (let i = FEDERATION_SECTORS.length - 1; i >= 0; i--) {
+                  if (FEDERATION_SECTORS[i].civId === removedId) FEDERATION_SECTORS.splice(i, 1);
+                }
+                state.objects.forEach((o) => { if (removedSecIds.has(o.sectorId)) o.sectorId = 'unclaimed'; });
+                for (let i = DIPLOMATIC_RELATIONS.length - 1; i >= 0; i--) {
+                  if (DIPLOMATIC_RELATIONS[i].fromCiv === removedId || DIPLOMATIC_RELATIONS[i].toCiv === removedId) {
+                    DIPLOMATIC_RELATIONS.splice(i, 1);
+                  }
+                }
+                if (state.isolatedCivId === removedId) state.isolatedCivId = null;
+                if (removedSecIds.has(state.selectedSectorId)) {
+                  state.selectedSectorId = null;
+                  document.getElementById('territory-card')?.classList.add('hidden');
+                }
                 buildFederationGeopolitics();
+                if (typeof renderMapKeyPolities === 'function') renderMapKeyPolities();
+                if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
                 renderObjectList();
                 renderInspector();
                 renderTemplateStudio();
                 persistFullTemplate();
-                showToast(`Removed civilization "${civ.name}".`, 'info');
+                showToast(`Removed polity "${civ.name}" and ${removedSecIds.size} sector${removedSecIds.size === 1 ? '' : 's'}.`, 'info');
               });
             }
             civsListEl.appendChild(card);
@@ -8787,6 +8871,11 @@
               sec.camRadius = Math.max(250, sec.radiusLy * 2.4);
               sec.summary = card.querySelector('[data-field="summary"]').value.trim();
               buildFederationGeopolitics();
+              if (typeof renderMapKeyPolities === 'function') renderMapKeyPolities();
+              if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
+              if (state.selectedSectorId === sec.id && !document.getElementById('territory-card')?.classList.contains('hidden')) {
+                openTerritoryCard(sec.id);
+              }
               renderObjectList();
               renderInspector();
               persistFullTemplate();
@@ -8798,7 +8887,13 @@
                 const removedId = sec.id;
                 FEDERATION_SECTORS.splice(idx, 1);
                 state.objects.forEach((o) => { if (o.sectorId === removedId) o.sectorId = 'unclaimed'; });
+                if (state.selectedSectorId === removedId) {
+                  state.selectedSectorId = null;
+                  document.getElementById('territory-card')?.classList.add('hidden');
+                }
                 buildFederationGeopolitics();
+                if (typeof renderMapKeyPolities === 'function') renderMapKeyPolities();
+                if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
                 renderObjectList();
                 renderInspector();
                 renderTemplateStudio();
@@ -8836,6 +8931,8 @@
             `;
             row.querySelector('select').addEventListener('change', (e) => {
               obj.sectorId = e.target.value;
+              buildFederationGeopolitics();
+              if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
               renderObjectList();
               renderInspector();
               persistFullTemplate();
@@ -8888,6 +8985,10 @@
             row.querySelector('button').addEventListener('click', () => {
               HYPERLANE_ROUTES.splice(idx, 1);
               buildFederationGeopolitics();
+              rebuildVectors();
+              updateMeasureReadout();
+              renderInspector();
+              if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
               renderTemplateStudio();
               persistFullTemplate();
             });
@@ -8930,6 +9031,21 @@
             assigned++;
           }
         });
+        if (mode === 'voronoi' || mode === 'longitude') {
+          FEDERATION_SECTORS.forEach((sec) => {
+            const members = state.objects.filter((o) => o.sectorId === sec.id);
+            if (members.length === 0) return;
+            let maxD = 0;
+            members.forEach((o) => {
+              const d = Math.hypot(o.pos.x - sec.centerThree.x, o.pos.z - sec.centerThree.z);
+              if (d > maxD) maxD = d;
+            });
+            sec.radiusLy = Math.max(140, Math.round(maxD + 90));
+          });
+        }
+        buildFederationGeopolitics();
+        if (typeof renderMapKeyPolities === 'function') renderMapKeyPolities();
+        if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
         renderObjectList();
         renderInspector();
         renderTemplateStudio();
@@ -9011,6 +9127,7 @@
         document.getElementById('new-civ-gov').value = '';
         document.getElementById('new-civ-lore').value = '';
         buildFederationGeopolitics();
+        if (typeof renderMapKeyPolities === 'function') renderMapKeyPolities();
         renderObjectList();
         renderTemplateStudio();
         persistFullTemplate();
@@ -9051,6 +9168,7 @@
         document.getElementById('new-sec-gov').value = '';
         document.getElementById('new-sec-summary').value = '';
         buildFederationGeopolitics();
+        if (typeof renderMapKeyPolities === 'function') renderMapKeyPolities();
         renderObjectList();
         renderTemplateStudio();
         persistFullTemplate();
@@ -9140,11 +9258,15 @@
         const to = document.getElementById('new-route-to').value;
         const tier = document.getElementById('new-route-tier').value;
         if (!from || !to || from === to) { showToast('Choose two different stars for a hyperlane.', 'error'); return; }
-        HYPERLANE_ROUTES.push({ from, to, tier });
+        HYPERLANE_ROUTES.push({ from, to, tier, minEra: 0 });
         buildFederationGeopolitics();
+        rebuildVectors();
+        updateMeasureReadout();
+        renderInspector();
+        if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
         renderTemplateStudio();
         persistFullTemplate();
-        showToast('Added hyperlane corridor to 3D atlas.', 'success');
+        showToast('Added tunnel corridor to 3D atlas.', 'success');
       });
 
       document.getElementById('btn-export-json').addEventListener('click', () => {
@@ -9349,6 +9471,7 @@
               DIPLOMATIC_RELATIONS.splice(idx, 1);
               buildFederationGeopolitics();
               renderDiplomacyAndEras();
+              persistFullTemplate();
             });
             dipList.appendChild(row);
           });
@@ -9753,6 +9876,7 @@
         DIPLOMATIC_RELATIONS.push({ fromCiv, toCiv, type, label: `${type} treaty` });
         buildFederationGeopolitics();
         renderDiplomacyAndEras();
+        persistFullTemplate();
         showToast('Added diplomatic relation to 3D atlas.', 'success');
       });
 
@@ -9773,6 +9897,7 @@
         document.getElementById('new-era-name').value = '';
         document.getElementById('new-era-year').value = '';
         applyHistoricalEra(HISTORICAL_ERAS.length - 1, true);
+        persistFullTemplate();
       });
 
       // =========================================================================
@@ -9890,6 +10015,11 @@
           if (entry.notes) parts.push(`<p class="text-slate-300 pt-0.5">${entry.notes}</p>`);
           plRo.innerHTML = parts.length > 0 ? parts.join('') : '<span class="text-slate-500">No world entry logged yet for this body.</span>';
         }
+        const delCustomBtn = document.getElementById('btn-del-custom-planet');
+        if (delCustomBtn) {
+          const isCustomBody = (state.customPlanets[orreryObj.id] || []).some((p) => p.name === orrerySelectedPlanet);
+          delCustomBtn.classList.toggle('hidden', !isCustomBody);
+        }
         renderOrreryBodyTelemetry();
       }
 
@@ -9985,12 +10115,14 @@
             if (!Number.isNaN(val) && val > 0) {
               item.au = Number(val.toFixed(2));
               refreshOrreryTransitSelects(orreryObj);
+              persistFullTemplate();
             }
           });
           row.querySelector('button').addEventListener('click', () => {
             items.splice(idx, 1);
             renderOrreryInfraList();
             refreshOrreryTransitSelects(orreryObj);
+            persistFullTemplate();
           });
           list.appendChild(row);
         });
@@ -10500,7 +10632,8 @@
         if (document.getElementById('orrery-infra-au')) document.getElementById('orrery-infra-au').value = '';
         renderOrreryInfraList();
         refreshOrreryTransitSelects(orreryObj);
-        showToast(`Added ${name} (${au} AU) to ${orreryObj.name}.`, 'success');
+        persistFullTemplate();
+        showToast(`Added ${name} (${au} AU) to ${orreryObj.alias || orreryObj.name}.`, 'success');
       });
 
       // =========================================================================
@@ -11325,7 +11458,23 @@
           moons: document.getElementById('planet-lore-moons').value.trim(),
           notes: document.getElementById('planet-lore-notes').value.trim(),
         };
+        loadPlanetLoreForm();
+        persistFullTemplate();
         showToast(`Saved encyclopedia entry for ${orrerySelectedPlanet}.`, 'success');
+      });
+      document.getElementById('btn-del-custom-planet')?.addEventListener('click', () => {
+        if (!orreryObj || !orrerySelectedPlanet) return;
+        const list = state.customPlanets[orreryObj.id];
+        if (!Array.isArray(list)) return;
+        const idx = list.findIndex((p) => p.name === orrerySelectedPlanet);
+        if (idx < 0) return;
+        const removedName = list[idx].name;
+        list.splice(idx, 1);
+        if (state.planetLore[orreryObj.id]) delete state.planetLore[orreryObj.id][removedName];
+        orrerySelectedPlanet = '';
+        populateOrreryControls(orreryObj);
+        persistFullTemplate();
+        showToast(`Removed custom body "${removedName}".`, 'info');
       });
 
       ['orrery-leg-from', 'orrery-leg-to'].forEach((id) => {
@@ -11416,7 +11565,8 @@
         document.getElementById('orrery-add-planet-name').value = '';
         document.getElementById('orrery-add-planet-au').value = '';
         populateOrreryControls(orreryObj);
-        showToast(`Added ${name} (${au} AU) to ${orreryObj.name}.`, 'success');
+        persistFullTemplate();
+        showToast(`Added ${name} (${au} AU) to ${orreryObj.alias || orreryObj.name}.`, 'success');
       });
 
       const ATLAS_THEMES = {
@@ -11750,12 +11900,15 @@
         const val = document.getElementById('gf-lore-input').value.trim();
         galacticFeatureLore[activeGalacticFeature.id] = val;
         try { localStorage.setItem(GALACTIC_LORE_KEY, JSON.stringify(galacticFeatureLore)); } catch (_) {}
+        const roEl = document.getElementById('gf-lore-readonly');
+        if (roEl) roEl.textContent = val || 'No expedition notes recorded yet.';
+        persistFullTemplate();
         showToast(`Saved lore notes for ${activeGalacticFeature.name}.`, 'success');
       });
       document.getElementById('btn-gf-zoom')?.addEventListener('click', () => {
         if (!activeGalacticFeature || !activeGalacticFeature.pos) return;
         camCtrl.desiredTarget.copy(activeGalacticFeature.pos);
-        camCtrl.desiredRadius = activeGalacticFeature.zoomRadius || 14000;
+        camCtrl.desiredRadius = activeGalacticFeature.zoomRadius || activeGalacticFeature.camRadius || 14000;
       });
 
       // "Fly Along Route" Camera Glide
