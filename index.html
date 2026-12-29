@@ -1879,7 +1879,7 @@
         <div id="reader-panel-embed" class="hidden space-y-4">
           <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-4 space-y-3">
             <h3 class="text-xs font-semibold text-amber-200">Embed This 3D Atlas in a WorldAnvil Article</h3>
-            <p class="text-[11px] text-slate-300 leading-relaxed">1. Download and upload this single HTML file to a free static host (<strong>GitHub Pages</strong>, <strong>Netlify Drop</strong>, <strong>Cloudflare Pages</strong>, or <strong>itch.io</strong>). 2. Paste your live HTTPS URL below (auto-filled when opened from your host). 3. On WorldAnvil, paste the <strong>Direct Embed URL</strong> into an <strong>iFrame Statblock</strong> and insert its <code class="text-emerald-300">[block:...]</code> tag into your article.</p>
+            <p class="text-[11px] text-slate-300 leading-relaxed">1. Download and upload this single HTML file to a free static host (<strong>GitHub Pages</strong>, <strong>Netlify Drop</strong>, <strong>Cloudflare Pages</strong>, or <strong>itch.io</strong>). 2. Paste your live HTTPS URL below (auto-filled when opened from your host). 3. On WorldAnvil, go to <strong>Statblocks → Create New Statblock → Generic, Webpage (iFrame)</strong>, paste the <strong>Direct Embed URL</strong> into its URL field, save, and insert its <code class="text-emerald-300">[block:...]</code> tag into your article (WorldAnvil blocks raw HTML <code class="text-slate-200">&lt;iframe&gt;</code> and has no <code class="text-slate-200">[iframe:...]</code> BBCode).</p>
             <div id="embed-url-warning" class="hidden rounded-lg bg-amber-500/15 border border-amber-400/40 px-3 py-2 text-[11px] text-amber-200 leading-snug">
               <strong>Placeholder URL detected:</strong> Replace the URL below with the live HTTPS address where you uploaded <code class="text-amber-100">index.html</code> (for example, <code class="text-amber-100">https://username.github.io/repo-name/</code>), otherwise the embed will show a <strong>404 page</strong>.
             </div>
@@ -1940,15 +1940,15 @@
               </div>
               <input id="wa-embed-direct-url" type="text" readonly class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 font-mono text-[11px] text-cyan-200" />
               <div class="flex items-center justify-between pt-1">
-                <span class="text-[10px] font-mono uppercase text-sky-300">Standard HTML Iframe</span>
+                <span class="text-[10px] font-mono uppercase text-emerald-300">WorldAnvil New-Tab Link BBCode (Fallback / Button)</span>
+                <button id="btn-copy-wa-iframe" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 transition">Copy WorldAnvil Link</button>
+              </div>
+              <input id="wa-embed-bbcode" type="text" readonly class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 font-mono text-[11px] text-amber-200" />
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-[10px] font-mono uppercase text-sky-300">Standard HTML Iframe (Other Websites Only — Blocked by WorldAnvil)</span>
                 <button id="btn-copy-html-iframe" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-sky-200 border border-sky-400/40 transition">Copy HTML Iframe</button>
               </div>
               <input id="wa-embed-html" type="text" readonly class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 font-mono text-[11px] text-sky-200" />
-              <div class="flex items-center justify-between pt-1">
-                <span class="text-[10px] font-mono uppercase text-emerald-300">BBCode [iframe] Tag (Legacy / External)</span>
-                <button id="btn-copy-wa-iframe" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 transition">Copy BBCode Tag</button>
-              </div>
-              <input id="wa-embed-bbcode" type="text" readonly class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 font-mono text-[11px] text-amber-200" />
             </div>
             <div class="pt-2 flex items-center gap-2">
               <button id="btn-preview-embed" type="button" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs px-3.5 py-2 rounded-lg transition">
@@ -2029,7 +2029,7 @@
           <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-cyan-200">1 – 8 / R</kbd>
         </div>
         <div class="flex items-center justify-between bg-slate-900/75 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
-          <span class="text-slate-300">Step Era Timeline</span>
+          <span class="text-slate-300">Era / Orrery Speed</span>
           <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-cyan-200">[ / ]</kbd>
         </div>
         <div class="flex items-center justify-between bg-slate-900/75 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
@@ -2041,7 +2041,7 @@
           <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-cyan-200">B / H / L</kbd>
         </div>
         <div class="flex items-center justify-between bg-slate-900/75 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
-          <span class="text-slate-300">Pan Camera</span>
+          <span class="text-slate-300">Pan / Tour &amp; Orrery Step</span>
           <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-cyan-200">WASD / Arrows</kbd>
         </div>
         <div class="flex items-center justify-between bg-slate-900/75 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
@@ -2049,7 +2049,7 @@
           <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-cyan-200">+ / -</kbd>
         </div>
         <div class="flex items-center justify-between bg-slate-900/75 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
-          <span class="text-slate-300">Auto-Orbit / Orrery Play</span>
+          <span class="text-slate-300">Orbit / Orrery / Tour</span>
           <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-950 border border-slate-700 text-cyan-200">Space</kbd>
         </div>
         <div class="flex items-center justify-between bg-slate-900/75 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
@@ -4168,10 +4168,12 @@
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x02040d);
 
-      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 1, 260000);
+      const initW = Math.max(1, container.clientWidth || window.innerWidth || 800);
+      const initH = Math.max(1, container.clientHeight || window.innerHeight || 600);
+      const camera = new THREE.PerspectiveCamera(48, initW / initH, 1, 260000);
       const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setSize(initW, initH);
       container.appendChild(renderer.domElement);
 
       function createGlowTexture(innerRgba, midRgba) {
@@ -5940,6 +5942,8 @@
       }
 
       function applyViewPreset(preset) {
+        if (typeof tourActive !== 'undefined' && tourActive && typeof stopTour === 'function') stopTour();
+        if (typeof routeFlyActive !== 'undefined' && routeFlyActive && typeof stopRouteFlythrough === 'function') stopRouteFlythrough();
         state.activeView = preset;
         updateViewPresetButtons();
         if (preset === 'arm') {
@@ -5992,7 +5996,7 @@
         camCtrl.desiredRadius = radiusLy;
         camCtrl.desiredTarget.copy(centerVec);
         if (window.innerWidth >= 640) {
-          const rightIds = ['inspector-panel', 'territory-card', 'galactic-feature-card', 'compare-card'];
+          const rightIds = ['inspector-panel', 'territory-card', 'galactic-feature-card', 'compare-card', 'corridor-card'];
           const rightOpen = rightIds.some((id) => {
             const el = document.getElementById(id);
             return el && !el.classList.contains('hidden');
@@ -6061,7 +6065,10 @@
         if (!camCtrl.dragging) return;
         const dx = e.clientX - camCtrl.lastX;
         const dy = e.clientY - camCtrl.lastY;
-        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) camCtrl.dragMoved = true;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
+          camCtrl.dragMoved = true;
+          if (typeof routeFlyActive !== 'undefined' && routeFlyActive && typeof stopRouteFlythrough === 'function') stopRouteFlythrough();
+        }
         camCtrl.lastX = e.clientX;
         camCtrl.lastY = e.clientY;
 
@@ -6077,6 +6084,7 @@
 
       domEl.addEventListener('wheel', (e) => {
         e.preventDefault();
+        if (typeof routeFlyActive !== 'undefined' && routeFlyActive && typeof stopRouteFlythrough === 'function') stopRouteFlythrough();
         const rawDelta = e.deltaMode === 1 ? e.deltaY * 24 : (e.deltaMode === 2 ? e.deltaY * 240 : e.deltaY);
         const clamped = Math.max(-180, Math.min(180, rawDelta));
         zoomBy(Math.exp(clamped * 0.00115));
@@ -6103,6 +6111,7 @@
       domEl.addEventListener('touchmove', (e) => {
         if (!camCtrl.dragging) return;
         e.preventDefault();
+        if (typeof routeFlyActive !== 'undefined' && routeFlyActive && typeof stopRouteFlythrough === 'function') stopRouteFlythrough();
         if (e.touches.length === 1 && camCtrl.dragMode === 'rotate') {
           const dx = e.touches[0].clientX - camCtrl.lastX;
           const dy = e.touches[0].clientY - camCtrl.lastY;
@@ -6175,8 +6184,13 @@
         const dz = b.pos.z - a.pos.z;
         const bearingL = ((Math.atan2(dx, -dz) * RAD2DEG) + 360) % 360;
         const qmRoute = computeOptimalFtlRoute(a.id, b.id);
+        const qmIsNaval = state.transitProfile === 'naval';
+        const qmDays = qmRoute ? (qmIsNaval ? qmRoute.directDays : qmRoute.bestDays) : null;
+        const qmHops = qmRoute && Array.isArray(qmRoute.legs) ? qmRoute.legs.length : 0;
         const qmHopStr = qmRoute
-          ? (qmRoute.mode === 'hyperlane' ? ` · ${qmRoute.hops} hop${qmRoute.hops === 1 ? '' : 's'}` : ' · Naval Direct')
+          ? ((!qmIsNaval && qmRoute.mode === 'hyperlane')
+              ? ` · ${qmHops} hop${qmHops === 1 ? '' : 's'} (${formatFtlDays(qmDays)})`
+              : ` · Naval Direct (${formatFtlDays(qmDays)})`)
           : '';
         const textEl = document.getElementById('qm-text');
         if (textEl) {
@@ -6288,14 +6302,15 @@
         document.getElementById('cor-era').textContent = eraObj ? `${eraObj.year}` : '2315 CE';
         const subEl = document.getElementById('cor-sublight');
         if (subEl && fromObj && toObj) {
-          const accelG = state.sublightAccelG || 0.333;
-          const pA = getStellarAstrophysics(fromObj);
-          const pB = getStellarAstrophysics(toObj);
+          const accelG = getFtlSpeeds().burnG;
+          const pA = getSystemRimProfile(fromObj);
+          const pB = getSystemRimProfile(toObj);
           const bA = computeFlipBurn(pA.legAu, accelG);
           const bB = computeFlipBurn(pB.legAu, accelG);
           const totAu = pA.legAu + pB.legAu;
           const totDays = bA.days + bB.days;
-          subEl.textContent = `${totAu.toFixed(1)} AU · ${totDays.toFixed(1)} d @ ${accelG.toFixed(2)}g`;
+          const gLabel = Math.abs(accelG - (1 / 3)) < 0.01 ? '⅓g' : `${accelG.toFixed(2)}g`;
+          subEl.textContent = `${totAu.toFixed(1)} AU · ${formatFtlDays(totDays)} @ ${gLabel}`;
         } else if (subEl) {
           subEl.textContent = '—';
         }
@@ -6308,6 +6323,19 @@
         document.getElementById('corridor-card')?.classList.remove('hidden');
       }
       const hoverTooltipEl = document.getElementById('hover-tooltip');
+      function positionHoverTooltip(clientX, clientY) {
+        if (!hoverTooltipEl) return;
+        hoverTooltipEl.classList.remove('hidden');
+        const tw = hoverTooltipEl.offsetWidth || 220;
+        const th = hoverTooltipEl.offsetHeight || 84;
+        const hudTop = parseFloat(getComputedStyle(document.body).getPropertyValue('--hud-top')) || 68;
+        let x = clientX + 16;
+        if (x + tw > window.innerWidth - 10) x = clientX - tw - 14;
+        x = Math.max(8, Math.min(window.innerWidth - tw - 8, x));
+        const y = Math.max(hudTop + 4, Math.min(window.innerHeight - th - 10, clientY - 12));
+        hoverTooltipEl.style.left = `${Math.round(x)}px`;
+        hoverTooltipEl.style.top = `${Math.round(y)}px`;
+      }
       let lastHoverCheck = 0;
       domEl.addEventListener('pointermove', (e) => {
         if (camCtrl.dragging) {
@@ -6352,11 +6380,7 @@
                 deltaEl.classList.add('hidden');
               }
             }
-            const x = Math.min(window.innerWidth - 245, e.clientX + 16);
-            const y = Math.max(70, Math.min(window.innerHeight - 95, e.clientY - 12));
-            hoverTooltipEl.style.left = `${x}px`;
-            hoverTooltipEl.style.top = `${y}px`;
-            hoverTooltipEl.classList.remove('hidden');
+            positionHoverTooltip(e.clientX, e.clientY);
             return;
           }
         }
@@ -6382,11 +6406,7 @@
               cDelta.textContent = `Radio lag ${Math.round(c.distLy).toLocaleString()} yr · Active since ${eraYear}`;
               cDelta.classList.remove('hidden');
             }
-            const x = Math.min(window.innerWidth - 245, e.clientX + 16);
-            const y = Math.max(70, Math.min(window.innerHeight - 95, e.clientY - 12));
-            hoverTooltipEl.style.left = `${x}px`;
-            hoverTooltipEl.style.top = `${y}px`;
-            hoverTooltipEl.classList.remove('hidden');
+            positionHoverTooltip(e.clientX, e.clientY);
             return;
           }
         }
@@ -6409,11 +6429,7 @@
               dDelta.textContent = curEra ? `Active in ${curEra.year} · ${curEra.name}` : 'Active diplomatic relation';
               dDelta.classList.remove('hidden');
             }
-            const x = Math.min(window.innerWidth - 245, e.clientX + 16);
-            const y = Math.max(70, Math.min(window.innerHeight - 95, e.clientY - 12));
-            hoverTooltipEl.style.left = `${x}px`;
-            hoverTooltipEl.style.top = `${y}px`;
-            hoverTooltipEl.classList.remove('hidden');
+            positionHoverTooltip(e.clientX, e.clientY);
             return;
           }
         }
@@ -6429,6 +6445,13 @@
       // 10. SIMBAD LIVE LOOKUP (CONVERTS ANY REAL STAR INTO GALACTIC 3D SPACE)
       // =========================================================================
       function escapeAdql(str) { return str.replace(/'/g, "''").trim(); }
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
       function titleCase(str) {
         return str.trim().split(/\s+/).map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w)).join(' ');
       }
@@ -7711,6 +7734,9 @@
         state.measureTargetId = e.target.value;
         rebuildVectors();
         updateMeasureReadout();
+        if (compareState.idA && compareState.idB && !document.getElementById('compare-card')?.classList.contains('hidden')) {
+          openSystemCompare(compareState.idA, compareState.idB);
+        }
       });
 
       document.getElementById('btn-zoom-in').addEventListener('click', () => zoomBy(0.72));
@@ -7818,11 +7844,12 @@
       }
 
       window.addEventListener('keydown', (e) => {
-        const inInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        const inInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag) || Boolean(document.activeElement && document.activeElement.isContentEditable);
         if (e.key === 'Escape') {
-          if (inInput) document.activeElement.blur();
+          if (inInput && document.activeElement) document.activeElement.blur();
           let dismissedOverlay = false;
-          ['template-studio-modal', 'orrery-modal', 'reader-modal', 'shortcuts-modal', 'atlas-tools-menu', 'bookmarks-popover', 'layers-popover', 'compare-card'].forEach((id) => {
+          ['template-studio-modal', 'orrery-modal', 'reader-modal', 'shortcuts-modal', 'atlas-tools-menu', 'bookmarks-popover', 'layers-popover', 'compare-card', 'corridor-card', 'territory-card', 'galactic-feature-card'].forEach((id) => {
             const el = document.getElementById(id);
             if (el && !el.classList.contains('hidden')) {
               el.classList.add('hidden');
@@ -7831,6 +7858,9 @@
                 cancelAnimationFrame(orreryAnimId);
                 orreryAnimId = null;
               }
+              if (id === 'corridor-card' && typeof activeCorridorData !== 'undefined') activeCorridorData = null;
+              if (id === 'galactic-feature-card' && typeof activeGalacticFeature !== 'undefined') activeGalacticFeature = null;
+              if (id === 'territory-card') state.selectedSectorId = null;
             }
           });
           if (!dropdownEl.classList.contains('hidden')) {
@@ -7842,10 +7872,8 @@
           if (document.body.classList.contains('zen-mode')) toggleZenMode(false);
           if (typeof tourActive !== 'undefined' && tourActive && typeof stopTour === 'function') stopTour();
           stopRouteFlythrough();
-          ['map-key-pill', 'territory-card', 'galactic-feature-card', 'corridor-card'].forEach((id) => {
-            const el = document.getElementById(id);
-            if (el) el.classList.add('hidden');
-          });
+          const keyEl = document.getElementById('map-key-pill');
+          if (keyEl) keyEl.classList.add('hidden');
           clearQuickMeasure();
           if (state.selectedId || state.selectedSectorId) {
             state.selectedId = null;
@@ -7855,8 +7883,19 @@
           }
           return;
         }
-        if (inInput) return;
+        if (inInput || e.ctrlKey || e.metaKey || e.altKey) return;
         const k = e.key.toLowerCase();
+        const blockingModalOpen = ['template-studio-modal', 'reader-modal', 'shortcuts-modal'].some((id) => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains('hidden');
+        });
+        if (blockingModalOpen) {
+          if (e.key === '?') {
+            e.preventDefault();
+            document.getElementById('shortcuts-modal')?.classList.add('hidden');
+          }
+          return;
+        }
         const orreryOpen = !!(document.getElementById('orrery-modal') && !document.getElementById('orrery-modal').classList.contains('hidden'));
         if (orreryOpen && (k === 'arrowleft' || k === 'arrowright')) {
           e.preventDefault();
@@ -7879,7 +7918,19 @@
           setOrreryScaleMode(orreryCtrl.scaleMode === 'linear' ? 'log' : 'linear');
           return;
         }
-        if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+        if (!orreryOpen && typeof tourActive !== 'undefined' && tourActive) {
+          if (k === 'arrowleft' || k === 'arrowright') {
+            e.preventDefault();
+            document.getElementById(k === 'arrowright' ? 'btn-tour-next' : 'btn-tour-prev')?.click();
+            return;
+          }
+          if (e.key === ' ') {
+            e.preventDefault();
+            document.getElementById('btn-tour-pause')?.click();
+            return;
+          }
+        }
+        if (!orreryOpen && ['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
           e.preventDefault();
           pressedNavKeys.add(k);
           return;
@@ -7937,12 +7988,18 @@
       });
       window.addEventListener('blur', () => pressedNavKeys.clear());
 
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
+      function syncViewportSize() {
+        const w = Math.max(1, container.clientWidth || window.innerWidth || 1);
+        const h = Math.max(1, container.clientHeight || window.innerHeight || 1);
+        camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setSize(w, h);
         applyDrawerVisibility();
-      });
+      }
+      window.addEventListener('resize', syncViewportSize);
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => syncViewportSize()).observe(container);
+      }
 
       // =========================================================================
       // 13. ANIMATION LOOP & SMART LABEL DECLUTTERING
@@ -9398,11 +9455,17 @@
         renderInspector();
         if (typeof renderMapKeyPolities === 'function') renderMapKeyPolities();
         if (state.showElevProfile && typeof renderElevationProfile === 'function') renderElevationProfile();
-        if (state.selectedSectorId && !document.getElementById('territory-card')?.classList.contains('hidden') && typeof openTerritoryCard === 'function') {
-          openTerritoryCard(state.selectedSectorId);
+        const openSecId = activeTerritorySectorId || state.selectedSectorId;
+        if (openSecId && !document.getElementById('territory-card')?.classList.contains('hidden') && typeof openTerritoryCard === 'function') {
+          openTerritoryCard(openSecId);
         }
-        if (activeTerritorySectorId && !document.getElementById('territory-card')?.classList.contains('hidden')) {
-          openTerritoryCard(activeTerritorySectorId);
+        if (activeCorridorData && !document.getElementById('corridor-card')?.classList.contains('hidden')) {
+          if (clamped < (activeCorridorData.minEra || 0)) {
+            document.getElementById('corridor-card')?.classList.add('hidden');
+            activeCorridorData = null;
+          } else {
+            openCorridorCard(activeCorridorData);
+          }
         }
         if (compareState.idA && compareState.idB && !document.getElementById('compare-card')?.classList.contains('hidden')) {
           openSystemCompare(compareState.idA, compareState.idB);
@@ -9728,12 +9791,23 @@
           if (origObj && destObj && rt) {
             const oName = origObj.alias || origObj.name;
             const dName = destObj.alias || destObj.name;
-            const spanLy = Math.round(origObj.pos.distanceTo(destObj.pos)).toLocaleString();
-            const activeDays = state.transitProfile === 'naval' ? rt.directDays : rt.bestDays;
-            const hopStr = (state.transitProfile !== 'naval' && rt.mode === 'hyperlane')
+            const wpObj = state.measureWaypointId && state.measureWaypointId !== state.selectedId && state.measureWaypointId !== state.measureTargetId
+              ? state.objects.find((o) => o.id === state.measureWaypointId)
+              : null;
+            const wpName = wpObj ? (wpObj.alias || wpObj.name) : '';
+            const isNaval = state.transitProfile === 'naval';
+            const routedLy = (!isNaval && rt.mode === 'hyperlane' && rt.totalHopLy)
+              ? rt.totalHopLy
+              : (wpObj ? origObj.pos.distanceTo(wpObj.pos) + wpObj.pos.distanceTo(destObj.pos) : origObj.pos.distanceTo(destObj.pos));
+            const spanLy = Math.round(routedLy).toLocaleString();
+            const activeDays = isNaval ? rt.directDays : rt.bestDays;
+            const hopStr = (!isNaval && rt.mode === 'hyperlane')
               ? `${rt.legs.length} hop${rt.legs.length === 1 ? '' : 's'}`
               : 'Naval Direct';
-            const line1 = `PLOTTED TRANSIT · ${oName.toUpperCase()} → ${dName.toUpperCase()}`;
+            const routePathLabel = wpName
+              ? `${oName.toUpperCase()} → ${wpName.toUpperCase()} → ${dName.toUpperCase()}`
+              : `${oName.toUpperCase()} → ${dName.toUpperCase()}`;
+            const line1 = `PLOTTED TRANSIT · ${routePathLabel}`;
             const line2 = `${spanLy} LY  ·  ${formatFtlDays(activeDays)}  ·  ${hopStr.toUpperCase()}`;
             ctx.font = `600 ${Math.round(9.5 * dpr)}px "JetBrains Mono", monospace`;
             const tw = Math.max(ctx.measureText(line1).width, ctx.measureText(line2).width);
@@ -9746,17 +9820,23 @@
             ctx.lineWidth = 1.2 * dpr;
             ctx.fillRect(boxX, boxY, boxW, boxH);
             ctx.strokeRect(boxX, boxY, boxW, boxH);
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(boxX + 6 * dpr, boxY, boxW - 12 * dpr, boxH);
+            ctx.clip();
             ctx.fillStyle = '#67e8f9';
             ctx.fillText(line1, boxX + 12 * dpr, boxY + 15 * dpr);
             ctx.fillStyle = '#fde68a';
             ctx.fillText(line2, boxX + 12 * dpr, boxY + 30 * dpr);
+            ctx.restore();
           }
         }
 
         const url = out.toDataURL('image/png');
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${civilizationMeta.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_plate.png`;
+        const isoSlug = isoCivPlate ? '_' + isoCivPlate.name.toLowerCase().replace(/[^a-z0-9]+/g, '_') : '';
+        a.download = `${civilizationMeta.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}${isoSlug}_plate.png`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -9811,8 +9891,9 @@
         list.forEach((obj) => {
           const sec = FEDERATION_SECTORS.find((s) => s.id === obj.sectorId);
           const civ = sec ? getCivById(sec.civId) : null;
-          const astro = getStellarAstrophysics(obj);
-          const fb = computeFlipBurn(astro.legAu, 1 / 3);
+          const astro = getSystemRimProfile(obj);
+          const rimProf = getSystemRimProfile(obj);
+          const fb = computeFlipBurn(rimProf.legAu, 1 / 3);
           const r3 = Math.hypot(obj.pos.x, obj.pos.y, obj.pos.z);
           const lDeg = r3 > 0.1 ? ((Math.atan2(obj.pos.x, -obj.pos.z) * RAD2DEG) + 360) % 360 : 0;
           const bDeg = r3 > 0.1 ? Math.asin(THREE.MathUtils.clamp(obj.pos.y / r3, -1, 1)) * RAD2DEG : 0;
@@ -9828,7 +9909,7 @@
             astro.massMsun.toFixed(2),
             astro.lumLsun < 0.01 ? astro.lumLsun.toFixed(4) : astro.lumLsun.toFixed(2),
             astro.teffK,
-            astro.rimAu.toFixed(1),
+            rimProf.rimAu.toFixed(1),
             fb.days.toFixed(2),
             obj.distLy,
             pelDist,
@@ -9865,7 +9946,16 @@
 
       ['ftl-trunk-spd', 'ftl-off-spd'].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener('input', () => { rebuildVectors(); updateMeasureReadout(); });
+        if (el) el.addEventListener('input', () => {
+          rebuildVectors();
+          updateMeasureReadout();
+          if (activeCorridorData && !document.getElementById('corridor-card')?.classList.contains('hidden')) {
+            openCorridorCard(activeCorridorData);
+          }
+          if (compareState.idA && compareState.idB && !document.getElementById('compare-card')?.classList.contains('hidden')) {
+            openSystemCompare(compareState.idA, compareState.idB);
+          }
+        });
       });
 
       document.getElementById('btn-add-dip').addEventListener('click', () => {
@@ -10009,10 +10099,10 @@
         const plRo = document.getElementById('planet-lore-readonly');
         if (plRo) {
           const parts = [];
-          if (entry.status) parts.push(`<div><span class="text-slate-400 font-mono text-[10px]">Status:</span> <span class="text-amber-100">${entry.status}</span></div>`);
-          if (entry.pop) parts.push(`<div><span class="text-slate-400 font-mono text-[10px]">Population:</span> <span class="text-slate-200">${entry.pop}</span></div>`);
-          if (entry.moons) parts.push(`<div><span class="text-slate-400 font-mono text-[10px]">Satellites:</span> <span class="text-slate-200">${entry.moons}</span></div>`);
-          if (entry.notes) parts.push(`<p class="text-slate-300 pt-0.5">${entry.notes}</p>`);
+          if (entry.status) parts.push(`<div><span class="text-slate-400 font-mono text-[10px]">Status:</span> <span class="text-amber-100">${escapeHtml(entry.status)}</span></div>`);
+          if (entry.pop) parts.push(`<div><span class="text-slate-400 font-mono text-[10px]">Population:</span> <span class="text-slate-200">${escapeHtml(entry.pop)}</span></div>`);
+          if (entry.moons) parts.push(`<div><span class="text-slate-400 font-mono text-[10px]">Satellites:</span> <span class="text-slate-200">${escapeHtml(entry.moons)}</span></div>`);
+          if (entry.notes) parts.push(`<p class="text-slate-300 pt-0.5">${escapeHtml(entry.notes)}</p>`);
           plRo.innerHTML = parts.length > 0 ? parts.join('') : '<span class="text-slate-500">No world entry logged yet for this body.</span>';
         }
         const delCustomBtn = document.getElementById('btn-del-custom-planet');
@@ -10038,23 +10128,25 @@
         if (!nameEl) return;
         const au = Number(target.au) || prof.hzAu;
         const burnG = Math.max(0.05, Number(document.getElementById('orrery-burn-g')?.value) || (1 / 3));
-        const legAu = Math.max(0.02, Math.abs(prof.rimAu - au));
+        const isRim = target.zone === 'rim' || target.kind === 'rim';
+        const isBelt = target.zone === 'belt' || target.kind === 'belt';
+        const legAu = isRim ? prof.legAu : Math.max(0.02, Math.abs(prof.rimAu - au));
         const fb = computeFlipBurn(legAu, burnG);
         const starMass = prof.massMsun || 1.0;
         const periodYrs = Math.sqrt(Math.pow(Math.max(0.01, au), 3) / starMass);
         const periodStr = periodYrs < 1 ? `${Math.round(periodYrs * 365.25).toLocaleString()} d` : `${periodYrs.toFixed(2)} yr`;
         const isInfra = target.zone === 'infra' || target.kind === 'station' || target.kind === 'refinery' || target.kind === 'shipyard' || target.kind === 'habitat';
         const isHz = target.zone === 'hz' || target.kind === 'habitable';
-        const badgeLabel = isInfra ? 'Orbital Facility' : isHz ? 'Habitable Zone' : target.zone === 'inner' ? 'Inner System' : 'Outer System';
+        const badgeLabel = isRim ? 'Aperture Rim' : isBelt ? 'Debris Belt' : isInfra ? 'Orbital Facility' : isHz ? 'Habitable Zone' : target.zone === 'inner' ? 'Inner System' : 'Outer System';
         nameEl.textContent = target.name;
         if (badgeEl) badgeEl.textContent = badgeLabel;
         if (auEl) auEl.textContent = `${au.toFixed(2)} AU`;
         if (perEl) perEl.textContent = periodStr;
         if (zoneEl) {
-          zoneEl.textContent = isInfra ? (target.kind || 'station').toUpperCase() : isHz ? 'In HZ (Temperate)' : target.zone === 'inner' ? 'Interior (Hot)' : 'Exterior (Cold)';
-          zoneEl.className = isHz ? 'text-emerald-300 font-semibold mt-0.5' : isInfra ? 'text-cyan-300 font-semibold mt-0.5' : 'text-amber-300 font-semibold mt-0.5';
+          zoneEl.textContent = isRim ? 'Gravity-Well Boundary' : isBelt ? 'Belt / Minor Bodies' : isInfra ? (target.kind || 'station').toUpperCase() : isHz ? 'In HZ (Temperate)' : target.zone === 'inner' ? 'Interior (Hot)' : 'Exterior (Cold)';
+          zoneEl.className = isHz ? 'text-emerald-300 font-semibold mt-0.5' : (isInfra || isRim) ? 'text-cyan-300 font-semibold mt-0.5' : 'text-amber-300 font-semibold mt-0.5';
         }
-        if (trEl) trEl.textContent = `${formatFtlDays(fb.days)} (${legAu.toFixed(1)} AU)`;
+        if (trEl) trEl.textContent = isRim ? `${formatFtlDays(fb.days)} (HZ↔Rim)` : `${formatFtlDays(fb.days)} (${legAu.toFixed(1)} AU)`;
       }
 
       function updateOrreryFusionCalc() {
@@ -10878,7 +10970,7 @@
         const bb = document.getElementById('wa-embed-bbcode');
         const html = document.getElementById('wa-embed-html');
         if (direct) direct.value = url;
-        if (bb) bb.value = `[iframe:${url}]`;
+        if (bb) bb.value = `[url:${url}|tab]Launch Interactive 3D Star Atlas[/url]`;
         if (html) html.value = `<iframe src="${url}" width="100%" height="680" style="border:1px solid #1e293b;border-radius:12px;" allowfullscreen></iframe>`;
       }
 
@@ -10918,14 +11010,16 @@
         if (!secBody || !hubBody) return;
         const activeEra = HISTORICAL_ERAS[state.activeEraIdx];
         const eraLabel = activeEra ? `${activeEra.name} (${activeEra.year})` : '2640 CE';
-        if (headEl) headEl.textContent = `Active-Era Sector & Network Ledger — ${eraLabel}`;
+        const isoCiv = state.isolatedCivId ? getCivById(state.isolatedCivId) : null;
+        const scopeLabel = isoCiv ? `${isoCiv.name} · ` : '';
+        if (headEl) headEl.textContent = `Active-Era Sector & Network Ledger — ${scopeLabel}${eraLabel}`;
         const maxRoutes = activeEra && activeEra.maxRouteCount ? activeEra.maxRouteCount : HYPERLANE_ROUTES.length;
         const activeRoutes = HYPERLANE_ROUTES.filter((r, idx) => (r.minEra !== undefined ? state.activeEraIdx >= r.minEra : idx < maxRoutes));
         const byId = new Map(state.objects.map((o) => [o.id, o]));
         const pelObj = byId.get('pelagia-gc01');
 
         const bbRows = [
-          `[h3]Orion Arm Astrogation Ledger (${eraLabel})[/h3]`,
+          `[h3]${isoCiv ? isoCiv.name : 'Orion Arm'} Astrogation Ledger (${eraLabel})[/h3]`,
           '[table][tr][th]Sector[/th][th]Polity[/th][th]Systems / HZ[/th][th]3D Diameter[/th][th]Corridors (I/II/III)[/th][th]Capital[/th][/tr]',
         ];
 
@@ -10938,7 +11032,8 @@
         });
 
         secBody.innerHTML = '';
-        const secEntries = FEDERATION_SECTORS.map((sec) => {
+        const visibleSectors = state.isolatedCivId ? FEDERATION_SECTORS.filter((s) => s.civId === state.isolatedCivId) : FEDERATION_SECTORS;
+        const secEntries = visibleSectors.map((sec) => {
           const civ = getCivById(sec.civId);
           const worlds = state.objects.filter((o) => o.sectorId === sec.id);
           const wIds = new Set(worlds.map((w) => w.id));
@@ -11017,7 +11112,12 @@
         });
         const topHubs = Array.from(deg.entries())
           .map(([id, d]) => ({ obj: byId.get(id), ...d }))
-          .filter((x) => x.obj)
+          .filter((x) => {
+            if (!x.obj) return false;
+            if (!state.isolatedCivId) return true;
+            const s = FEDERATION_SECTORS.find((sec) => sec.id === x.obj.sectorId);
+            return s && s.civId === state.isolatedCivId;
+          })
           .sort((a, b) => b.trunks - a.trunks || b.total - a.total || a.obj.distLy - b.obj.distLy)
           .slice(0, 12);
         if (ledgerSortState.hub.key) {
@@ -11029,7 +11129,7 @@
               const cb = getCivById((FEDERATION_SECTORS.find((s) => s.id === b.obj.sectorId) || {}).civId)?.name || 'Unaligned';
               return ca.localeCompare(cb) * dir;
             }
-            if (key === 'rim') return (getStellarAstrophysics(a.obj).rimAu - getStellarAstrophysics(b.obj).rimAu) * dir;
+            if (key === 'rim') return (getSystemRimProfile(a.obj).rimAu - getSystemRimProfile(b.obj).rimAu) * dir;
             if (key === 'lag') return (a.obj.distLy - b.obj.distLy) * dir;
             return ((a.trunks * 10 + a.total) - (b.trunks * 10 + b.total)) * dir;
           });
@@ -11162,7 +11262,7 @@
           document.getElementById('embed-base-url')?.focus();
           return;
         }
-        copyTextSafe(document.getElementById('wa-embed-bbcode').value, 'Copied [iframe] tag!');
+        copyTextSafe(document.getElementById('wa-embed-bbcode').value, 'Copied WorldAnvil [url] link BBCode!');
       });
       document.getElementById('btn-copy-html-iframe').addEventListener('click', () => {
         const rawBase = (document.getElementById('embed-base-url')?.value || '').trim();
@@ -11288,7 +11388,8 @@
       // Parse URL parameters for WorldAnvil Embed Mode (?embed=1&focus=...&view=...&era=...)
       function applyUrlEmbedParams() {
         try {
-          const params = new URLSearchParams(window.location.search);
+          const cleanSearch = (window.location.search || '').replace(/&amp;/gi, '&');
+          const params = new URLSearchParams(cleanSearch);
           if (params.get('embed') === '1') {
             state.embedMode = true;
             document.body.classList.add('embed-mode');
@@ -11533,10 +11634,13 @@
         ctx.fillText(`${(orreryObj.alias || orreryObj.name).toUpperCase()} — ASTROGATION SYSTEM PLATE`, 34, 50);
         ctx.fillStyle = '#94a3b8';
         ctx.font = '500 11.5px "JetBrains Mono", monospace';
-        const prof = getStellarAstrophysics(orreryObj);
+        const prof = getSystemRimProfile(orreryObj);
         const lumStr = prof.lumLsun < 0.01 ? prof.lumLsun.toFixed(4) : prof.lumLsun.toFixed(2);
         const scaleTag = orreryCtrl.scaleMode === 'linear' ? 'LINEAR AU' : 'LOG SCHEMATIC';
-        ctx.fillText(`${orreryObj.spectral} · ${prof.massMsun.toFixed(2)} M☉ · ${lumStr} L☉ · ${prof.teffK.toLocaleString()} K · Safe Rim ${prof.rimAu.toFixed(1)} AU · ${scaleTag} · ${era ? era.year : '2640 CE'}`, 34, 71);
+        const burnG = Math.max(0.05, Number(document.getElementById('orrery-burn-g')?.value) || (1 / 3));
+        const gLabel = Math.abs(burnG - (1 / 3)) < 0.01 ? '⅓g' : `${burnG.toFixed(2)}g`;
+        const rimFb = computeFlipBurn(prof.legAu, burnG);
+        ctx.fillText(`${orreryObj.spectral} · ${prof.massMsun.toFixed(2)} M☉ · ${lumStr} L☉ · ${prof.teffK.toLocaleString()} K · Rim ${prof.rimAu.toFixed(1)} AU (${formatFtlDays(rimFb.days)} @ ${gLabel}) · ${scaleTag} · ${era ? era.year : '2640 CE'}`, 34, 71);
         // Footer Legend
         ctx.fillStyle = '#cbd5e1';
         ctx.font = '500 11px "JetBrains Mono", monospace';
@@ -11561,12 +11665,21 @@
         const prof = getSystemRimProfile(orreryObj);
         const au = (!Number.isNaN(rawAu) && rawAu > 0) ? Number(rawAu.toFixed(2)) : Number((prof.hzAu * 2.2).toFixed(2));
         if (!state.customPlanets[orreryObj.id]) state.customPlanets[orreryObj.id] = [];
-        state.customPlanets[orreryObj.id].push({ name, kind, au });
+        const existingIdx = state.customPlanets[orreryObj.id].findIndex((p) => p.name.toLowerCase() === name.toLowerCase());
+        if (existingIdx >= 0) {
+          state.customPlanets[orreryObj.id][existingIdx] = { name, kind, au };
+        } else {
+          state.customPlanets[orreryObj.id].push({ name, kind, au });
+        }
         document.getElementById('orrery-add-planet-name').value = '';
         document.getElementById('orrery-add-planet-au').value = '';
         populateOrreryControls(orreryObj);
+        orrerySelectedPlanet = name;
+        const pSel = document.getElementById('orrery-planet-select');
+        if (pSel && Array.from(pSel.options).some((o) => o.value === name)) pSel.value = name;
+        loadPlanetLoreForm();
         persistFullTemplate();
-        showToast(`Added ${name} (${au} AU) to ${orreryObj.alias || orreryObj.name}.`, 'success');
+        showToast(`${existingIdx >= 0 ? 'Updated' : 'Added'} ${name} (${au} AU) in ${orreryObj.alias || orreryObj.name}.`, 'success');
       });
 
       const ATLAS_THEMES = {
@@ -11700,7 +11813,7 @@
 
         const civ = getCivById(sec.civId);
         const worlds = state.objects.filter((o) => o.sectorId === sec.id);
-        const capObj = civ ? state.objects.find((o) => o.id === civ.capitalId) : worlds[0];
+        const capObj = (sec.capitalId ? state.objects.find((o) => o.id === sec.capitalId) : null) || (civ ? state.objects.find((o) => o.id === civ.capitalId) : null) || worlds[0];
         document.getElementById('tc-dot').style.background = civ ? civ.color : sec.color;
         document.getElementById('tc-name').textContent = sec.name;
         document.getElementById('tc-polity').textContent = civ ? `${civ.name} · ${civ.governance}` : 'Independent Sector';
@@ -11933,8 +12046,21 @@
           return;
         }
         const byId = new Map(state.objects.map((o) => [o.id, o]));
-        const stops = route.pathIds.map((id) => byId.get(id)).filter(Boolean);
+        let stopIds = route.pathIds;
+        if (state.transitProfile === 'naval') {
+          stopIds = [state.selectedId];
+          if (state.measureWaypointId && state.measureWaypointId !== state.selectedId && state.measureWaypointId !== state.measureTargetId && byId.has(state.measureWaypointId)) {
+            stopIds.push(state.measureWaypointId);
+          }
+          stopIds.push(state.measureTargetId);
+        }
+        const stops = stopIds.map((id) => byId.get(id)).filter(Boolean);
         if (stops.length < 2) return;
+        if (typeof tourActive !== 'undefined' && tourActive && typeof stopTour === 'function') stopTour();
+        if (state.autoRotate) {
+          state.autoRotate = false;
+          styleToggle('btn-toggle-autorotate', false, 'sky');
+        }
         routeFlyActive = true;
         const lbl = document.getElementById('btn-fly-route-label');
         if (lbl) lbl.textContent = 'Stop Flythrough';
@@ -12023,8 +12149,10 @@
         const dzCmp = Math.round(b.pos.y - a.pos.y);
         const sumEl = document.getElementById('cmp-route-summary');
         if (sumEl) {
-          const commStr = route ? `${route.bestDays.toFixed(1)}d comm` : '—';
-          const dirStr = route ? `${route.directDays.toFixed(1)}d direct` : '—';
+          const commStr = (route && route.mode === 'hyperlane')
+            ? `${formatFtlDays(route.bestDays)} comm (${route.legs.length} hop${route.legs.length === 1 ? '' : 's'})`
+            : 'No comm link';
+          const dirStr = route ? `${formatFtlDays(route.directDays)} direct` : '—';
           sumEl.textContent = `${Math.round(sepLy).toLocaleString()} ly (ΔZ ${dzCmp >= 0 ? '+' : ''}${dzCmp} ly) · Radio ${Math.round(sepLy).toLocaleString()} yr · ${commStr} · ${dirStr}`;
         }
 
@@ -12032,7 +12160,10 @@
           const sec = FEDERATION_SECTORS.find((s) => s.id === obj.sectorId);
           const civ = sec ? getCivById(sec.civId) : null;
           const prof = getStellarAstrophysics(obj);
-          const fb = computeFlipBurn(prof.legAu, 1 / 3);
+          const rimProf = getSystemRimProfile(obj);
+          const liveBurnG = getFtlSpeeds().burnG;
+          const fb = computeFlipBurn(rimProf.legAu, liveBurnG);
+          const gLabel = Math.abs(liveBurnG - (1 / 3)) < 0.01 ? '⅓g' : `${liveBurnG.toFixed(2)}g`;
           const r3 = Math.hypot(obj.pos.x, obj.pos.y, obj.pos.z);
           const lDeg = r3 > 0.1 ? ((Math.atan2(obj.pos.x, -obj.pos.z) * RAD2DEG) + 360) % 360 : 0;
           const bDeg = r3 > 0.1 ? Math.asin(THREE.MathUtils.clamp(obj.pos.y / r3, -1, 1)) * RAD2DEG : 0;
@@ -12049,7 +12180,7 @@
             polity: civ ? civ.name : 'Unaligned',
             sector: sec ? sec.shortName : (obj.region || 'Orion Arm'),
             hz: hzList,
-            rim: `${prof.rimAu.toFixed(1)} AU (${formatFtlDays(fb.days)} @ ⅓g)`,
+            rim: `${rimProf.rimAu.toFixed(1)} AU (${formatFtlDays(fb.days)} @ ${gLabel})`,
             status: obj.geoStatus || 'Charter World',
           };
         };
@@ -12203,6 +12334,7 @@
             renderMapKeyPolities();
             renderObjectList();
             if (state.showElevProfile) renderElevationProfile();
+            if (!document.getElementById('reader-modal')?.classList.contains('hidden') && typeof renderAstrogationLedger === 'function') renderAstrogationLedger();
             showToast(state.isolatedCivId ? `Isolated ${civ.name}.` : 'Showing all polities.', 'info');
           });
           row.addEventListener('mouseenter', () => { keyHighlight.type = 'civ'; keyHighlight.value = civ.id; });
@@ -12313,12 +12445,14 @@
           const bmEra = bm.eraIdx !== undefined && HISTORICAL_ERAS[bm.eraIdx] ? HISTORICAL_ERAS[bm.eraIdx].year : '';
           row.innerHTML = `
             <button type="button" data-go class="flex-1 text-left text-slate-200 hover:text-amber-200 truncate transition flex items-center justify-between gap-1.5 min-w-0">
-              <span class="truncate">${bm.name}</span>
+              <span class="truncate">${escapeHtml(bm.name)}</span>
               ${bmEra ? `<span class="text-[9px] font-mono text-slate-500 shrink-0">${bmEra}</span>` : ''}
             </button>
             <button type="button" data-del title="Remove Bookmark" class="edit-only text-slate-500 hover:text-rose-300 text-[10px] shrink-0">✕</button>
           `;
           row.querySelector('[data-go]').addEventListener('click', () => {
+            if (typeof tourActive !== 'undefined' && tourActive && typeof stopTour === 'function') stopTour();
+            if (typeof stopRouteFlythrough === 'function') stopRouteFlythrough();
             if (bm.eraIdx !== undefined && bm.eraIdx !== state.activeEraIdx) {
               applyHistoricalEra(bm.eraIdx, false);
             }
@@ -12554,31 +12688,21 @@
         const constraints = [];
         if (viaObj) constraints.push(`Via ${viaObj.alias || viaObj.name}`);
         if (state.avoidRivalSpace) constraints.push('Avoid Rival Space');
+        const routedLine = (route.mode === 'hyperlane' && route.totalHopLy)
+          ? `Routed Distance: ${Math.round(route.totalHopLy).toLocaleString()} ly (${route.legs.length} hop${route.legs.length === 1 ? '' : 's'})`
+          : null;
         const lines = [
           `ZAVALA-ROSS TRANSIT LOG (${activeEra ? activeEra.year : '2640 CE'})`,
           `Route: ${oNm} -> ${dNm} (${route.mode === 'hyperlane' ? 'Commercial Scheduled' : 'Naval Direct Projection'}${constraints.length ? ' · ' + constraints.join(', ') : ''})`,
           `Direct Separation: ${route.directLy.toFixed(1)} ly | ΔZ: ${dzLog >= 0 ? '+' : ''}${dzLog} ly | Radio Lag: ${Math.round(route.directLy).toLocaleString()} yr`,
-          `Total Transit: ${formatFtlDays(route.bestDays)}`,
+          ...(routedLine ? [routedLine] : []),
+          `Total Transit: ${formatFtlDays(route.mode === 'hyperlane' ? route.bestDays : route.directDays)}`,
           `Phase 1 (Departure Burn @ ${route.burnG.toFixed(2)}g): ${route.depLegAu.toFixed(1)} AU -> ${formatFtlDays(route.depBurn.days)}`,
           `Phase 2 (Tunnel Legs):`,
           ...route.legs.map((l, idx) => `  ${idx + 1}. ${(byId.get(l.fromId)?.alias || byId.get(l.fromId)?.name)} -> ${(byId.get(l.toId)?.alias || byId.get(l.toId)?.name)} (${Math.round(l.distLy)} ly, ${l.tier.toUpperCase()})`),
           `Phase 3 (Arrival Burn @ ${route.burnG.toFixed(2)}g): ${route.arrLegAu.toFixed(1)} AU -> ${formatFtlDays(route.arrBurn.days)}`,
         ];
-        const text = lines.join('\n');
-        const copyFallback = () => {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (_) {}
-          document.body.removeChild(ta);
-          showToast('Transit flight log copied to clipboard.', 'success');
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast('Transit flight log copied to clipboard.', 'success')).catch(copyFallback);
-        } else {
-          copyFallback();
-        }
+        copyTextSafe(lines.join('\n'), 'Transit flight log copied to clipboard.');
       });
       const embedThemeSel = document.getElementById('embed-theme-select');
       if (embedThemeSel) {
@@ -13057,6 +13181,11 @@
         if (tourActive) {
           stopTour();
           return;
+        }
+        if (typeof stopRouteFlythrough === 'function') stopRouteFlythrough();
+        if (state.autoRotate) {
+          state.autoRotate = false;
+          styleToggle('btn-toggle-autorotate', false, 'sky');
         }
         if (state.showElevProfile && typeof setElevProfileVisible === 'function') setElevProfileVisible(false);
         tourActive = true;
