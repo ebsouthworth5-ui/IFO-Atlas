@@ -2080,6 +2080,14 @@
   <script>
     (function () {
       'use strict';
+      const IS_EMBED_URL = (() => {
+        try {
+          const cleanSearch = (window.location.search || '').replace(/&amp;/gi, '&');
+          return new URLSearchParams(cleanSearch).get('embed') === '1';
+        } catch (_) {
+          return false;
+        }
+      })();
 
       // =========================================================================
       // 1. IAU J2000 EQUATORIAL -> GALACTIC COORDINATE CONVERSION
@@ -3943,6 +3951,7 @@
       }
 
       function loadSavedLoreOverrides() {
+        if (IS_EMBED_URL) return {};
         try {
           const raw = localStorage.getItem('federation_of_orion_lore_v1');
           return raw ? JSON.parse(raw) : {};
@@ -8735,6 +8744,7 @@
       }
 
       function loadPersistedTemplate() {
+        if (IS_EMBED_URL) return;
         try {
           const raw = localStorage.getItem(TEMPLATE_STORAGE_KEY);
           if (!raw) return;
@@ -11942,9 +11952,11 @@
       // =========================================================================
       const GALACTIC_LORE_KEY = 'orion_galactic_lore_v1';
       let galacticFeatureLore = {};
-      try {
-        galacticFeatureLore = JSON.parse(localStorage.getItem(GALACTIC_LORE_KEY) || '{}') || {};
-      } catch (_) { galacticFeatureLore = {}; }
+      if (!IS_EMBED_URL) {
+        try {
+          galacticFeatureLore = JSON.parse(localStorage.getItem(GALACTIC_LORE_KEY) || '{}') || {};
+        } catch (_) { galacticFeatureLore = {}; }
+      }
       let activeGalacticFeature = null;
 
       function openGalacticFeatureCard(feat) {
@@ -12410,6 +12422,7 @@
         { name: 'Cross-Sec', target: { x: 700, y: 0, z: 250 }, radius: 4600, theta: 0.28, phi: 1.54, showZStems: true },
       ];
       function loadBookmarks() {
+        if (IS_EMBED_URL) return DEFAULT_BOOKMARKS.map((b) => ({ ...b, target: { ...b.target } }));
         try {
           const raw = localStorage.getItem(BOOKMARKS_KEY);
           if (raw) {
@@ -13257,9 +13270,10 @@
       (function initAtlasMode() {
         let initial = 'view';
         try {
-          const urlMode = new URLSearchParams(window.location.search).get('mode');
+          const cleanSearch = (window.location.search || '').replace(/&amp;/gi, '&');
+          const urlMode = new URLSearchParams(cleanSearch).get('mode');
           if (urlMode === 'edit' || urlMode === 'view') initial = urlMode;
-          else {
+          else if (!IS_EMBED_URL) {
             const saved = localStorage.getItem(ATLAS_MODE_KEY);
             if (saved === 'edit' || saved === 'view') initial = saved;
           }
@@ -13604,10 +13618,12 @@
       renderScenarioSlots();
       styleToggle('btn-toggle-diplomacy', state.showDiplomacy, 'amber');
       styleToggle('btn-toggle-likely-hz', state.showLikelyHz, 'sky');
-      try {
-        const savedTheme = localStorage.getItem('orion_atlas_theme_v1');
-        if (savedTheme && ATLAS_THEMES[savedTheme]) applyAtlasTheme(savedTheme, false);
-      } catch (_) {}
+      if (!IS_EMBED_URL) {
+        try {
+          const savedTheme = localStorage.getItem('orion_atlas_theme_v1');
+          if (savedTheme && ATLAS_THEMES[savedTheme]) applyAtlasTheme(savedTheme, false);
+        } catch (_) {}
+      }
       applyUrlEmbedParams();
       if (typeof syncHudTopOffset === 'function') syncHudTopOffset();
       renderObjectList();
