@@ -1659,8 +1659,11 @@
           <!-- Template Import / Export & Encyclopedia Markdown -->
           <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 space-y-3">
             <h3 class="text-xs font-semibold text-sky-300">Save, Share & Export Encyclopedia Entry</h3>
-            <p class="text-[11px] text-slate-400">Export your entire customized geopolitical atlas as a reusable JSON template, import an existing template file, or copy a formatted Markdown encyclopedia entry.</p>
+            <p class="text-[11px] text-slate-400">Click <strong>Export Published index.html</strong> to download a self-contained <code class="text-amber-200">index.html</code> with all your edits baked in—upload it directly to GitHub to update your WorldAnvil embed. You can also export/import JSON backups or copy Markdown.</p>
             <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-export-published-html" type="button" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs px-3.5 py-2 rounded-lg transition" title="Download a ready-to-upload index.html with all your current in-browser edits baked in for GitHub Pages & WorldAnvil">
+                Export Published index.html
+              </button>
               <button id="btn-export-json" type="button" class="bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 font-medium text-xs px-3.5 py-2 rounded-lg transition">
                 Download JSON Template
               </button>
@@ -2077,6 +2080,7 @@
     <span id="toast-message"></span>
   </div>
 
+  <script id="baked-atlas-data" type="application/json">null</script>
   <script>
     (function () {
       'use strict';
@@ -8513,9 +8517,8 @@
 
       const TEMPLATE_STORAGE_KEY = 'federation_of_orion_template_v2';
 
-      function persistFullTemplate() {
-        try {
-          const payload = {
+      function buildFullTemplatePayload() {
+        return {
             civilizationMeta,
             civilizations: CIVILIZATIONS.map((c) => ({
               id: c.id,
@@ -8578,7 +8581,13 @@
             customPlanets: state.customPlanets ? JSON.parse(JSON.stringify(state.customPlanets)) : {},
             galacticFeatureLore: typeof galacticFeatureLore === 'object' ? galacticFeatureLore : {},
             cameraBookmarks: typeof cameraBookmarks !== 'undefined' && Array.isArray(cameraBookmarks) ? cameraBookmarks : [],
+            borderHullMode: state.borderHullMode || 'organic',
           };
+      }
+
+      function persistFullTemplate() {
+        try {
+          const payload = buildFullTemplatePayload();
           localStorage.setItem(TEMPLATE_STORAGE_KEY, JSON.stringify(payload));
         } catch (e) {}
       }
@@ -8728,6 +8737,11 @@
             }
           } catch (_) {}
         }
+        if (payload.borderHullMode === 'organic' || payload.borderHullMode === 'circle') {
+          state.borderHullMode = payload.borderHullMode;
+          const hb = document.getElementById('btn-hull-mode');
+          if (hb) hb.textContent = state.borderHullMode === 'organic' ? 'Hulls' : 'Circles';
+        }
         if (state.isolatedCivId && !CIVILIZATIONS.some((c) => c.id === state.isolatedCivId)) {
           state.isolatedCivId = null;
         }
@@ -8741,6 +8755,19 @@
         renderInspector();
         renderTemplateStudio();
         if (!silent) showToast(`Applied geopolitical template for ${civilizationMeta.name}.`, 'success');
+      }
+
+      function loadBakedPublishedTemplate() {
+        try {
+          const el = document.getElementById('baked-atlas-data');
+          if (!el) return;
+          const raw = (el.textContent || '').trim();
+          if (!raw || raw === 'null') return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            applyImportedTemplate(parsed, true);
+          }
+        } catch (e) {}
       }
 
       function loadPersistedTemplate() {
@@ -9334,6 +9361,66 @@
         renderTemplateStudio();
         persistFullTemplate();
         showToast('Added tunnel corridor to 3D atlas.', 'success');
+      });
+
+      document.getElementById('btn-export-published-html')?.addEventListener('click', async () => {
+        persistFullTemplate();
+        const payload = buildFullTemplatePayload();
+        const safeJson = JSON.stringify(payload).replace(/<\/script/gi, '<\\/script');
+        const tagRegex = /<script id="baked-atlas-data" type="application\/json">[\s\S]*?<\/script>/i;
+        const replacementTag = `<script id="baked-atlas-data" type="application/json">${safeJson}<\/script>`;
+        let finalHtml = null;
+
+        try {
+          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            const fetchUrl = window.location.origin + window.location.pathname;
+            const resp = await fetch(fetchUrl, { cache: 'no-store' });
+            if (resp.ok) {
+              const rawHtml = await resp.text();
+              if (tagRegex.test(rawHtml)) {
+                finalHtml = rawHtml.replace(tagRegex, () => replacementTag);
+              }
+            }
+          }
+        } catch (_) {}
+
+        if (!finalHtml) {
+          const clone = document.documentElement.cloneNode(true);
+          const clearIds = ['canvas-container', 'labels-layer', 'object-list'];
+          clearIds.forEach((id) => {
+            const node = clone.querySelector('#' + id);
+            if (node) node.innerHTML = '';
+          });
+          const hideIds = [
+            'template-studio-modal', 'orrery-modal', 'reader-modal', 'shortcuts-modal',
+            'inspector-panel', 'territory-card', 'corridor-card', 'compare-card',
+            'galactic-feature-card', 'map-key-pill', 'atlas-tools-menu', 'layers-popover',
+            'bookmarks-popover', 'tour-caption-bar', 'quick-measure-pill', 'hover-tooltip', 'toast-banner',
+          ];
+          hideIds.forEach((id) => {
+            const node = clone.querySelector('#' + id);
+            if (node) node.classList.add('hidden');
+          });
+          const bodyEl = clone.querySelector('body');
+          if (bodyEl) {
+            bodyEl.classList.remove('embed-mode', 'zen-mode', 'mode-edit', 'theme-tactical', 'theme-blueprint', 'theme-amber', 'theme-crimson');
+            bodyEl.classList.add('mode-view');
+          }
+          const bakedNode = clone.querySelector('#baked-atlas-data');
+          if (bakedNode) bakedNode.textContent = safeJson;
+          finalHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+        }
+
+        const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Downloaded index.html with all edits baked in — upload to GitHub to publish!', 'success');
       });
 
       document.getElementById('btn-export-json').addEventListener('click', () => {
@@ -13612,6 +13699,7 @@
       buildFederationGeopolitics();
       rebuildObjectVisuals();
       buildZStems();
+      loadBakedPublishedTemplate();
       loadPersistedTemplate();
       applyCivilizationHeader();
       renderDiplomacyAndEras();
